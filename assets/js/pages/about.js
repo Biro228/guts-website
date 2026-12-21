@@ -50,8 +50,8 @@
     const ol = $('#tl');
     ol.innerHTML = T.map((t, i) => `<li><button type="button" data-step="${i}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></button></li>`).join('');
     const btns = $$('button', ol);
-    const go = i => {
-      net.showUpTo(i);
+    const go = (i, still) => {
+      net.showUpTo(i, still);
       btns.forEach((b, j) => { b.classList.toggle('on', j <= i); b.classList.toggle('cur', j === i); });
       $('#tl-cap').textContent = T[i][0] + ' — ' + T[i][1];
     };
@@ -59,14 +59,14 @@
     // 스크롤로도 진행: 화면 55% 선을 지나는 줄이 현재 시점 (gsap-scrolltrigger)
     if (window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
-      btns.forEach(b => ScrollTrigger.create({ trigger: b, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) go(+b.dataset.step); } }));
+      btns.forEach(b => ScrollTrigger.create({ trigger: b, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) go(+b.dataset.step, true); } }));
       // 시간이 흐르는 선: 스크롤 위치가 곧 진행도(scrub, 선형). 움직임 줄이기 설정이면 만들지 않는다
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo('.tl-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: ol, start: 'top 55%', end: 'bottom 55%', scrub: true } });
       });
       document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
     } else {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) go(+e.target.dataset.step); }), { rootMargin: '-45% 0px -50% 0px' });
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) go(+e.target.dataset.step, true); }), { rootMargin: '-45% 0px -50% 0px' });
       btns.forEach(b => io.observe(b));
     }
     go(T.length - 1);

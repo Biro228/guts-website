@@ -3,6 +3,14 @@
   const { $, esc } = G;
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EASE = 'cubic-bezier(.23,1,.32,1)'; /* tokens.css --p-ease-out */
+  // 끼어들기 안전한 페이드: 진행 중인 애니메이션을 멈추고 '지금 보이는 투명도'에서 이어 간다(interrupt-ui)
+  function fadeFrom(el, o) {
+    const running = el.getAnimations();
+    const start = running.length ? +getComputedStyle(el).opacity : 0; // 쉬는 중이면 0에서, 도는 중이면 지금 값에서
+    running.forEach(a => a.cancel());
+    if (start >= .99) return;
+    el.animate([{ opacity: start, transform: o.dy && start === 0 ? `translateY(${o.dy}px)` : 'none' }, { opacity: 1, transform: 'none' }], { duration: o.duration * (1 - start), delay: start ? 0 : (o.delay || 0), easing: EASE, fill: 'backwards' });
+  }
 
   /* ---------- 히어로 소시오그램 (좌표는 520×420 기준) ----------
      vis: 방문자 노드(HTML 버튼이 위에 겹침), a~g: 익명 노드, 나머지 작은 점은 분위기용 */
@@ -48,7 +56,7 @@
     $('#g-title').textContent = v ? v.title : '노드를 하나 골라 보세요';
     $('#g-text').textContent = v ? v.hint : 'GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.';
     L.hidden = !v;
-    if (!REDUCE && fromUser) box.querySelectorAll('#g-title,#g-text,#g-links').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, delay: i * 30, easing: EASE, fill: 'backwards' }));
+    if (!REDUCE && fromUser) box.querySelectorAll('#g-title,#g-text,#g-links').forEach((el, i) => fadeFrom(el, { duration: 180, delay: i * 30, dy: 4 }));
     L.innerHTML = v ? '<ul class="g-list">' + v.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('') + '</ul><button type="button" class="btn primary sm press" id="g-ask">Ask GUTS에 물어보기</button>' : '';
     if (v) $('#g-ask').addEventListener('click', () => { G.resetChat(); G.openChat(); });
   }
@@ -152,7 +160,7 @@
     document.querySelectorAll('[data-kb]').forEach(x => { const on = x.dataset.kb === kbOpen; x.setAttribute('aria-expanded', on); x.querySelector('.go-t').textContent = on ? '접기' : '미리보기'; });
     const k = KB.find(x => x.id === kbOpen), p = $('#kb-preview'), wrap = $('#kb-more');
     wrap.classList.toggle('open', !!k); wrap.setAttribute('aria-hidden', !k);
-    if (k && !REDUCE && p.innerHTML) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: EASE });
+    if (k && !REDUCE && p.innerHTML) fadeFrom(p, { duration: 160 });
     if (k) p.innerHTML = `<h3>${esc(k.title)} 미리보기</h3><ul class="list-clean">${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><a class="more-link" href="${k.href}">${esc(k.title)} 열기</a>`;
   });
 

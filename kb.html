@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1F2A44">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1F2A44">
 <title>GUTS 지식베이스</title>
 <meta name="claude:search" content="GUTS 지식베이스. 다섯 축의 핵심 문헌을 관계망으로 펼친 문헌 지도, 강연 라이브러리, 서가, 방법 가이드, 개념 Q&A, 연구자 스포트라이트, 학습 경로를 한 페이지에 모았습니다.">
 <link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
@@ -16,7 +18,7 @@
   .lit-side h3{font-size:var(--s-text-md);margin:0 0 var(--p-space-2)}
   .lit-side h3 span,.lit-side h3 b{color:var(--s-accent)}
   .lit-side li{cursor:pointer;padding:var(--p-space-2);border-radius:var(--p-radius-4);font-size:var(--s-text-sm);transition:background-color var(--s-motion-hover) var(--s-ease-out)}
-  .lit-side li:hover{background:var(--s-surface-inverse)}
+  @media (hover:hover) and (pointer:fine){.lit-side li:hover{background:var(--s-surface-inverse)}}
   .lit-side li.on{background:var(--s-accent);color:var(--s-on-accent)}
   .lit-side ul{list-style:none;margin:0 0 var(--p-space-4);padding:0}
   .talk .who{font-weight:var(--p-weight-600)}
@@ -26,7 +28,7 @@
   .methods{list-style:none;padding:0;margin:var(--p-space-5) 0 var(--p-space-6);display:flex;flex-wrap:wrap;gap:var(--p-space-2)}
   .methods span{border:1px solid var(--s-line);border-radius:var(--p-radius-4);padding:var(--p-space-2) var(--p-space-3);font-weight:var(--p-weight-500);font-size:var(--s-text-sm);background:var(--s-surface)}
   .qbtn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:var(--p-space-4);width:100%;cursor:pointer;background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius-surface);padding:var(--c-item-pad);font-size:var(--s-text-lg);font-weight:var(--p-weight-600);line-height:1.45;transition:border-color var(--s-motion-hover) var(--s-ease-out),transform var(--s-motion-press) var(--s-ease-out)}
-  .qbtn:hover{border-color:var(--s-line-strong)}
+  @media (hover:hover) and (pointer:fine){.qbtn:hover{border-color:var(--s-line-strong)}}
   .qbtn:active{transform:scale(var(--c-btn-press-scale))}
   .qbtn:focus-visible{outline:2px solid var(--s-focus);outline-offset:3px}
   .qbtn small{font-size:var(--s-text-sm);font-weight:var(--p-weight-500);color:var(--s-text-muted)}

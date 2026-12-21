@@ -161,11 +161,12 @@
       highlight(id) { highlight(id); },
       select(id) { locked = id; highlight(id); },
       reheat(a) { alpha = a || .8; start(); },
-      showUpTo(step) {
+      showUpTo(step, still) { // still: 자리 잡힌 위치 그대로 켜고 끄기만(물리 계산 없음 — 스크롤 연동용)
         nodes.forEach(n => {
           const was = n.on; n.on = (n.step || 0) <= step;
-          if (n.on && !was) { const p = [...n.nb].map(k => byId[k]).find(m => m.on); if (p) { n.x = p.x + (rand() - .5) * 20; n.y = p.y + (rand() - .5) * 20; } }
+          if (n.on && !was && !still) { const p = [...n.nb].map(k => byId[k]).find(m => m.on); if (p) { n.x = p.x + (rand() - .5) * 20; n.y = p.y + (rand() - .5) * 20; } }
         });
+        if (still) return render();
         alpha = .7; if (REDUCE) { for (let i = 0; i < 200; i++) tick(); } render(); start();
       },
       setGroups(fn) {
