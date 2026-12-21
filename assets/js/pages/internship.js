@@ -16,12 +16,15 @@
   const steps = $$('#steps li'); let cur = 0;
   const go = i => {
     cur = i; net.select('s' + i);
-    steps.forEach((li, j) => { li.classList.toggle('on', j === i); li.setAttribute('aria-pressed', j === i); });
+    steps.forEach((li, j) => { li.classList.toggle('on', j === i); li.firstChild.setAttribute('aria-pressed', j === i); });
     $('#cycle-cap').textContent = (i + 1) + '. ' + S[i];
   };
-  steps.forEach((li, i) => { li.style.cursor = 'pointer'; li.tabIndex = 0; li.setAttribute('role', 'button');
-    const f = () => go(i);
-    li.addEventListener('click', f); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  // 단계마다 진짜 버튼(키보드·스크린리더 기본 동작) — li 안의 글자를 버튼으로 감싼다
+  steps.forEach((li, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'step-btn';
+    b.append(...li.childNodes); li.append(b);
+    b.addEventListener('click', () => go(i));
+  });
   go(0);
 
   /* Workshop 맛보기 */
