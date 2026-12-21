@@ -360,9 +360,9 @@ h2 .title-en{font-size:.55em}
 .gl-tile.logo{padding:8px}
 .gl-tile.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .gl-it.lg{--t:clamp(64px,13cqi,92px)} .gl-it.md{--t:clamp(48px,9.5cqi,64px)} .gl-it.sm{--t:clamp(40px,7cqi,48px)}
-.gl-it.sun .gl-tile{background:var(--s-accent);border-color:var(--s-accent);color:var(--s-on-accent)}
-.gl-it.navy .gl-tile{background:var(--s-bg-inverse);border-color:var(--s-bg-inverse);color:var(--s-text-inverse)}
-.gl-it.light .gl-tile{background:var(--s-bg-sunken);border-color:var(--s-line)}
+.gl-it.t-sun .gl-tile{background:var(--s-accent);border-color:var(--s-accent);color:var(--s-on-accent)}
+.gl-it.t-navy .gl-tile{background:var(--s-bg-inverse);border-color:var(--s-bg-inverse);color:var(--s-text-inverse)}
+.gl-it.t-light .gl-tile{background:var(--s-bg-sunken);border-color:var(--s-line)}
 .gl-lb{font-size:var(--s-text-sm);font-weight:var(--p-weight-600);line-height:1.3;color:var(--s-text)}
 .gl-lb small{display:block;font-size:var(--s-text-xs);font-weight:var(--p-weight-500);color:var(--s-text-muted);margin-top:2px}
 .gl-it.sm .gl-lb{font-size:var(--s-text-xs)}
@@ -375,9 +375,17 @@ h2 .title-en{font-size:.55em}
 .navy .gl-lines line{stroke:var(--s-text-inverse)}
 .navy .gl-lb{color:var(--s-text-inverse)} .navy .gl-lb small,.navy .gl-cap{color:var(--s-text-inverse-muted)}
 .navy .gl-tile{background:var(--s-surface-inverse);color:var(--s-text-inverse);border-color:var(--s-line-inverse);box-shadow:none}
-.navy .gl-it.light .gl-tile{background:var(--s-text-inverse);color:var(--s-text)}
+.navy .gl-it.t-light .gl-tile{background:var(--s-text-inverse);color:var(--s-text)}
+/* 중간 상자(데스크톱 2단의 한쪽 등): 타일·글자를 줄여 겹치지 않게 */
+@container (max-width:600px){
+  .gl-it{max-width:7.6em}
+  .gl-lb{font-size:var(--s-text-xs)}
+  .gl-lb small{font-size:11px}
+  .gl-it.lg{--t:60px} .gl-it.md{--t:44px} .gl-it.sm{--t:36px}
+  .gl-tile{border-radius:var(--p-radius-8)}
+}
 /* 좁은 상자: 겹치지 않도록 격자로 */
-@container (max-width:480px){
+@container (max-width:360px){
   .gl-stage{aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:var(--p-space-4) var(--p-space-3)}
   .gl-lines{display:none}
   .gl-it{position:static;translate:none;max-width:none}

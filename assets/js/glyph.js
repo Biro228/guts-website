@@ -81,7 +81,7 @@
       : `<span class="gl-tile">${icon(it.icon)}</span>`;
     box.innerHTML = `<div class="gl-stage">
       <svg class="gl-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${links.map(line).join('')}</svg>
-      ${opt.items.map(it => `<button type="button" class="gl-it ${it.size || 'md'} ${it.tone || ''}" data-id="${esc(it.id)}" aria-pressed="false"
+      ${opt.items.map(it => `<button type="button" class="gl-it ${it.size || 'md'}${it.tone ? ' t-' + it.tone : ''}" data-id="${esc(it.id)}" aria-pressed="false"
         style="left:${(it.x / W * 100).toFixed(2)}%;top:${(it.y / H * 100).toFixed(2)}%">${tile(it)}<span class="gl-lb">${esc(it.label)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span></button>`).join('')}
     </div>${opt.hint || opt.caption !== false ? `<p class="gl-cap" aria-live="polite">${esc(opt.hint || '')}</p>` : ''}`;
 
@@ -89,7 +89,7 @@
     let cur = null;
     function paint(id, cls) {
       ls.forEach((l, i) => { const [a, b] = links[i]; l.classList.toggle(cls, !!id && (a === id || b === id)); });
-      if (cls === 'on') btns.forEach(b => b.classList.toggle('dim', !!id && b.dataset.id !== id && !byId[id].nb.has(b.dataset.id)));
+      if (cls === 'on' && opt.dim !== false) btns.forEach(b => b.classList.toggle('dim', !!id && b.dataset.id !== id && !byId[id].nb.has(b.dataset.id)));
     }
     function select(id) {
       cur = id && byId[id] ? id : null;

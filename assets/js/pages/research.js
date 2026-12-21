@@ -11,14 +11,13 @@
     ['p-ebd', 'EBD & Peer Relationships', ['ebd', 'context']], ['p-qti', 'QTI', ['teacher']], ['p-pti', 'Professional Teacher Identity', ['teacher']],
     ['p-school', 'GUTS School Project', ['context', 'dynamics', 'bully']], ['p-sf', 'SchoolFriends', ['context', 'dynamics']]
   ];
-  const nodes = TOP.map(([id, en, ko], i) => {
-    const a = -Math.PI / 2 + i / 5 * Math.PI * 2;
-    return { id, label: ko, tip: en, r: 15, cls: 'sun', big: true, x: 300 + Math.cos(a) * 150, y: 200 + Math.sin(a) * 140, ax: 300 + Math.cos(a) * 150, ay: 200 + Math.sin(a) * 140 };
-  });
+  const TI = { context: 'school', dynamics: 'network', teacher: 'teacher', ebd: 'heart', bully: 'shield' };
+  const items = TOP.map(([id, en, ko], i) => { const a = -Math.PI / 2 + i / 5 * Math.PI * 2; return { id, icon: TI[id], tone: 'navy', label: ko, tip: en, x: 300 + Math.cos(a) * 200, y: 200 + Math.sin(a) * 165 }; });
+  const PP = { 'p-ebd': ['heart', 215, 228], 'p-qti': ['chat', 300, 330], 'p-pti': ['pen', 515, 265], 'p-school': ['monogram', 300, 175], 'p-sf': ['data', 410, 80] };
+  P.forEach(([id, name, ts]) => { const [ic, x, y] = PP[id]; items.push({ id, [ic === 'monogram' ? 'logo' : 'icon']: ic, tone: 'light', size: ic === 'monogram' ? 'md' : 'sm', label: name, tip: '프로젝트 · ' + name + ' — ' + ts.map(t => TOP.find(x => x[0] === t)[2]).join(', '), x, y }); });
   const links = [];
-  TOP.forEach((t, i) => links.push([t[0], TOP[(i + 1) % 5][0], 180]));
-  P.forEach(([id, name, ts]) => { nodes.push({ id, r: 9, cls: 'alt', tip: '프로젝트 · ' + name, label: '' }); ts.forEach(t => links.push([id, t, 90])); });
-  const net = Net.mount($('#net-topics'), { nodes, links }, { label: '다섯 연구 주제와 프로젝트의 관계망', hint: '해바라기색 = 연구 주제 · 흰 노드 = 프로젝트', lock: true });
+  P.forEach(([id, , ts]) => ts.forEach(t => links.push([id, t])));
+  const net = Glyph.board($('#net-topics'), { w: 600, h: 400, items, links, label: '다섯 연구 주제와 프로젝트를 잇는 그림', hint: '네이비 = 연구 주제 · 밝은 칸 = 프로젝트', onPick: id => $$('[data-t]').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === id)) });
 
   $('#topic-cards').innerHTML = TOP.map(([id, en, ko]) => `<button type="button" class="card topic press" data-t="${id}" aria-pressed="false"><b>${esc(en)}</b><span>${esc(ko)}</span></button>`).join('');
   $('#topic-cards').addEventListener('click', e => {

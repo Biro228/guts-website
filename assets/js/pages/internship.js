@@ -3,15 +3,12 @@
   const { $, $$ } = G;
   const S = ['GUTS Begins', 'Research Seminar', 'Workshop 1·2', '사례연구', 'Internal Workshop', 'Open Workshop', 'GUTS Finale'];
 
-  /* 1년 흐름: 단계 노드가 원으로 이어지고, 인턴(흰 노드)들이 그 사이를 오갑니다 */
-  const cx = 300, cy = 200, R = 150, nodes = [], links = [];
-  S.forEach((s, i) => {
-    const a = -Math.PI / 2 + i / S.length * Math.PI * 2;
-    nodes.push({ id: 's' + i, label: s, r: 11, cls: i === 0 || i === 6 ? 'sun' : '', big: true, x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * .85, fixed: true, nodrag: true });
-    links.push(['s' + i, 's' + ((i + 1) % S.length), 1]);
-  });
-  for (let i = 0; i < 10; i++) { nodes.push({ id: 'm' + i, r: 6, cls: 'alt', tip: '인턴', ax: cx, ay: cy }); links.push(['m' + i, 's' + (i % S.length), 70]); }
-  const net = Net.mount($('#net-cycle'), { nodes, links }, { label: 'GUTS Internship 1년 흐름 순환도', charge: 500 });
+  /* 1년 흐름: 마스코트를 가운데 두고 7단계 아이콘이 원을 따라 이어집니다 */
+  const IC = ['sun', 'seminar', 'users', 'clipboard', 'chat', 'megaphone', 'trophy'];
+  const TIP = ['학기 초, GUTS와 Internship이 함께 여는 첫 모임', '연구 세미나 — 핵심 문헌과 방법을 함께 읽기', 'Workshop 1·2 — 측정 문항 고르기와 데이터 처리 실습', '사례연구 — 실제 학급에서 측정하고 교사용 리포트 만들기', 'Internal Workshop — 서로의 사례를 발표하고 토론', 'Open Workshop — 교사와 학교에 결과를 공개', '학기 말, 한 해를 돌아보는 GUTS Finale'];
+  const items = [{ id: 'c', logo: 'mascot', size: 'lg', label: 'GUTS Internship', tip: 'GUTS Internship 1년 흐름', x: 300, y: 195 }];
+  S.forEach((s, i) => { const a = -Math.PI / 2 + i / S.length * Math.PI * 2; items.push({ id: 's' + i, icon: IC[i], label: (i + 1) + '. ' + s, tip: TIP[i], tone: i === 0 || i === 6 ? 'sun' : '', x: 300 + Math.cos(a) * 215, y: 190 + Math.sin(a) * 140 }); });
+  const net = Glyph.board($('#net-cycle'), { w: 600, h: 400, items, toggle: false, caption: false, dim: false, label: 'GUTS Internship 1년 흐름 순환도', links: S.map((s, i) => ['s' + i, 's' + ((i + 1) % S.length)]), onPick: id => id && id[0] === 's' && go(+id.slice(1)) });
 
   const steps = $$('#steps li'); let cur = 0;
   const go = i => {

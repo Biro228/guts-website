@@ -2,29 +2,31 @@
 {
   const { $, $$, esc } = G;
 
-  /* 머리 그림: 예비교사(흰 노드)와 현직교사(네이비 노드)가 이어진 학습공동체 */
+  /* 머리 그림: GUTS 로고를 가운데 두고, 학습공동체가 함께 하는 일들 */
   {
-    const nodes = [], links = [], r = Net.rng('about-hero');
-    for (let i = 0; i < 14; i++) nodes.push({ id: 'p' + i, cls: 'alt', tip: '예비교사', r: 7 });
-    for (let i = 0; i < 10; i++) nodes.push({ id: 't' + i, tip: '현직교사', r: 8 });
-    nodes.push({ id: 'pi', cls: 'sun', r: 12, label: 'GUTS', big: true, tip: '전문적 학습공동체' });
-    nodes.forEach((n, i) => { if (n.id !== 'pi') { links.push([n.id, nodes[Math.floor(r() * 24)].id]); if (i % 3 === 0) links.push([n.id, 'pi']); } });
-    Net.mount($('#net-structure'), { nodes, links }, { label: '예비교사와 현직교사가 이어진 관계망', hint: '흰 노드 예비교사 · 네이비 노드 현직교사' });
+    const R = [['p', 'cap', '예비교사', '학부생 인턴 — 교사가 되기 전에 실제 교실 데이터를 다뤄 봅니다.'], ['t', 'teacher', '현직 교사', '대학원 GUTS — 자기 교실의 또래관계를 연구로 다룹니다.'],
+      ['c', 'clipboard', '사례연구', '학급 하나를 측정하고, 그리고, 교사에게 리포트로 돌려줍니다.'], ['d', 'chart', '측정·시각화', '또래지명, 소시오메트리, 관계망 그림.'],
+      ['s', 'school', '협력 학교', '학교와 교사의 동의 아래 함께 연구합니다.'], ['b', 'book', '문헌 읽기', '여섯 축의 핵심 문헌과 국제 강연을 함께 읽고 듣습니다.'], ['k', 'chat', '함께 토론', 'Workshop과 세미나에서 사례를 같이 해석합니다.']];
+    const items = [{ id: 'g', logo: 'monogram', size: 'lg', tone: 'light', label: 'GUTS', sub: '전문적 학습공동체', tip: 'GUTS — 예비교사와 현직교사가 함께 배우는 전문적 학습공동체.', x: 300, y: 190 }];
+    R.forEach(([id, icon, label, tip], i) => { const a = -Math.PI / 2 + i / R.length * Math.PI * 2; items.push({ id, icon, label, tip, size: 'md', tone: i < 2 ? 'sun' : '', x: 300 + Math.cos(a) * 215, y: 195 + Math.sin(a) * 150 }); });
+    Glyph.board($('#net-structure'), { w: 600, h: 400, items, links: R.map(r => ['g', r[0]]).concat([['p', 't']]), label: '예비교사와 현직교사가 GUTS 안에서 함께 하는 일들', hint: '아이콘을 누르면 설명이 나옵니다.' });
   }
 
   /* 구조 그림: 김진구 교수 → GUTS / Internship → 공동 모임 */
   {
-    const nodes = [
-      { id: 'pi', label: '김진구 교수', r: 14, cls: 'sun', x: 300, y: 50, fixed: true, big: true },
-      { id: 'guts', label: 'GUTS · 대학원', r: 16, x: 150, y: 170, ax: 150, ay: 170, big: true },
-      { id: 'intern', label: 'GUTS Internship · 학부', r: 16, cls: 'alt', x: 450, y: 170, ax: 450, ay: 170, big: true },
-      { id: 'meet', label: 'GUTS Begins / Finale', r: 14, cls: 'sun', x: 300, y: 330, fixed: true, big: true }
-    ], links = [['pi', 'guts', 150], ['pi', 'intern', 150], ['guts', 'meet', 150], ['intern', 'meet', 150]];
-    for (let i = 0; i < 7; i++) {
-      nodes.push({ id: 'g' + i, r: 6, tip: '현직 교사 멤버' }); links.push(['g' + i, 'guts', 45]);
-      nodes.push({ id: 'i' + i, r: 6, cls: 'alt', tip: '학부생 인턴' }); links.push(['i' + i, 'intern', 45]);
-    }
-    const net = Net.mount($('#net-structure2'), { nodes, links }, { h: 380, label: '김진구 교수 아래 GUTS와 GUTS Internship, 공동 모임으로 이어지는 구조도' });
+    const net = Glyph.board($('#net-structure2'), {
+      w: 600, h: 380, label: '김진구 교수 아래 GUTS와 GUTS Internship, 공동 모임으로 이어지는 구조도',
+      items: [
+        { id: 'pi', icon: 'compass', tone: 'sun', label: '김진구 교수', sub: '지도', tip: '김진구 교수(부산교육대학교)가 두 갈래를 함께 지도합니다.', x: 300, y: 50 },
+        { id: 'guts', logo: 'monogram-ivory', tone: 'navy', size: 'lg', label: 'GUTS · 대학원', tip: 'GUTS — 현직 교사 중심의 대학원 과정.', x: 160, y: 185 },
+        { id: 'intern', logo: 'mascot', size: 'lg', label: 'GUTS Internship · 학부', tip: 'GUTS Internship — 학부생 인턴.', x: 440, y: 185 },
+        { id: 'meet', icon: 'calendar', tone: 'sun', label: 'GUTS Begins / Finale', tip: '학기 초·말, 두 갈래가 모두 모이는 공동 모임.', x: 300, y: 320 },
+        { id: 'gm', icon: 'teacher', size: 'sm', label: '현직 교사 멤버', tip: '현직 교사 멤버.', x: 45, y: 300 },
+        { id: 'im', icon: 'pen', size: 'sm', label: '학부생 인턴', tip: '학부생 인턴.', x: 555, y: 300 }
+      ],
+      links: [['pi', 'guts'], ['pi', 'intern'], ['guts', 'meet'], ['intern', 'meet'], ['guts', 'gm'], ['intern', 'im']],
+      onPick: id => $$('[data-focus]').forEach(x => x.setAttribute('aria-pressed', x.dataset.focus === id))
+    });
     $$('[data-focus]').forEach(b => b.addEventListener('click', () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
       $$('[data-focus]').forEach(x => x.setAttribute('aria-pressed', 'false'));

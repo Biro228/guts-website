@@ -21,9 +21,11 @@
       ['groningen', '흐로닝언 Groningen', 150, 110], ['turku', '투르쿠 Turku', 300, 60]
     ];
     const tips = { busan: 'GUTS · 부산교육대학교', nijmegen: 'Radboud University — 2024.01 첫 사례연구 발표, Peer Lab', utrecht: 'Utrecht', groningen: 'Groningen', turku: 'University of Turku — INVEST' };
-    const nodes = cities.map(([id, label, x, y]) => ({ id, label, x, y, ax: x, ay: y, r: id === 'busan' ? 16 : 11, cls: id === 'busan' ? 'sun' : 'alt', big: true, tip: tips[id] }));
-    const links = cities.slice(1).map(c => ['busan', c[0], 420]).concat([['nijmegen', 'utrecht', 80], ['nijmegen', 'groningen', 140], ['groningen', 'turku', 160]]);
-    Net.mount($('#net-world'), { nodes, links }, { h: 320, charge: 200, label: '부산과 네덜란드·핀란드 협력 도시를 잇는 연결도', hint: '위치는 개념도입니다' });
+    const items = cities.map(([id, label, x, y]) => id === 'busan'
+      ? { id, logo: 'monogram', tone: 'light', size: 'lg', label, tip: tips[id], x: 520, y: 200 }
+      : { id, icon: 'pin', size: 'md', label, tip: tips[id], ...{ nijmegen: { x: 180, y: 260 }, utrecht: { x: 70, y: 180 }, groningen: { x: 200, y: 90 }, turku: { x: 360, y: 45 } }[id] });
+    items.push({ id: 'fly', icon: 'plane', tone: 'sun', size: 'sm', label: '교류', tip: '2024.01 Radboud 첫 사례연구 발표 이후, 네덜란드·핀란드 연구자들과 공동 연구와 방문을 이어 갑니다.', x: 370, y: 200 });
+    Glyph.board($('#net-world'), { w: 600, h: 320, items, links: [['busan', 'fly'], ['fly', 'nijmegen'], ['fly', 'turku'], ['nijmegen', 'utrecht'], ['nijmegen', 'groningen'], ['groningen', 'turku']], label: '부산과 네덜란드·핀란드 협력 도시를 잇는 연결도', hint: '위치는 개념도입니다. 도시를 눌러 보세요.' });
   }
 
   /* 멤버 카드 (data/content.js 의 GUTS.members 가 채워지면 표시) */
