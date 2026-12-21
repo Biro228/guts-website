@@ -1,2 +1,6 @@
 # Taste 스킬 예시 자산(약 122MB) — skills-lock.json 기준으로 재설치 가능
 .claude/skills/design-taste-frontend/assets/
+
+# 디자인 스킬 점검 산출물(캡처·보고서)
+.taste-skill/
+.impeccable/
