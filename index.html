@@ -32,12 +32,15 @@
   .stage .net line{stroke:var(--s-text-inverse);opacity:.28}
   .stage .net circle.n.pale{fill:var(--p-navy-300);stroke:var(--s-bg-inverse);opacity:.85}
   .stage .net.dim line{opacity:.06}
+  .stage .net .sig line{opacity:1}
+  .stage .net .sig line.far{stroke:var(--s-accent)}
   .stage .net.dim circle.n.pale{opacity:.25}
   .stage .net line.hot{stroke:var(--s-accent);opacity:1}
   .stage .net circle.n.hot{fill:var(--s-accent)}
   .net circle.n.hub{fill:var(--s-text-inverse);stroke:none;cursor:default}
   .net circle.n.vis{opacity:0}
   .net text.hubt{fill:var(--s-text);stroke:none;font:var(--p-weight-700) var(--p-size-18) var(--s-font-latin);letter-spacing:.02em}
+  .net.dim text.hubt{opacity:1}
 
   .guide{border-top:1px solid var(--s-line-inverse);padding-top:var(--p-space-4);min-height:9.5em}
   .guide.on{border-top-color:var(--s-accent)}

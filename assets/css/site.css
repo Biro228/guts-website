@@ -209,6 +209,9 @@ th{font-weight:var(--p-weight-600);background:var(--s-bg-sunken)}
 .navy .net text{fill:var(--s-text-inverse);stroke:var(--s-bg-inverse)}
 .navy .net line.hot{stroke:var(--s-accent);opacity:1}
 .navy .net circle.n.hot{fill:var(--s-accent)}
+.net .sig line{stroke:var(--p-ivory-50);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.22 2;opacity:1;pointer-events:none}
+.net .sig line.far{stroke:var(--s-accent)}
+.net .sig-ring{fill:none;stroke:var(--s-accent);stroke-width:2;pointer-events:none}
 .net .g1{fill:var(--s-accent)!important}
 .net .g2{fill:var(--p-navy-900)!important}
 .net .g3{fill:var(--p-navy-300)!important}

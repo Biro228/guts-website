@@ -41,6 +41,7 @@
     picked = picked === id ? null : id;
     G.setVisitor(picked);
     net.select(picked);
+    if (fromUser) signal(picked);
     soc.querySelectorAll('.vbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === picked));
     const v = GUTS.visitors.find(x => x.id === picked), box = $('#guide'), L = $('#g-links');
     box.classList.toggle('on', !!v);
@@ -50,6 +51,39 @@
     if (!REDUCE && fromUser) box.querySelectorAll('#g-title,#g-text,#g-links').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, delay: i * 30, easing: EASE, fill: 'backwards' }));
     L.innerHTML = v ? '<ul class="g-list">' + v.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('') + '</ul><button type="button" class="btn primary sm press" id="g-ask">Ask GUTS에 물어보기</button>' : '';
     if (v) $('#g-ask').addEventListener('click', () => { G.resetChat(); G.openChat(); });
+  }
+
+  /* ---------- 첫 화면 효과: 고른 사람에게서 퍼지는 신호 ----------
+     노드를 고르면 해바라기색 신호가 그 사람의 연결선을 따라 이웃으로, 한 번 더 그 다음 이웃으로 흐른다.
+     관계망 안에서만 움직이고(겹치는 배경 효과 없음), 한 번 흐르고 끝난다. SVG 선 몇 개, 1초 미만. */
+  const sigG = document.createElementNS(NS, 'g');
+  sigG.setAttribute('class', 'sig'); sigG.setAttribute('aria-hidden', 'true');
+  net.svg.insertBefore(sigG, net.svg.children[1]); // 선 위, 노드 아래
+  function signal(id) {
+    sigG.replaceChildren(); // 다시 고르면 이전 신호는 즉시 정리(끊김 없는 교체)
+    const ego = id && net.byId[id]; if (!ego || REDUCE || !Element.prototype.animate) return;
+    const seen = new Set([ego]), hops = [[], []];
+    net.links.forEach(l => { if (l.s === ego || l.t === ego) { const o = l.s === ego ? l.t : l.s; hops[0].push([ego, o]); seen.add(o); } });
+    hops[0].forEach(([, m]) => net.links.forEach(l => {
+      if (l.s !== m && l.t !== m) return; const o = l.s === m ? l.t : l.s;
+      if (!seen.has(o)) { hops[1].push([m, o]); seen.add(o); }
+    }));
+    hops.forEach((list, h) => list.forEach(([a, b], i) => {
+      const ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', a.x); ln.setAttribute('y1', a.y); ln.setAttribute('x2', b.x); ln.setAttribute('y2', b.y);
+      ln.setAttribute('pathLength', '1'); if (h) ln.setAttribute('class', 'far');
+      sigG.append(ln);
+      ln.animate([{ strokeDashoffset: .22 }, { strokeDashoffset: -1 }], { duration: h ? 460 : 520, delay: h ? 300 + i * 18 : i * 24, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both' })
+        .finished.then(() => ln.remove()).catch(() => {});
+      if (b.id === 'hub') {
+        const ring = document.createElementNS(NS, 'circle');
+        ring.setAttribute('cx', b.x); ring.setAttribute('cy', b.y); ring.setAttribute('r', b.r);
+        ring.setAttribute('class', 'sig-ring'); ring.style.transformBox = 'fill-box'; ring.style.transformOrigin = 'center';
+        sigG.append(ring);
+        ring.animate([{ transform: 'scale(1)', opacity: .7 }, { transform: 'scale(1.45)', opacity: 0 }], { duration: 520, delay: (h ? 300 : 0) + 380, easing: EASE, fill: 'both' })
+          .finished.then(() => ring.remove()).catch(() => {});
+      }
+    }));
   }
   // 이전 방문 때 고른 유형 복원
   const saved = G.visitor(); if (saved) pick(saved.id, false);
