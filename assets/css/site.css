@@ -5,15 +5,14 @@
    - 규칙: 아이보리 바탕 위에 해바라기색 "글자" 금지 (면·선·점으로만)
    ========================================================= */
 :root{
-  --ivory:#F7F3EC; --ivory2:#EFE8DC;
-  --navy:#1F2A44;  --navy2:#2C3A5C; --navy3:#3A4A70;
-  --sun:#F2B632;   --white:#FFFFFF;
-  --sans:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --serif:'Noto Serif KR','Nanum Myeongjo',Georgia,serif;
-  --max:1240px; --gut:max(5vw,20px);
-  --r:16px; --r-sm:10px;
-  --header-h:72px;
-  color-scheme:light;
+  /* 이전 이름 → 2층 의미 토큰 별칭 (3단계 재작성 때 제거) */
+  --ivory:var(--s-bg); --ivory2:var(--s-bg-sunken);
+  --navy:var(--s-text); --navy2:var(--s-surface-inverse); --navy3:var(--p-navy-700);
+  --sun:var(--s-accent); --white:var(--s-surface);
+  --sans:var(--s-font-body); --serif:var(--s-font-display);
+  --max:var(--s-container); --gut:var(--s-gutter);
+  --r:var(--s-radius-surface); --r-sm:var(--s-radius-control);
+  --header-h:var(--s-header-h);
 }
 *,*::before,*::after{box-sizing:border-box}
 *{min-width:0}

@@ -1,0 +1,201 @@
+/* =========================================================
+   GUTS 디자인 토큰 — 세 층 (design-system 스킬 방식)
+     1층 원시값   --p-*   : 실제 값. 이름에 뜻이 없다.
+     2층 의미값   --s-*   : 역할. 페이지 CSS는 여기부터 쓴다.
+     3층 컴포넌트 --c-*   : 부품별 값. 의미값만 참조한다.
+   규칙
+     · 원시값은 이 파일 밖에서 쓰지 않는다.
+     · 해바라기(sun)는 "고른 사람 / 지금 선택된 것"에만 쓴다. 장식 금지.
+     · 아이보리 바탕 위 해바라기 글자 금지(대비 1.6) → 글자는 --s-accent-ink.
+   ========================================================= */
+
+/* ---------- 1층: 원시값 ---------- */
+:root{
+  /* 색 — 로고에서 온 세 색 + 단계 */
+  --p-navy-950:#141B2E;
+  --p-navy-900:#1F2A44;   /* 로고 네이비 */
+  --p-navy-800:#2C3A5C;
+  --p-navy-700:#3A4A70;
+  --p-navy-500:#5A6582;   /* 회색 대신 네이비 계열 중간 톤 */
+  --p-navy-300:#8FA3C8;
+  --p-navy-100:#DCE1EC;
+
+  --p-ivory-50:#FAF8F4;   /* 종이 — 페이지 바탕 */
+  --p-ivory-100:#F7F3EC;  /* 로고 아이보리 */
+  --p-ivory-200:#EFE8DC;
+  --p-ivory-300:#D9D3C7;  /* 선 */
+
+  --p-sun-500:#F2B632;    /* 로고 해바라기 */
+  --p-sun-200:#FCE7B0;
+  --p-sun-800:#8A5D00;    /* 밝은 바탕 위 글자용 해바라기 */
+
+  --p-white:#FFFFFF;
+  --p-alert-700:#A3361F;
+
+  /* 글꼴 — 한 가족(IBM Plex Sans KR) + 시스템 대체 */
+  --p-font-plex:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --p-font-plex-latin:'IBM Plex Sans','IBM Plex Sans KR',system-ui,sans-serif;
+
+  /* 글자 크기 — 『타이포그래픽 스타일의 요소』 고전 음계 */
+  --p-size-12:.75rem;  --p-size-14:.875rem; --p-size-16:1rem;   --p-size-18:1.125rem;
+  --p-size-21:1.3125rem; --p-size-24:1.5rem; --p-size-30:1.875rem; --p-size-36:2.25rem;
+  --p-size-48:3rem;    --p-size-60:3.75rem; --p-size-72:4.5rem;
+
+  --p-weight-400:400; --p-weight-500:500; --p-weight-600:600; --p-weight-700:700;
+  --p-leading-tight:1.18; --p-leading-snug:1.4; --p-leading-body:1.75;
+  --p-track-tight:-.022em; --p-track-0:0;
+
+  /* 간격 — 4px 바탕 */
+  --p-space-1:4px;  --p-space-2:8px;  --p-space-3:12px; --p-space-4:16px;
+  --p-space-5:20px; --p-space-6:24px; --p-space-8:32px; --p-space-10:40px;
+  --p-space-12:48px; --p-space-16:64px; --p-space-20:80px; --p-space-24:96px; --p-space-32:128px;
+
+  /* 모서리 */
+  --p-radius-2:2px; --p-radius-4:4px; --p-radius-8:8px; --p-radius-12:12px; --p-radius-full:999px;
+
+  /* 그림자 — 떠 있는 층(챗봇·대화상자)에만 */
+  --p-shadow-float:0 24px 48px -24px rgb(20 27 46 / .45), 0 2px 6px rgb(20 27 46 / .12);
+
+  /* 움직임 */
+  --p-dur-80:80ms; --p-dur-140:140ms; --p-dur-220:220ms; --p-dur-420:420ms; --p-dur-700:700ms;
+  --p-ease-out:cubic-bezier(.23,1,.32,1);        /* 빠르게 나가서 부드럽게 멈춤 */
+  --p-ease-in-out:cubic-bezier(.77,0,.175,1);   /* 화면 안에서 자리 옮김 */
+  --p-ease-drawer:cubic-bezier(.32,.72,0,1);    /* 펼치기·서랍 */
+
+  /* 레이아웃 */
+  --p-measure-body:68ch; --p-measure-lead:56ch;
+  --p-container:1240px;
+}
+
+/* ---------- 2층: 의미값 ---------- */
+:root{
+  color-scheme:light;
+
+  /* 면 */
+  --s-bg:var(--p-ivory-50);
+  --s-bg-sunken:var(--p-ivory-200);       /* 들어간 띠: 표 머리, 묶음 배경 */
+  --s-surface:var(--p-white);             /* 누를 수 있는 항목의 면 */
+  --s-bg-inverse:var(--p-navy-900);       /* 무대(히어로·지식베이스) */
+  --s-surface-inverse:var(--p-navy-800);
+
+  /* 글 */
+  --s-text:var(--p-navy-900);
+  --s-text-muted:var(--p-navy-500);
+  --s-text-inverse:var(--p-ivory-100);
+  --s-text-inverse-muted:var(--p-navy-300);
+
+  /* 선 */
+  --s-line:var(--p-ivory-300);
+  --s-line-strong:var(--p-navy-900);
+  --s-line-inverse:rgb(247 243 236 / .18);
+
+  /* 강조 = 선택 */
+  --s-accent:var(--p-sun-500);            /* 면·점·선 */
+  --s-accent-ink:var(--p-sun-800);        /* 밝은 바탕의 강조 글자 */
+  --s-accent-soft:var(--p-sun-200);
+  --s-on-accent:var(--p-navy-900);
+  --s-focus:var(--p-sun-500);
+  --s-danger:var(--p-alert-700);
+
+  /* 글꼴 역할 */
+  --s-font-body:var(--p-font-plex);
+  --s-font-display:var(--p-font-plex);
+  --s-font-latin:var(--p-font-plex-latin);
+
+  /* 글자 크기 역할 (반응형) */
+  --s-text-xs:var(--p-size-12);
+  --s-text-sm:var(--p-size-14);
+  --s-text-md:var(--p-size-16);
+  --s-text-lg:clamp(var(--p-size-16),1.6vw,var(--p-size-18));
+  --s-text-lead:clamp(var(--p-size-18),2vw,var(--p-size-21));
+  --s-title-sm:clamp(var(--p-size-18),2vw,var(--p-size-21));
+  --s-title-md:clamp(var(--p-size-24),3vw,var(--p-size-30));
+  --s-title-lg:clamp(var(--p-size-30),4.4vw,var(--p-size-48));
+  --s-display:clamp(2.5rem,6.4vw,var(--p-size-72));
+
+  /* 간격 역할 */
+  --s-gap-inline:var(--p-space-2);
+  --s-gap-stack:var(--p-space-4);
+  --s-gap-group:var(--p-space-8);
+  --s-gap-grid:clamp(var(--p-space-5),2.4vw,var(--p-space-8));
+  --s-section-y:clamp(var(--p-space-16),9vw,var(--p-space-32));
+  --s-section-y-tight:clamp(var(--p-space-12),6vw,var(--p-space-20));
+  --s-gutter:max(5vw,var(--p-space-5));
+  --s-container:var(--p-container);
+  --s-header-h:64px;
+
+  /* 모서리 역할 */
+  --s-radius-control:var(--p-radius-4);
+  --s-radius-surface:var(--p-radius-8);
+  --s-radius-float:var(--p-radius-12);
+  --s-radius-node:var(--p-radius-full);   /* 동그라미 = 관계망의 사람(노드)에만 */
+
+  /* 움직임 역할 */
+  --s-motion-press:var(--p-dur-80);
+  --s-motion-hover:var(--p-dur-140);
+  --s-motion-state:var(--p-dur-220);
+  --s-motion-enter:var(--p-dur-420);
+  --s-motion-stage:var(--p-dur-700);
+  --s-ease-out:var(--p-ease-out);
+  --s-ease-move:var(--p-ease-in-out);
+  --s-ease-drawer:var(--p-ease-drawer);
+}
+
+/* ---------- 3층: 컴포넌트값 ---------- */
+:root{
+  /* 머리 */
+  --c-header-bg:var(--s-bg-inverse);
+  --c-header-text:var(--s-text-inverse);
+  --c-header-current:var(--s-accent);
+
+  /* 버튼 */
+  --c-btn-h:48px;
+  --c-btn-px:var(--p-space-5);
+  --c-btn-radius:var(--s-radius-control);
+  --c-btn-font:var(--p-weight-600) var(--s-text-md)/1 var(--s-font-body);
+  --c-btn-primary-bg:var(--s-accent);
+  --c-btn-primary-text:var(--s-on-accent);
+  --c-btn-secondary-border:var(--s-line-strong);
+  --c-btn-press-scale:.97;
+
+  /* 고르개(필터·탭) — 알약 대신 각진 토글 */
+  --c-toggle-h:40px;
+  --c-toggle-radius:var(--s-radius-control);
+  --c-toggle-border:var(--s-line);
+  --c-toggle-on-bg:var(--s-text);
+  --c-toggle-on-text:var(--s-text-inverse);
+
+  /* 항목(누를 수 있는 카드) */
+  --c-item-bg:var(--s-surface);
+  --c-item-border:var(--s-line);
+  --c-item-border-hover:var(--s-line-strong);
+  --c-item-radius:var(--s-radius-surface);
+  --c-item-pad:clamp(var(--p-space-5),2.4vw,var(--p-space-8));
+
+  /* 목록 줄(카드 대신) */
+  --c-row-pad-y:var(--p-space-4);
+  --c-row-line:var(--s-line);
+
+  /* 태그 */
+  --c-tag-bg:var(--s-bg-sunken);
+  --c-tag-text:var(--s-text);
+  --c-tag-radius:var(--p-radius-2);
+  --c-tag-font:var(--p-weight-500) var(--s-text-xs)/1.5 var(--s-font-body);
+
+  /* 관계망 */
+  --c-net-line:var(--s-text);
+  --c-net-node:var(--s-text);
+  --c-net-ego:var(--s-accent);
+  --c-net-label:var(--p-weight-600) var(--s-text-sm) var(--s-font-body);
+
+  /* Ask GUTS */
+  --c-ask-fab-bg:var(--s-bg-inverse);
+  --c-ask-fab-text:var(--s-text-inverse);
+  --c-ask-panel-bg:var(--s-surface);
+  --c-ask-panel-radius:var(--s-radius-float);
+  --c-ask-shadow:var(--p-shadow-float);
+
+  /* 대화상자 */
+  --c-sheet-radius:var(--s-radius-float);
+  --c-sheet-backdrop:rgb(20 27 46 / .6);
+}
