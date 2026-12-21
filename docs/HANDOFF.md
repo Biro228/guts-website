@@ -14,7 +14,30 @@
 ## 지금 상태
 - 11개 페이지가 모두 있음: index, about, people, guts, internship, research, cases, kb, news, members, en.
 - 7단계 리디자인 계획을 모두 마쳤음. 기록은 `docs/redesign/01~07*.md`와 `DESIGN.md`에 있음.
-- 마지막 작업 커밋: 4961b50 (인수인계 훅). 그 앞 290be25 (페이지 제목 한/영 병기).
+- 마지막 작업 커밋: d3d62c4 (아이콘·로고 그림). 그 앞 c2c98c2 (지식 베이스·사례연구 내용), 52d7b0d (library.js 데이터).
+- 배포: guts-homepage `1515867`, 실서버에서 JS 오류 없음을 확인했음.
+- **지식 베이스·사례연구 내용 (완료)**
+  - 데이터는 `data/library.js`에 있음. 모든 html이 content.js 다음에 불러옴.
+    - 강연 36편: 전부 유튜브 링크, 한 줄 소개, 핵심 3가지, 교실 팁.
+    - 문헌 6축 59편: 한 줄 소개와 Google Scholar 검색 링크(PDF·DOI 추측 없음), 관련 강연 링크.
+    - 사례 21건(학교는 A초~M초 기호) + 2026-1 5건 "정리 중".
+  - kb.html:
+    - 문헌 목록을 누르면 소개와 링크가 펼쳐짐.
+    - 강연 목록: 행사·주제 필터, 검색, "핵심 3가지" 펼치기, "유튜브에서 보기". `kb.html#talk-N`으로 바로 열림.
+    - Mikami 스포트라이트.
+  - cases.html: 카드를 누르면 상세 `<dialog>`가 열림 (학급 맥락 / 측정 설계 / 수집 / 분석 / 발견 / 교실 시사점 / 관련 문헌·강연 / 같은 주제 사례). `cases.html#GC-…`로 바로 열림.
+- **아이콘·로고 그림 (완료)**
+  - `assets/js/glyph.js`의 `Glyph.board(box,{items,links,onPick})`와 `Glyph.icon(name)`.
+  - 타일은 `<button aria-pressed>`. 상자 폭 360px 이하에서는 격자로, 600px 이하에서는 작은 타일로 바뀜.
+  - 관계망 17개 중 8개를 바꿨음:
+    - home `#net-branches`
+    - about `#net-structure`, `#net-structure2`
+    - guts `#net-tracks`
+    - internship `#net-cycle`
+    - research `#net-topics`
+    - people `#net-world`
+    - kb `#net-spot`
+  - tone 클래스는 `t-sun`/`t-navy`/`t-light`. `.navy`는 섹션 클래스와 겹치므로 쓰지 말 것.
 - **배포 사이트(별도 저장소)**: `Biro228/guts-homepage`의 `main` 브랜치이고, 주소는 https://biro228.github.io/guts-homepage/
   - 이 컨테이너에서는 `/home/user/guts-homepage`에 스테이징용 클론이 있음.
   - 배포 방법: guts-website에서 바뀐 사이트 파일(*.html, assets/, data/)을 복사한 뒤 커밋하고 `git push origin main`.
@@ -33,19 +56,11 @@
   - 채팅으로 키를 받지 말 것.
 
 ## 남은 일
-0. **진행 중 (사용자 최우선 요청):**
-   - ① 사례연구(cases)와 지식베이스(kb)를 노션의 구체적인 내용으로 채우기.
-     - 강연은 제목, 발표자, 행사·연도, 무엇에 대한 강의인지, **유튜브 링크**까지.
-     - 논문은 각각 무엇에 대한 것인지.
-     - 강연 DB: `collection://43d32384-cc9a-81f4-9927-000b0811c755` (36편, URL 속성은 `userDefined:URL`).
-     - 문헌: Selected Literature (읽기만).
-     - 사례: 아카이브 DB 2df32384cc9a805cbd3add60af38c94f.
-     - **데이터 완료:** `data/library.js` (강연 36편 전부 유튜브 링크·요약·핵심 3가지·교실 팁 / 문헌 6축 59편, 한 줄 소개·관련 강연 링크 / 사례 21건 익명 요약 + 2026-1 5건 정리 중).
-       content.js에서 해당 부분은 빠졌고, 모든 html이 content.js 다음에 library.js를 불러옴. home.js 미리보기도 새 필드(sp/t/ev/yr)로 바꿈.
-     - **남은 것:** `assets/js/pages/kb.js`(논문 객체 p.id·p.t·p.about·p.talk 사용, 강연 목록을 필터+펼침+"유튜브에서 보기"로, kb.html의 .todo 제거), `cases.js`(카드 펼침: 연구 질문/학급 맥락/측정(학생·교사)/수집/분석·시각화/관찰/교실 시사점), 그 뒤 ② 아이콘 작업.
-     - 학교명은 A초~M초 기호만. ADHD·함구증·글쓰기 부진·학생 이름은 일부러 뺐음.
-   - ② 관계망 이미지의 절반 정도를 상황에 맞는 아이콘이나 GUTS 로고(`assets/logos/`)로 바꾸기. 인터랙티브하게.
-   - 끝나면 guts-homepage에도 배포하고, 실서버에서 확인.
+0. 사용자 피드백 기다리는 중 (내용 채우기와 아이콘 작업은 배포까지 끝났음). 알려진 작은 문제:
+   - cases.html 데스크톱의 CLS가 약 0.11.
+     - 원인: 웹폰트가 늦게 적용되면서 히어로 h1 줄바꿈이 바뀜. 이번 작업 전부터 있던 문제.
+     - 고치는 방법 후보: title-en 줄바꿈 고정, 또는 대체 글꼴 size-adjust.
+   - 서가 탭의 Ph.D·대형 프로젝트 설명은 아직 `.todo` (화면에는 안 보임).
 1. Members 페이지의 노션 링크 주소 (⬜)
 2. 연구윤리·데이터 관리·저자 순서 문서 (⬜)
 3. 소식 사진 (동의받은 것만)
