@@ -32,7 +32,7 @@
     $('#member-tabs').hidden = false;
     const draw = b => { $('#member-grid').innerHTML = M.filter(m => !b || m.branch === b).map(m => `
       <article class="card"><h3>${esc(m.name)}</h3>
-      <div class="small">${esc(m.affil || '')} · ${esc(m.branch)}${m.role ? ' · ' + esc(m.role) : ''}</div>
+      <div class="small">${[m.affil, m.branch, m.role].filter(Boolean).map(esc).join(' · ')}</div>
       <div style="margin-top:8px">${(m.topics || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></article>`).join(''); };
     $('#member-tabs').addEventListener('click', e => { const b = e.target.closest('[data-branch]'); if (!b) return; $('#member-tabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.branch); });
     draw('');
