@@ -11,7 +11,6 @@
       const part = q && sec(s, q);
       if (q && !part) return '';
       return `<button type="button" class="card story press" data-i="${i}">
-        <div class="cover">${Net.cover('story-' + s.id)}</div>
         <span class="tier">${esc(s.tier)}</span><h3>${esc(s.title)}</h3>
         <p>${esc(part ? part.text : s.excerpt)}</p></button>`;
     }).join('');

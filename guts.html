@@ -13,16 +13,17 @@
 <style>
   .track-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
   .track{transition:opacity .3s,transform .3s}
-  .track dl{margin:0}.track dt{font-weight:700;font-size:14px;margin-top:14px;opacity:.75}.track dd{margin:2px 0 0}
-  .track-grid.focus-r .track[data-t=t]{opacity:.35}
-  .track-grid.focus-t .track[data-t=r]{opacity:.35}
-  .courses{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));counter-reset:c;list-style:none;padding:0;margin:0}
-  .courses li{background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r-sm);padding:14px 16px;font-weight:500;transition:background .2s,transform .2s}
-  .courses li:hover{background:var(--sun);transform:translateY(-3px)}
-  .courses li::before{counter-increment:c;content:counter(c,decimal-leading-zero);display:block;font-size:13px;font-weight:700;opacity:.6}
-  .outputs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-  .outputs div{background:var(--navy2);border-radius:var(--r-sm);padding:22px 18px;font-family:var(--serif);font-size:20px;font-weight:700;border-bottom:4px solid var(--sun)}
-  .accept{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);line-height:1.5;border-left:6px solid var(--sun);padding-left:18px}
+  .track dl{margin:0}.track dt{font-weight:var(--p-weight-600);font-size:var(--s-text-sm);margin-top:var(--p-space-4);color:var(--s-text-muted)}.track dd{margin:var(--p-space-1) 0 0}
+  .card.dark.track dt{color:var(--s-text-inverse-muted)}
+  .track h3 small{display:block;font-size:var(--s-text-sm);font-weight:var(--p-weight-500);color:var(--s-text-muted);letter-spacing:0;margin-top:var(--p-space-1)}
+  .card.dark.track h3 small{color:var(--s-text-inverse-muted)}
+  .track-grid.focus-r .track[data-t=t],.track-grid.focus-t .track[data-t=r]{opacity:.38}
+  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));column-gap:var(--s-gap-grid);counter-reset:c;list-style:none;padding:0;margin:0;border-top:1px solid var(--s-line-strong)}
+  .courses li{padding:var(--p-space-3) 0 var(--p-space-3) 2.4em;border-bottom:1px solid var(--s-line);font-weight:var(--p-weight-500);position:relative}
+  .courses li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:var(--p-space-3);font-size:var(--s-text-sm);color:var(--s-text-muted);font-variant-numeric:tabular-nums}
+  .outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:1px solid var(--s-line-inverse)}
+  .outputs div{padding:var(--p-space-4) var(--p-space-4) var(--p-space-4) 0;font-size:var(--s-title-sm);font-weight:var(--p-weight-600);border-bottom:1px solid var(--s-line-inverse);font-family:var(--s-font-latin)}
+  .accept{font-size:var(--s-title-md);font-weight:var(--p-weight-500);line-height:1.45;letter-spacing:-.015em}
 </style>
 </head>
 <body data-page="guts">
@@ -31,8 +32,7 @@
 <section class="wrap page-hero">
   <div class="split">
     <div>
-      <p class="kicker">GUTS · 대학원 과정</p>
-      <h1>학교 및 교육심리 전공<span class="en">GUTS Graduate Program</span></h1>
+      <h1>학교 및 교육심리 전공</h1>
       <p class="lead" id="goal">요즘 학급, 예전 같지 않습니다. 또래관계와 또래괴롭힘을 제대로 다룰 줄 아는 전문가가 그 어느 때보다 필요합니다. 이 전공은 학교심리학 기반의 전문성과 데이터로 말하는 근거 기반 컨설팅에서 출발합니다. 이론 교과로 안목을 기르고, 실습 교과로 직접 설계·실행·평가하며, 창의 융합 교과로 학생·학부모·동료와 협업하는 법까지 익힙니다.</p>
       <div class="btn-row"><a class="btn primary" href="#admission">입학 요건</a><a class="btn" href="#tracks">두 트랙 비교</a></div>
     </div>
@@ -50,13 +50,13 @@
     </div>
     <div class="track-grid" id="track-grid">
       <article class="card dark track" data-t="r">
-        <h3>연구자 트랙 <span style="font-family:var(--sans);font-size:.75em;font-weight:500;opacity:.8">Research</span></h3>
+        <h3>연구자 트랙 <small lang="en">Research</small></h3>
         <dl><dt>지향</dt><dd>학위논문·국제학술지 출판</dd>
         <dt>분석 과목</dt><dd>Research Methods Basic → SEM / Multilevel / SNA</dd>
         <dt>공통</dt><dd>Peer Relationship 1–4, Research Supervision, Academic English</dd></dl>
       </article>
       <article class="card track" data-t="t">
-        <h3>교사교육자·데이터과학 트랙 <span style="font-family:var(--sans);font-size:.75em;font-weight:500;opacity:.8">Teacher Education & Data Science</span></h3>
+        <h3>교사교육자·데이터과학 트랙 <small lang="en">Teacher Education & Data Science</small></h3>
         <dl><dt>지향</dt><dd>교사연수·학교 컨설팅·모니터링 시스템</dd>
         <dt>분석 과목</dt><dd>Identity Development, Psycho-educational Assessment, Personality, Child Abnormal Psychology, Data Science, Monitoring System Development</dd>
         <dt>공통</dt><dd>Peer Relationship 1–4, Research Supervision, Academic English</dd></dl>
@@ -69,8 +69,8 @@
 <!-- 4-3 세부 교육과정 -->
 <section class="band tight" id="courses">
   <div class="wrap">
-    <h2 class="reveal">세부 교육과정 12과목</h2>
-    <ol class="courses reveal" id="course-list" style="margin-top:20px"></ol>
+    <h2>세부 교육과정 12과목</h2>
+    <ol class="courses" id="course-list" style="margin-top:20px"></ol>
   </div>
 </section>
 
@@ -145,7 +145,7 @@
     <h2>자주 묻는 질문</h2>
     <details class="qa todo"><summary>현직 교사가 아니어도 지원할 수 있나요?</summary><div class="a">[답변]</div></details>
     <details class="qa"><summary>영어 성적이 꼭 필요한가요?</summary><div class="a">연구자 트랙은 Academic English가 필수이며 IELTS 6.0 이상을 요건으로 합니다. <span class="todo">[교사교육자 트랙 기준 확인]</span></div></details>
-    <details class="qa"><summary>사례연구는 어떻게 준비하나요?</summary><div class="a">사례연구 아카이브와 "How to do a Case Study"에서 시작하세요. GUTS Internship에서 먼저 경험해 볼 수 있습니다. <br><a href="cases.html">사례연구 아카이브 →</a></div></details>
+    <details class="qa"><summary>사례연구는 어떻게 준비하나요?</summary><div class="a">사례연구 아카이브와 "How to do a Case Study"에서 시작하세요. GUTS Internship에서 먼저 경험해 볼 수 있습니다. <br><a href="cases.html">사례연구 아카이브</a></div></details>
     <details class="qa"><summary>수업은 언제 열리나요?</summary><div class="a">야간 주 2회, 하이브리드로 운영합니다.</div></details>
     <p style="margin-top:24px"><button class="btn dark" type="button" onclick="G.openChat('입학 요건이 어떻게 되나요?')">더 궁금하면 Ask GUTS</button></p>
   </div>

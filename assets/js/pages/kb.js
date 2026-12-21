@@ -39,8 +39,8 @@
   const T = GUTS.talks;
   $('#talk-n').textContent = T.total; $('#talk-s').textContent = T.summarized;
   $('#talk-grid').innerHTML = T.items.map(t => `
-    <article class="card talk"><div class="cover">${Net.cover('talk-' + t.title)}</div>
-    <div class="ev">${esc(t.event)}</div><div class="who">${esc(t.who)}</div><h3 style="font-family:var(--sans);font-size:17px;margin-top:4px">${esc(t.title)}</h3></article>`).join('');
+    <article class="card talk">
+    <div class="ev">${esc(t.event)}</div><div class="who">${esc(t.who)}</div><h3>${esc(t.title)}</h3></article>`).join('');
 
   /* ---------- 방법 가이드 데모 ---------- */
   Net.classDemo($('#net-method'), $('#demo-ctl'), 'method-guide', { n: 24, groups: 4, h: 360 });

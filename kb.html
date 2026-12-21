@@ -11,34 +11,35 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-  .jump{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-  .jump a{flex:none}
   .lit{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
-  .lit-side{background:var(--navy2);border-radius:var(--r);padding:20px 22px;max-height:520px;overflow:auto}
-  .lit-side h3{color:var(--sun);font-family:var(--sans);font-size:17px;margin:0 0 6px}
-  .lit-side li{cursor:pointer;padding:6px 8px;border-radius:6px}
-  .lit-side li:hover,.lit-side li.on{background:var(--sun);color:var(--navy)}
-  .lit-side ul{list-style:none;margin:0 0 16px;padding:0}
-  .talk .who{font-weight:700}
-  .talk .ev{font-size:13px;opacity:.75}
-  .shelf li{padding:8px 0;border-bottom:1px solid rgba(31,42,68,.15)}
-  .methods{display:flex;flex-wrap:wrap;gap:10px}
-  .methods span{background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r-sm);padding:10px 14px;font-weight:700}
-  .qbtn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r);padding:20px;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.45;transition:background .2s,transform .2s}
-  .qbtn:hover,.qbtn:focus-visible{background:var(--sun);transform:translateY(-3px)}
-  .qbtn small{display:block;font-family:var(--sans);font-size:13px;font-weight:500;margin-top:10px;opacity:.75}
-  .path h3{font-family:var(--sans);font-size:18px}
+  .lit-side{border-top:1px solid var(--s-line-inverse);padding-top:var(--p-space-4);max-height:520px;overflow:auto;overscroll-behavior:contain}
+  .lit-side h3{font-size:var(--s-text-md);margin:0 0 var(--p-space-2)}
+  .lit-side h3 span,.lit-side h3 b{color:var(--s-accent)}
+  .lit-side li{cursor:pointer;padding:var(--p-space-2);border-radius:var(--p-radius-4);font-size:var(--s-text-sm);transition:background-color var(--s-motion-hover) var(--s-ease-out)}
+  .lit-side li:hover{background:var(--s-surface-inverse)}
+  .lit-side li.on{background:var(--s-accent);color:var(--s-on-accent)}
+  .lit-side ul{list-style:none;margin:0 0 var(--p-space-4);padding:0}
+  .talk .who{font-weight:var(--p-weight-600)}
+  .talk .ev{font-size:var(--s-text-xs);color:var(--s-text-muted)}
+  .talk h3{font-size:var(--s-text-md);margin:var(--p-space-1) 0 0}
+  .shelf li{padding:var(--p-space-2) 0}
+  .methods{list-style:none;padding:0;margin:var(--p-space-5) 0 var(--p-space-6);display:flex;flex-wrap:wrap;gap:var(--p-space-2)}
+  .methods span{border:1px solid var(--s-line);border-radius:var(--p-radius-4);padding:var(--p-space-2) var(--p-space-3);font-weight:var(--p-weight-500);font-size:var(--s-text-sm);background:var(--s-surface)}
+  .qbtn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:var(--p-space-4);width:100%;cursor:pointer;background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius-surface);padding:var(--c-item-pad);font-size:var(--s-text-lg);font-weight:var(--p-weight-600);line-height:1.45;transition:border-color var(--s-motion-hover) var(--s-ease-out),transform var(--s-motion-press) var(--s-ease-out)}
+  .qbtn:hover{border-color:var(--s-line-strong)}
+  .qbtn:active{transform:scale(var(--c-btn-press-scale))}
+  .qbtn:focus-visible{outline:2px solid var(--s-focus);outline-offset:3px}
+  .qbtn small{font-size:var(--s-text-sm);font-weight:var(--p-weight-500);color:var(--s-text-muted)}
+  .path h3{font-size:var(--s-text-lg)}
 </style>
 </head>
 <body data-page="kb">
 <main>
 
 <section class="wrap page-hero" style="padding-bottom:16px">
-  <p class="kicker">Knowledge Base</p>
-  <h1>지식베이스<span class="en">Knowledge Base</span></h1>
+  <h1>지식베이스</h1>
   <p class="lead">GUTS가 읽고, 듣고, 교실에서 확인한 것들.</p>
-  <nav class="jump" aria-label="지식베이스 바로가기">
-    <a class="pill" href="#literature">문헌 지도</a><a class="pill" href="#talks">강연 라이브러리</a><a class="pill" href="#shelf">서가</a><a class="pill" href="#methods">방법 가이드</a><a class="pill" href="#qa">개념 Q&A</a><a class="pill" href="#spotlight">연구자 스포트라이트</a><a class="pill" href="#paths">학습 경로</a>
+  <nav class="toc scroll" aria-label="지식베이스 바로가기"><a href="#literature">문헌 지도</a><a href="#talks">강연 라이브러리</a><a href="#shelf">서가</a><a href="#methods">방법 가이드</a><a href="#qa">개념 Q&A</a><a href="#spotlight">연구자 스포트라이트</a><a href="#paths">학습 경로</a>
   </nav>
 </section>
 
@@ -88,7 +89,7 @@
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>방법 가이드</h2>
-      <div class="methods" style="margin:18px 0 24px">
+      <div class="methods">
         <span>Basic · 또래지명·소시오메트리, Excel 처리</span><span>SEM</span><span>Multilevel</span><span>SIENA</span><span>Latent Transition Analysis</span><span>Qualitative</span><span>시각화 · R, Infogram, UCINET, SchoolFriends</span><span>CliqueFinder</span>
       </div>
       <div class="card dark">
@@ -114,10 +115,10 @@
     <h2>개념 Q&A</h2>
     <p class="muted">질문을 누르면 Ask GUTS에 바로 물어봅니다.</p>
     <div class="grid" style="--min:240px;margin-top:20px" id="qa-grid">
-      <button type="button" class="qbtn">인기와 사회적 선호는 어떻게 다른가<small>Ask GUTS에 물어보기 →</small></button>
-      <button type="button" class="qbtn">CPCQ로 또래지위를 대체할 수 있나<small>Ask GUTS에 물어보기 →</small></button>
-      <button type="button" class="qbtn">클릭이란 무엇인가<small>Ask GUTS에 물어보기 →</small></button>
-      <button type="button" class="qbtn">교사의 '보이지 않는 손'이란<small>Ask GUTS에 물어보기 →</small></button>
+      <button type="button" class="qbtn">인기와 사회적 선호는 어떻게 다른가<small>Ask GUTS에 물어보기</small></button>
+      <button type="button" class="qbtn">CPCQ로 또래지위를 대체할 수 있나<small>Ask GUTS에 물어보기</small></button>
+      <button type="button" class="qbtn">클릭이란 무엇인가<small>Ask GUTS에 물어보기</small></button>
+      <button type="button" class="qbtn">교사의 '보이지 않는 손'이란<small>Ask GUTS에 물어보기</small></button>
     </div>
   </div>
 </section>

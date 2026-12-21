@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GUTS 홈</title>
-<meta name="claude:search" content="GUTS(Growing Up Together in Schools) 또래관계 연구·실천 공동체의 홈페이지. 관계망 그림에서 방문자 유형을 눌러 맞춤 안내를 받고, 두 갈래 과정과 지식베이스, 최근 소식을 둘러봅니다. 아이보리 바탕에 네이비와 해바라기색, 움직이는 소시오그램이 특징인 연구실 사이트.">
+<meta name="claude:search" content="GUTS(Growing Up Together in Schools) 또래관계 연구·실천 공동체의 홈페이지. 관계망 그림에서 방문자 유형을 눌러 맞춤 안내를 받고, 두 갈래 과정과 지식베이스, 최근 소식을 둘러봅니다. 네이비 무대 위 관계망에서 고른 사람만 해바라기색으로 켜지는 연구실 사이트.">
 <meta name="description" content="또래관계로 학급을 읽고, 연구와 교실을 잇습니다. 대학원 과정의 GUTS와 학부 인턴 과정의 GUTS Internship.">
 <link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,92 +12,129 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-  /* Home 전용 */
-  .hero{display:grid;gap:clamp(32px,5vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center;padding-block:clamp(40px,7vw,80px)}
-  .hero .en{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.2vw,20px);margin:-6px 0 18px;opacity:.85}
-  .picker{display:flex;flex-direction:column;align-items:center;gap:14px}
-  .picker>p{margin:0;font-weight:700;text-align:center}
-  .soc{position:relative;width:100%;max-width:540px}
-  .soc .vbtn{position:absolute;transform:translate(-50%,-50%);background:var(--ivory);color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:7px 13px;font-size:clamp(13px,1.6vw,15px);font-weight:700;white-space:nowrap;cursor:pointer;min-height:38px;z-index:2;transition:background .2s,box-shadow .2s,transform .15s}
-  .soc .vbtn:hover{background:#FCE7B0}
-  .soc .vbtn[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 6px rgba(242,182,50,.35)}
-  .soc .vbtn:active{transform:translate(-50%,-50%) scale(.95)}
-  .net circle.n.hub{fill:var(--navy);stroke:none;cursor:default}
+  /* Home 전용 — 값은 tokens.css의 의미값만 */
+  .stage{background:var(--s-bg-inverse);color:var(--s-text-inverse)}
+  .hero{display:grid;column-gap:clamp(var(--p-space-8),5vw,var(--p-space-20));grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head head" "copy pick";align-items:start;padding-block:clamp(var(--p-space-12),5vw,var(--p-space-16)) clamp(var(--p-space-12),5vw,var(--p-space-16))}
+  .hero-head{grid-area:head}.hero-copy{grid-area:copy;padding-top:var(--p-space-4)}.picker{grid-area:pick}
+  @media (max-width:960px){.hero{grid-template-columns:1fr;grid-template-areas:"head" "copy" "pick"}}
+  .hero h1{font-size:clamp(2.5rem,7vw,5.25rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 var(--p-space-3)}
+  .hero .en{font-size:var(--s-text-lead);font-weight:var(--p-weight-500);color:var(--s-accent);margin:0 0 var(--p-space-8);font-family:var(--s-font-latin);max-width:none}
+  .hero .lead{color:var(--s-text-inverse);opacity:.92;margin-bottom:var(--p-space-8)}
+  .hero .affil{margin:var(--p-space-8) 0 0;padding-top:var(--p-space-4);border-top:1px solid var(--s-line-inverse);font-size:var(--s-text-sm);color:var(--s-text-inverse-muted);max-width:none}
+
+  .picker{display:flex;flex-direction:column;gap:var(--p-space-4)}
+  .picker>.ask-who{margin:0;font-weight:var(--p-weight-600);font-size:var(--s-text-lg)}
+  .soc{position:relative;width:100%}
+  .soc .vbtn{position:absolute;transform:translate(-50%,-50%);background:var(--s-bg-inverse);color:var(--s-text-inverse);border:1.5px solid var(--s-text-inverse);border-radius:var(--s-radius-node);padding:var(--p-space-2) var(--p-space-3);font-size:clamp(var(--p-size-14),1.5vw,var(--p-size-16));font-weight:var(--p-weight-600);white-space:nowrap;cursor:pointer;min-height:40px;z-index:2;transition:background-color var(--s-motion-hover) var(--s-ease-out),color var(--s-motion-hover) var(--s-ease-out),border-color var(--s-motion-hover) var(--s-ease-out),transform var(--s-motion-press) var(--s-ease-out);-webkit-tap-highlight-color:transparent}
+  .soc .vbtn:hover{border-color:var(--s-accent)}
+  .soc .vbtn[aria-pressed=true]{background:var(--s-accent);border-color:var(--s-accent);color:var(--s-on-accent)}
+  .soc .vbtn:active{transform:translate(-50%,-50%) scale(.96)}
+  .stage .net line{stroke:var(--s-text-inverse);opacity:.28}
+  .stage .net circle.n.pale{fill:var(--p-navy-300);stroke:var(--s-bg-inverse);opacity:.85}
+  .stage .net.dim line{opacity:.06}
+  .stage .net.dim circle.n.pale{opacity:.25}
+  .stage .net line.hot{stroke:var(--s-accent);opacity:1}
+  .stage .net circle.n.hot{fill:var(--s-accent)}
+  .net circle.n.hub{fill:var(--s-text-inverse);stroke:none;cursor:default}
   .net circle.n.vis{opacity:0}
-  .net text.hubt{fill:var(--ivory);stroke:none;font:700 17px var(--sans)}
-  .pulse{fill:none;stroke:var(--sun);stroke-width:3;transform-box:fill-box;transform-origin:center}
-  @media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2.4s ease-out infinite}}
-  @keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
-  .guide{width:100%;max-width:540px;border:1.5px solid var(--navy);border-radius:14px;padding:18px 20px;transition:background .3s}
-  .guide.on{background:var(--white)}
-  .guide b{display:block;font-size:17px;margin-bottom:4px}
-  .guide p{margin:0;font-size:15px;line-height:1.65}
-  .guide .btn-row{margin-top:14px;gap:8px}
-  .branch{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
-  .branch img{width:72px;height:72px;object-fit:contain;flex:none}
-  .branch>div{flex:1 1 240px}
-  .branch .t{font-size:clamp(20px,3vw,24px);font-weight:700;margin-bottom:6px}
-  .branch .t span{font-weight:500;font-size:.8em}
-  .card.dark .branch .t span{color:var(--sun);font-weight:700}
-  .stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-  .stat{border-top:3px solid var(--navy);padding-top:14px}
-  .stat .big-num{font-family:var(--serif)}
-  .stat small.note{display:block;font-size:13px;opacity:.75;margin-top:6px}
-  .kb-card{display:block;width:100%;text-align:left;cursor:pointer}
-  .kb-card[aria-expanded=true]{background:var(--navy2)!important;border-color:var(--sun)!important}
-  .kb-card .go{margin-top:12px;font-size:14px;font-weight:700;color:var(--sun)}
-  .kb-preview{margin-top:20px;background:var(--ivory);color:var(--navy);border-radius:var(--r);padding:24px}
-  .kb-preview[hidden]{display:none}
-  .kb-preview a{color:var(--navy)}
-  .news-card time{font-size:14px;font-weight:700;opacity:.75}
-  .news-card .t{font-size:19px;font-weight:700;margin:6px 0}
+  .net text.hubt{fill:var(--s-text);stroke:none;font:var(--p-weight-700) var(--p-size-18) var(--s-font-latin);letter-spacing:.02em}
+
+  .guide{border-top:1px solid var(--s-line-inverse);padding-top:var(--p-space-4);min-height:9.5em}
+  .guide.on{border-top-color:var(--s-accent)}
+  .guide b{display:block;font-size:var(--s-text-lg);margin-bottom:var(--p-space-1)}
+  .guide p{margin:0;color:var(--s-text-inverse-muted);font-size:var(--s-text-md);line-height:1.65}
+  .guide.on p{color:var(--s-text-inverse)}
+  .guide #g-links{margin-top:var(--p-space-4);display:flex;flex-wrap:wrap;gap:var(--p-space-3) var(--p-space-6);align-items:center}
+  .g-list{display:flex;flex-wrap:wrap;gap:var(--p-space-2) var(--p-space-5);list-style:none;margin:0;padding:0}
+  .g-list a{font-weight:var(--p-weight-600);text-decoration-color:var(--s-accent);min-height:44px;display:inline-flex;align-items:center}
+
+  .branches{display:grid;gap:var(--s-gap-grid);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:stretch;margin-top:var(--p-space-8)}
+  .branch{display:grid;grid-template-columns:64px 1fr;gap:var(--p-space-5);align-items:start}
+  .branch img{width:64px;height:64px;object-fit:contain}
+  .branch .t{font-size:var(--s-title-sm);font-weight:var(--p-weight-600);margin:0 0 var(--p-space-2);letter-spacing:-.01em}
+  .branch .t span{display:block;font-size:var(--s-text-sm);font-weight:var(--p-weight-500);color:var(--s-text-muted);letter-spacing:0;margin-top:2px}
+  .card.dark .branch .t span{color:var(--s-text-inverse-muted)}
+  .branch .dot-list{margin:0 0 var(--p-space-4)}
+  .branch .btn-row{gap:var(--p-space-3) var(--p-space-5)}
+  .card.dark .more-link{text-decoration-color:var(--s-accent)}
+  @media (max-width:480px){.branch{grid-template-columns:1fr}.branch img{width:52px;height:52px}}
+  .meet{display:grid;gap:var(--p-space-8);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;margin-top:var(--s-section-y-tight)}
+  @media (max-width:960px){.meet{grid-template-columns:1fr}}
+
+  /* 숫자: 한 줄 표 */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:1px solid var(--s-line-strong)}
+  .stat{padding:var(--p-space-5) var(--p-space-5) var(--p-space-5) 0;display:grid;grid-template-rows:auto auto 1fr;gap:var(--p-space-1)}
+  .stat+.stat{border-left:1px solid var(--s-line);padding-left:var(--p-space-5)}
+  .stat .lbl{font-weight:var(--p-weight-600)}
+  .stat small.note{display:block;font-size:var(--s-text-xs);color:var(--s-text-muted)}
+  @media (max-width:560px){.stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--s-line)}}
+
+  .kb-card{display:flex!important;flex-direction:column;gap:var(--p-space-2);min-height:100%}
+  .kb-card .kb-num{min-height:3rem;color:var(--s-accent)}
+  .kb-card h3{margin:var(--p-space-2) 0 0}
+  .kb-card p{margin:0;font-size:var(--s-text-sm)}
+  .kb-card .go{margin-top:auto;padding-top:var(--p-space-4);display:inline-flex;align-items:center;gap:var(--p-space-1);font-size:var(--s-text-sm);font-weight:var(--p-weight-600)}
+  .kb-card .go svg{transition:transform var(--s-motion-state) var(--s-ease-out)}
+  .kb-card[aria-expanded=true]{border-color:var(--s-accent)!important}
+  .kb-card[aria-expanded=true] .go svg{transform:rotate(180deg)}
+  .kb-preview{margin-top:var(--p-space-6);background:var(--s-surface-inverse);border-radius:var(--s-radius-surface);padding:var(--c-item-pad)}
+  .kb-preview h3{margin-bottom:var(--p-space-3)}
+  .kb-preview .list-clean{margin-bottom:var(--p-space-4)}
+
+  .news-card time{font-size:var(--s-text-sm);color:var(--s-text-muted)}
+  .news-card h3{margin:var(--p-space-2) 0}
+  .news-card p{font-size:var(--s-text-sm);margin:0}
 </style>
 </head>
 <body data-page="home">
 <main>
 
 <!-- 1. 히어로 + 소시오그램 방문자 선택기 -->
-<section class="wrap hero" id="top">
-  <div>
-    <p class="kicker">BNUE · 또래관계 연구와 실천 공동체</p>
-    <h1>교사인 척 하는 연습은<br>이제, 그만.</h1>
-    <p class="en">Fully Ready, not pretend to be ready.</p>
-    <p class="lead">또래관계로 학급을 읽고, 연구와 교실을 잇습니다. 대학원 과정의 GUTS와 학부 인턴 과정의 GUTS Internship이 함께 자랍니다.</p>
-    <div class="btn-row" style="margin-top:28px">
-      <a class="btn primary" href="cases.html">사례연구 둘러보기</a>
-      <a class="btn" href="guts.html">대학원 과정 알아보기</a>
+<section class="stage navy" id="top">
+  <div class="wrap hero">
+    <div class="hero-head">
+      <h1>교사인 척 하는 연습은<br>이제, 그만.</h1>
+      <p class="en" lang="en">Fully Ready, not pretend to be ready.</p>
     </div>
-  </div>
-  <div class="picker">
-    <p>누구신가요? 관계망에서 당신의 자리를 눌러 보세요.</p>
-    <div class="soc" id="soc" role="group" aria-label="방문자 유형 고르기"></div>
-    <div class="guide" id="guide" aria-live="polite">
-      <b id="g-title">노드를 하나 골라 보세요</b>
-      <p id="g-text">GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.</p>
-      <div class="btn-row" id="g-links" hidden></div>
+    <div class="hero-copy">
+      <p class="lead">또래관계로 학급을 읽고, 연구와 교실을 잇습니다. 대학원 과정의 GUTS와 학부 인턴 과정의 GUTS Internship이 함께 자랍니다.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="cases.html">사례연구 둘러보기</a>
+        <a class="btn" href="guts.html">대학원 과정 알아보기</a>
+      </div>
+      <p class="affil">BNUE · 또래관계 연구와 실천 공동체</p>
+    </div>
+    <div class="picker" data-fab-avoid>
+      <p class="ask-who">누구신가요? 관계망에서 당신의 자리를 눌러 보세요.</p>
+      <div class="soc" id="soc" role="group" aria-label="방문자 유형 고르기"></div>
+      <div class="guide" id="guide" aria-live="polite">
+        <b id="g-title">노드를 하나 골라 보세요</b>
+        <p id="g-text">GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.</p>
+        <div id="g-links" hidden></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 2. 두 갈래, 하나의 공동체 -->
-<section class="band tight">
+<section class="band">
   <div class="wrap">
-    <h2 class="reveal">두 갈래, 하나의 공동체</h2>
-    <div class="grid reveal" style="--min:320px;align-items:start;margin-top:24px">
+    <h2>두 갈래, 하나의 공동체</h2>
+    <div class="branches">
       <article class="card dark">
         <div class="branch">
           <img src="assets/logos/logo-monogram-ivory.svg" alt="">
           <div>
-            <div class="t">GUTS <span>대학원 과정</span></div>
+            <h3 class="t">GUTS <span>대학원 과정</span></h3>
             <p>현직 교사가 중심이 되어 학급 또래생태를 연구하고 교사교육으로 잇습니다.</p>
-            <div class="more" id="more-guts"><div><ul class="dot-list" style="margin-bottom:14px">
+            <div class="more" id="more-guts"><div><ul class="dot-list">
               <li>트랙: 연구자 트랙 / 교사교육자·데이터과학 트랙</li>
               <li>입학 요건: 또래관계 사례연구, 공인영어(IELTS 6.0), 연구·교육 경험</li>
               <li>운영: 야간 주 2회, 오프라인+온라인 하이브리드</li>
             </ul></div></div>
-            <div class="btn-row" style="align-items:center">
-              <button class="btn primary press" style="min-height:42px;padding:8px 14px;font-size:14px" data-toggle="#more-guts" data-open-text="접기">자세히 보기</button>
-              <a href="guts.html" style="font-weight:700">전공·입학 안내 →</a>
+            <div class="btn-row">
+              <button class="btn sm press" type="button" data-toggle="#more-guts" data-open-text="접기">자세히 보기</button>
+              <a class="more-link" href="guts.html">전공·입학 안내</a>
             </div>
           </div>
         </div>
@@ -106,25 +143,25 @@
         <div class="branch">
           <img src="assets/logos/GUTS-logo-mascot.svg" alt="">
           <div>
-            <div class="t">GUTS Internship <span>학부 인턴</span></div>
+            <h3 class="t">GUTS Internship <span>학부 인턴</span></h3>
             <p>교대생이 사례연구로 학급을 읽고, 대학원 수업 청강과 PATHS·Academy로 교사의 길을 넓힙니다.</p>
-            <div class="more" id="more-intern"><div><ul class="dot-list" style="margin-bottom:14px">
+            <div class="more" id="more-intern"><div><ul class="dot-list">
               <li>학기별 또래관계 사례연구와 발표</li>
               <li>대학원 수업 청강과 논문 읽기 (선택)</li>
               <li>미래교육원 GUTS Academy, PATHS 워크숍</li>
             </ul></div></div>
-            <div class="btn-row" style="align-items:center">
-              <button class="btn dark press" style="min-height:42px;padding:8px 14px;font-size:14px" data-toggle="#more-intern" data-open-text="접기">자세히 보기</button>
-              <a href="internship.html" style="font-weight:700">인턴 활동 보기 →</a>
+            <div class="btn-row">
+              <button class="btn sm press" type="button" data-toggle="#more-intern" data-open-text="접기">자세히 보기</button>
+              <a class="more-link" href="internship.html">인턴 활동 보기</a>
             </div>
           </div>
         </div>
       </article>
     </div>
-    <div class="split reveal" style="margin-top:32px">
+    <div class="meet">
       <div>
         <p class="lead" style="margin:0">두 갈래는 학기 초·말 공동 모임에서 만나 서로의 연구와 실천을 나눕니다.</p>
-        <p class="small muted" style="margin-top:10px">그림 속 가운데 노드를 눌러 보세요. 두 무리를 잇는 공동 모임입니다.</p>
+        <p class="small muted" style="margin-top:var(--p-space-3)">그림 속 가운데 노드를 눌러 보세요. 두 무리를 잇는 공동 모임입니다.</p>
       </div>
       <div id="net-branches"></div>
     </div>
@@ -134,12 +171,12 @@
 <!-- 3. 숫자로 보는 GUTS -->
 <section class="band tight alt">
   <div class="wrap">
-    <h2 class="reveal">숫자로 보는 GUTS</h2>
-    <div class="stats reveal" style="margin-top:24px">
-      <div class="stat"><div class="big-num"><span data-count="21">21</span>+<small>건</small></div>사례연구<small class="note">2025-2학기 기준</small></div>
-      <div class="stat"><div class="big-num"><span data-count="36">36</span><small>편</small></div>강연</div>
+    <h2>숫자로 보는 GUTS</h2>
+    <div class="stats">
+      <div class="stat"><div class="big-num"><span data-count="21">21</span>+<small>건</small></div><span class="lbl">사례연구</span><small class="note">2025-2학기 기준</small></div>
+      <div class="stat"><div class="big-num"><span data-count="36">36</span><small>편</small></div><span class="lbl">강연</span></div>
       <div class="stat todo"><div class="big-num">[N]<small>편</small></div>핵심 문헌</div>
-      <div class="stat"><div class="big-num"><span data-count="14">14</span><small>명</small></div>국제 협력 연구자<small class="note">Collaborators Spotlight 기준</small></div>
+      <div class="stat"><div class="big-num"><span data-count="14">14</span><small>명</small></div><span class="lbl">국제 협력 연구자</span><small class="note">Collaborators Spotlight 기준</small></div>
       <div class="stat todo"><div class="big-num">[N]<small>곳</small></div>협력 학교</div>
     </div>
   </div>
@@ -149,10 +186,10 @@
 <section class="band navy">
   <div class="wrap">
     <div class="section-head">
-      <div><h2 class="reveal">지식베이스</h2><p class="muted">GUTS가 읽고, 듣고, 교실에서 확인한 것들.</p></div>
-      <a href="kb.html" style="font-weight:700">지식베이스 전체 →</a>
+      <div><h2>지식베이스</h2><p class="muted">GUTS가 읽고, 듣고, 교실에서 확인한 것들.</p></div>
+      <a class="more-link" href="kb.html">지식베이스 전체</a>
     </div>
-    <div class="grid reveal" style="--min:260px" id="kb-cards"></div>
+    <div class="grid" style="--min:260px" id="kb-cards"></div>
     <div class="kb-preview" id="kb-preview" hidden></div>
   </div>
 </section>
@@ -160,8 +197,8 @@
 <!-- 5. 최근 소식 -->
 <section class="band">
   <div class="wrap">
-    <div class="section-head"><h2 class="reveal">소식</h2><a href="news.html" style="font-weight:700">소식 전체 →</a></div>
-    <div class="grid swipe reveal" style="--min:260px" id="news"></div>
+    <div class="section-head"><h2>소식</h2><a class="more-link" href="news.html">소식 전체</a></div>
+    <div class="grid swipe" style="--min:260px" id="news"></div>
   </div>
 </section>
 

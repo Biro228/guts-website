@@ -38,7 +38,6 @@
     $('#count').textContent = `${list.length}건 표시`;
     $('#case-grid').innerHTML = list.length ? list.map(c => `
       <article class="card case">
-        <div class="cover">${Net.cover(c.id)}</div>
         <div class="meta">${esc([c.sem, c.level, TY[c.type]].filter(Boolean).join(' · '))}${c.ready ? '' : '<span class="badge">정리 중</span>'}</div>
         <h3>${esc(c.q)}</h3>
         <div>${c.topics.concat(c.methods).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>

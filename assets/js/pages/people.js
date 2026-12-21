@@ -12,7 +12,7 @@
   }
 
   /* 협력 연구자 이름표 */
-  $('#names').innerHTML = C.map(n => `<span class="tag" style="font-size:14px;padding:6px 10px">${esc(n)}</span>`).join('');
+  $('#names').innerHTML = C.map(n => `<span class="tag">${esc(n)}</span>`).join('');
 
   /* 부산–유럽 연결 지도 (실제 지도가 아닌 위치 개념도) */
   {
@@ -31,7 +31,7 @@
   if (M.length) {
     $('#member-tabs').hidden = false;
     const draw = b => { $('#member-grid').innerHTML = M.filter(m => !b || m.branch === b).map(m => `
-      <article class="card"><div class="cover">${Net.cover('m-' + m.name)}</div><h3 style="font-family:var(--sans)">${esc(m.name)}</h3>
+      <article class="card"><h3>${esc(m.name)}</h3>
       <div class="small">${esc(m.affil || '')} · ${esc(m.branch)}${m.role ? ' · ' + esc(m.role) : ''}</div>
       <div style="margin-top:8px">${(m.topics || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></article>`).join(''); };
     $('#member-tabs').addEventListener('click', e => { const b = e.target.closest('[data-branch]'); if (!b) return; $('#member-tabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.branch); });

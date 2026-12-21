@@ -12,14 +12,15 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .bars{display:flex;flex-direction:column;gap:10px}
-  .bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 3em;gap:12px;align-items:center;font-size:15px}
-  .bar .track{height:22px;background:rgba(247,243,236,.12);border-radius:6px;overflow:hidden}
-  .bar .fill{height:100%;background:var(--sun);border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-  .bar.pending .fill{background:transparent;border:2px dashed var(--sun)}
-  .bar b{text-align:right}
-  .case h3{font-family:var(--sans);font-size:18px;line-height:1.45}
-  .case .meta{font-size:14px;font-weight:700;opacity:.75;margin-bottom:6px}
-  .badge{display:inline-block;background:var(--navy);color:var(--ivory);font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+  .bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 3em;gap:var(--p-space-3);align-items:center;font-size:var(--s-text-sm)}
+  .bar .track{height:14px;background:var(--s-line-inverse);border-radius:var(--p-radius-2);overflow:hidden}
+  .bar .fill{height:100%;background:var(--s-text-inverse);border-radius:var(--p-radius-2);width:0;transition:width var(--s-motion-stage) var(--s-ease-out)}
+  .bar.pending .fill{background:transparent;border:1.5px dashed var(--s-text-inverse)}
+  .bar b{text-align:right;font-variant-numeric:tabular-nums}
+  .case{display:flex;flex-direction:column;gap:var(--p-space-2)}
+  .case h3{font-size:var(--s-text-lg);line-height:1.45;margin:0}
+  .case .meta{font-size:var(--s-text-sm);color:var(--s-text-muted)}
+  .badge{display:inline-block;border:1px solid var(--s-line-strong);color:var(--s-text);font-size:var(--s-text-xs);font-weight:var(--p-weight-600);border-radius:var(--p-radius-2);padding:0 var(--p-space-2);margin-left:var(--p-space-2);vertical-align:1px}
 </style>
 </head>
 <body data-page="cases">
@@ -28,8 +29,7 @@
 <section class="wrap page-hero">
   <div class="split">
     <div>
-      <p class="kicker">Case Archive</p>
-      <h1>사례연구 아카이브<span class="en">Case Archive</span></h1>
+      <h1>사례연구 아카이브</h1>
       <p class="lead">GUTS 멤버들이 실제 학급에서 또래관계를 측정하고, 시각화하고, 교사의 개입까지 고민한 기록입니다. 모든 사례는 학교와 학생을 알아볼 수 없도록 처리했습니다.</p>
       <div class="btn-row" id="demo-ctl" style="gap:8px"></div>
     </div>
@@ -41,7 +41,7 @@
 <section class="band navy tight">
   <div class="wrap split" style="align-items:center">
     <div>
-      <div class="big-num" style="font-family:var(--serif)"><span data-count="21">21</span><small>건</small></div>
+      <div class="big-num"><span data-count="21">21</span><small>건</small></div>
       <p style="margin-top:8px">아카이브에 정리된 사례연구, <span id="asof"></span></p>
       <p class="small muted">점선은 아카이브 밖에서 정리 중인 묶음입니다.</p>
     </div>
@@ -78,10 +78,10 @@
   <div class="wrap">
     <h2>사례연구 하는 법</h2>
     <div class="grid" style="--min:220px;margin-top:20px">
-      <a class="card" href="kb.html#methods" style="text-decoration:none"><h3>How to do a Case Study</h3><span class="small">방법 가이드 →</span></a>
-      <a class="card" href="kb.html#qa" style="text-decoration:none"><h3>또래관계의 측정 및 시각화</h3><span class="small">교수 Q&A →</span></a>
-      <a class="card" href="kb.html#methods" style="text-decoration:none"><h3>SchoolFriends Tutorial</h3><span class="small">방법 가이드 →</span></a>
-      <a class="card" href="kb.html#methods" style="text-decoration:none"><h3>Case Study Guidebook</h3><span class="small">방법 가이드 →</span></a>
+      <a class="card" href="kb.html#methods" ><h3>How to do a Case Study</h3><span class="small">방법 가이드</span></a>
+      <a class="card" href="kb.html#qa" ><h3>또래관계의 측정 및 시각화</h3><span class="small">교수 Q&A</span></a>
+      <a class="card" href="kb.html#methods" ><h3>SchoolFriends Tutorial</h3><span class="small">방법 가이드</span></a>
+      <a class="card" href="kb.html#methods" ><h3>Case Study Guidebook</h3><span class="small">방법 가이드</span></a>
     </div>
   </div>
 </section>

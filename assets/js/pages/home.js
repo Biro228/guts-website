@@ -17,10 +17,8 @@
   const soc = $('#soc');
   const net = Net.mount(soc, { nodes, links }, { w: 520, h: 420, label: 'GUTS를 가운데 둔 방문자 관계망', charge: 120, lock: false,
     onPick: n => { if (GUTS.visitors.some(v => v.id === n.id)) pick(n.id); } });
-  // 가운데 GUTS 노드: 퍼지는 테두리 + 글자
+  // 가운데 GUTS 노드: 글자
   const NS = 'http://www.w3.org/2000/svg', hub = net.byId.hub.el;
-  const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('class', 'pulse'); ring.setAttribute('cx', 260); ring.setAttribute('cy', 205); ring.setAttribute('r', 38);
-  hub.before(ring);
   const ht = document.createElementNS(NS, 'text'); ht.setAttribute('class', 'hubt'); ht.setAttribute('x', 260); ht.setAttribute('y', 211); ht.setAttribute('text-anchor', 'middle'); ht.textContent = 'GUTS';
   net.svg.append(ht);
 
@@ -47,7 +45,7 @@
     $('#g-title').textContent = v ? v.title : '노드를 하나 골라 보세요';
     $('#g-text').textContent = v ? v.hint : 'GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.';
     L.hidden = !v;
-    L.innerHTML = v ? v.links.map(([t, u]) => `<a class="pill press" href="${u}">${esc(t)} →</a>`).join('') + '<button type="button" class="pill press" id="g-ask" style="background:var(--navy);color:var(--ivory)">Ask GUTS에 물어보기</button>' : '';
+    L.innerHTML = v ? '<ul class="g-list">' + v.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('') + '</ul><button type="button" class="btn primary sm press" id="g-ask">Ask GUTS에 물어보기</button>' : '';
     if (v) $('#g-ask').addEventListener('click', () => { G.resetChat(); G.openChat(); });
   }
   // 이전 방문 때 고른 유형 복원
@@ -72,27 +70,25 @@
   ];
   $('#kb-cards').innerHTML = KB.map(k => `
     <button type="button" class="card kb-card press" data-kb="${k.id}" aria-expanded="false" aria-controls="kb-preview">
-      <div class="cover">${Net.cover('kb-' + k.id)}</div>
-      ${k.num ? `<div class="big-num">${k.num}<small>${k.unit}</small></div>` : ''}
-      <h3 style="margin:12px 0 6px;font-family:var(--sans)">${esc(k.title)}</h3>
-      <div class="muted" style="font-size:15px;line-height:1.6">${esc(k.desc)}</div>
-      <div class="go">미리보기 ▾</div>
+      <div class="kb-num">${k.num ? `<span class="big-num">${k.num}<small>${k.unit}</small></span>` : ''}</div>
+      <h3>${esc(k.title)}</h3>
+      <p class="muted">${esc(k.desc)}</p>
+      <span class="go"><span class="go-t">미리보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
     </button>`).join('');
   let kbOpen = null;
   $('#kb-cards').addEventListener('click', e => {
     const b = e.target.closest('[data-kb]'); if (!b) return;
     kbOpen = kbOpen === b.dataset.kb ? null : b.dataset.kb;
-    document.querySelectorAll('[data-kb]').forEach(x => { const on = x.dataset.kb === kbOpen; x.setAttribute('aria-expanded', on); x.querySelector('.go').textContent = on ? '접기 ▴' : '미리보기 ▾'; });
+    document.querySelectorAll('[data-kb]').forEach(x => { const on = x.dataset.kb === kbOpen; x.setAttribute('aria-expanded', on); x.querySelector('.go-t').textContent = on ? '접기' : '미리보기'; });
     const k = KB.find(x => x.id === kbOpen), p = $('#kb-preview');
     p.hidden = !k;
-    if (k) p.innerHTML = `<b>${esc(k.title)} 미리보기</b><ul class="dot-list" style="margin:10px 0 14px">${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><a href="${k.href}" style="font-weight:700">${esc(k.title)} 열기 →</a>`;
+    if (k) p.innerHTML = `<h3>${esc(k.title)} 미리보기</h3><ul class="list-clean">${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><a class="more-link" href="${k.href}">${esc(k.title)} 열기</a>`;
   });
 
   /* ---------- 소식 3건 ---------- */
   $('#news').innerHTML = GUTS.news.filter(n => n.home).slice(0, 3).map(n => `
     <article class="card plain news-card">
-      <div class="cover">${Net.cover('news-' + n.title)}</div>
-      <time>${esc(n.date)}</time><div class="t">${esc(n.title)}</div>
-      <div class="muted" style="font-size:15px;line-height:1.6">${esc(n.desc)}</div>
+      <time>${esc(n.date)}</time><h3>${esc(n.title)}</h3>
+      <p class="muted">${esc(n.desc)}</p>
     </article>`).join('');
 }

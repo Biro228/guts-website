@@ -34,10 +34,13 @@
         </button>
       </div>
     </div>
-    <nav class="mobile" id="mnav" aria-label="모바일 메뉴">${navLinks}<a class="btn-members" href="${S.members.href}">${S.members.label}</a></nav>`;
+    <nav class="mobile" id="mnav" aria-label="모바일 메뉴"><div>${navLinks}<a class="btn-members" href="${S.members.href}">${S.members.label}</a></div></nav>`;
   document.body.prepend(header);
   const mb = $('.menu-btn', header), mn = $('#mnav');
-  mb.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); });
+  const setMenu = o => { mn.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); };
+  mb.addEventListener('click', () => setMenu(!mn.classList.contains('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('open')) { setMenu(false); mb.focus(); } });
+  matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   /* ---------- 푸터 ---------- */
   const f = S.footer;
@@ -47,7 +50,7 @@
     <div class="wrap bar">
       <img src="assets/logos/logo-horizontal-ivory.svg" alt="GUTS">
       <nav aria-label="바닥 메뉴">${S.nav.map(n => `<a href="${n.href}">${esc(n.label)}</a>`).join('')}<a href="en.html">English</a></nav>
-      <div>${esc(f.org)}${f.email ? ` · <a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}<br><span style="opacity:.7">노션 원본 기준 ${esc(f.sourceDate)}</span></div>
+      <div>${esc(f.org)}${f.email ? ` · <a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}<br><span class="src">노션 원본 기준 ${esc(f.sourceDate)}</span></div>
     </div>`;
   document.body.append(footer);
 
@@ -84,14 +87,22 @@
   ask.innerHTML = `
     <div class="ask-panel" role="dialog" aria-label="Ask GUTS" hidden>
       <div class="ask-head"><b><span class="ico"><img src="assets/logos/icon-mascot-navy.svg" alt=""></span><span>Ask GUTS<span class="who"></span></span></b>
-        <button type="button" class="x" aria-label="챗봇 닫기">×</button></div>
+        <button type="button" class="x" aria-label="챗봇 닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="ask-log" aria-live="polite"></div>
       <form class="ask-form"><label class="sr" for="ask-in">질문 입력</label>
         <input id="ask-in" autocomplete="off" placeholder="또래관계에 대해 물어보세요"><button type="submit">보내기</button></form>
       <div class="ask-note">공개된 GUTS 자료로만 답합니다. 개인정보는 입력하지 마세요.</div>
     </div>
-    <button class="ask-fab press" type="button" aria-expanded="false" aria-label="Ask GUTS 챗봇 열기"><span class="ico"><img src="assets/logos/icon-mascot-navy.svg" alt=""></span>Ask GUTS</button>`;
+    <button class="ask-fab press" type="button" aria-expanded="false" aria-label="Ask GUTS 챗봇 열기"><span class="ico"><img src="assets/logos/icon-mascot-navy.svg" alt=""></span><span class="lbl">Ask GUTS</span></button>`;
   document.body.append(ask);
+  /* 떠 있는 버튼이 핵심 조작(예: 방문자 선택기)을 가리지 않도록, 좁은 화면에서 [data-fab-avoid]가 보이는 동안 버튼을 비킨다 */
+  const avoid = $$('[data-fab-avoid]');
+  if (avoid.length && 'IntersectionObserver' in window) {
+    const seen = new Set(), narrow = matchMedia('(max-width: 760px)');
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); ask.classList.toggle('away', seen.size > 0 && $('.ask-panel', ask).hidden); });
+    const arm = () => { io.disconnect(); seen.clear(); ask.classList.remove('away'); if (narrow.matches) avoid.forEach(el => io.observe(el)); };
+    narrow.addEventListener('change', arm); arm();
+  }
   const panel = $('.ask-panel', ask), log = $('.ask-log', ask), fab = $('.ask-fab', ask), input = $('#ask-in');
 
   function say(html, me) { const d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.innerHTML = html; log.append(d); log.scrollTop = log.scrollHeight; return d; }
@@ -127,6 +138,7 @@
   }
   function open(q) {
     if (panel.hidden) reset();
+    ask.classList.remove('away');
     panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); fab.setAttribute('aria-label', 'Ask GUTS 챗봇 닫기');
     if (q) send(q); else setTimeout(() => input.focus({ preventScroll: true }), 50);
   }

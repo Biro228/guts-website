@@ -12,18 +12,20 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .values{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-  .value b{display:block;color:var(--sun);font-size:14px;letter-spacing:.06em;margin-bottom:8px}
-  .value p{font-family:var(--serif);font-size:clamp(19px,2.2vw,22px);line-height:1.5;margin:0}
+  .value{border-top:1px solid var(--s-line-inverse);padding-top:var(--p-space-4)}
+  .value b{display:block;color:var(--s-accent);font-size:var(--s-text-sm);font-weight:var(--p-weight-600);margin-bottom:var(--p-space-3);font-family:var(--s-font-latin)}
+  .value p{font-size:var(--s-title-sm);font-weight:var(--p-weight-500);line-height:1.5;margin:0}
   .tl{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
-  .tl-list{list-style:none;margin:0;padding:0;border-left:2px solid var(--navy)}
-  .tl-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:7.5em 1fr;gap:12px;width:100%;padding:12px 14px 12px 22px;cursor:pointer;position:relative;border-radius:0 10px 10px 0;transition:background .2s}
-  .tl-list button::before{content:"";position:absolute;left:-7px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--ivory);border:2px solid var(--navy);transition:background .2s}
-  .tl-list button:hover,.tl-list button:focus-visible{background:var(--white)}
-  .tl-list button.on::before{background:var(--sun)}
-  .tl-list button.cur{background:var(--white)}
-  .tl-list b{font-weight:700}
-  .tl-net{position:sticky;top:calc(var(--header-h) + 20px)}
-  .tl-net .cap{font-weight:700;margin-top:6px}
+  .tl-list{list-style:none;margin:0;padding:0;border-left:1px solid var(--s-line-strong)}
+  .tl-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:7.5em 1fr;gap:var(--p-space-3);width:100%;padding:var(--p-space-3) var(--p-space-4) var(--p-space-3) var(--p-space-6);cursor:pointer;position:relative;transition:background-color var(--s-motion-hover) var(--s-ease-out)}
+  .tl-list button::before{content:"";position:absolute;left:-6px;top:19px;width:11px;height:11px;border-radius:var(--s-radius-node);background:var(--s-bg-sunken);border:1.5px solid var(--s-line-strong);transition:background-color var(--s-motion-state) var(--s-ease-out)}
+  .tl-list button:hover{background:var(--s-surface)}
+  .tl-list button:focus-visible{outline:2px solid var(--s-focus);outline-offset:-2px}
+  .tl-list button.on::before{background:var(--s-accent)}
+  .tl-list button.cur{background:var(--s-surface)}
+  .tl-list b{font-weight:var(--p-weight-600);font-variant-numeric:tabular-nums}
+  .tl-net{position:sticky;top:calc(var(--s-header-h) + var(--p-space-5))}
+  .tl-net .cap{font-weight:var(--p-weight-600);margin-top:var(--p-space-2)}
 </style>
 </head>
 <body data-page="about">
@@ -32,7 +34,6 @@
 <section class="wrap page-hero">
   <div class="split">
     <div>
-      <p class="kicker">About</p>
       <h1>또래관계로 예비교사와 현직교사를 잇는 전문적 학습공동체</h1>
       <p class="lead">GUTS(Growing Up Together in Schools)는 부산교육대학교 김진구 교수가 지도하는 또래관계 연구·실천 공동체입니다.</p>
     </div>
@@ -43,8 +44,8 @@
 <!-- 2-1 정체성 -->
 <section class="band tight">
   <div class="wrap">
-    <h2 class="reveal">정체성</h2>
-    <div class="grid reveal" style="--min:190px;margin-top:24px">
+    <h2>정체성</h2>
+    <div class="grid" style="--min:190px;margin-top:24px">
       <article class="card"><h3>EDPBL · 전문적 학습공동체</h3><p>근거 기반 교육실천(Evidence-based practice)을 함께 배우고 실행합니다.</p></article>
       <article class="card"><h3>연구자-실천가</h3><p>학급의 문제에서 질문을 찾고, 데이터로 답하고, 다시 교실로 돌려보냅니다.</p></article>
       <article class="card"><h3>교사교육도 업데이트가 필요합니다</h3><p>사례연구와 교사연수로 교사교육을 새로 씁니다.</p></article>
@@ -57,11 +58,11 @@
 <!-- 2-2 세 가지 가치 -->
 <section class="band navy">
   <div class="wrap">
-    <h2 class="reveal">세 가지 가치</h2>
-    <div class="values reveal" style="margin-top:28px">
-      <div class="value card"><b>01 EXPERTISE</b><p>사례연구로 시작해 사례연구로 깊어지는 전문성</p></div>
-      <div class="value card"><b>02 COMMUNITY</b><p>또래관계를 함께 파고드는 학습공동체</p></div>
-      <div class="value card"><b>03 READY</b><p>교사인 척이 아니라, 진짜 준비된 교사</p></div>
+    <h2>세 가지 가치</h2>
+    <div class="values" style="margin-top:28px">
+      <div class="value"><b>01 EXPERTISE</b><p>사례연구로 시작해 사례연구로 깊어지는 전문성</p></div>
+      <div class="value"><b>02 COMMUNITY</b><p>또래관계를 함께 파고드는 학습공동체</p></div>
+      <div class="value"><b>03 READY</b><p>교사인 척이 아니라, 진짜 준비된 교사</p></div>
     </div>
   </div>
 </section>
@@ -70,7 +71,7 @@
 <section class="band tight" id="structure">
   <div class="wrap split">
     <div>
-      <h2 class="reveal">두 갈래 구조</h2>
+      <h2>두 갈래 구조</h2>
       <p class="lead">GUTS는 2027년부터 두 갈래로 운영됩니다. 대학원 과정의 GUTS는 현직 교사가 중심이 되어 연구하고, GUTS Internship은 학부생이 사례연구와 청강으로 연구의 첫걸음을 뗍니다.</p>
       <ol class="steps" style="margin-top:20px">
         <li>김진구 교수<small>지도</small></li>
@@ -108,7 +109,7 @@
   <div class="wrap">
     <h2>In English</h2>
     <p class="lead">GUTS (Growing Up Together in Schools) is a research–practice community on classroom peer relations at Busan National University of Education, led by Prof. Jingu Kim. Practising teachers in the graduate track and pre-service teachers in the GUTS Internship study real classrooms through sociometric case studies, social network analysis, and teacher-led interventions, in close collaboration with peer-relations labs in the Netherlands and Finland.</p>
-    <a class="btn" href="en.html">English overview →</a>
+    <a class="btn" href="en.html">English overview</a>
   </div>
 </section>
 

@@ -11,10 +11,11 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-  .act h3{font-family:var(--sans);font-size:18px}
-  .act p{font-size:15px;margin:0}
-  .act .when{font-size:13px;font-weight:700;opacity:.7;display:block;margin-bottom:6px}
-  .tip-box{background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r-sm);padding:16px 18px;margin-top:16px}
+  .act h3{font-size:var(--s-text-lg)}
+  .act p{font-size:var(--s-text-sm);margin:0;color:var(--s-text-muted)}
+  .card.dark.act p{color:var(--s-text-inverse-muted)}
+  .act .when{font-size:var(--s-text-xs);font-weight:var(--p-weight-600);color:var(--s-text-muted);display:block;margin-bottom:var(--p-space-2)}
+  .tip-box{border-top:1px solid var(--s-line-inverse);padding-top:var(--p-space-4);margin-top:var(--p-space-6)}
 </style>
 </head>
 <body data-page="internship">
@@ -23,15 +24,14 @@
 <section class="wrap page-hero">
   <div class="split">
     <div>
-      <img src="assets/logos/GUTS-logo-mascot.svg" alt="" style="width:76px;margin-bottom:12px">
-      <p class="kicker">GUTS Internship · 학부 인턴</p>
+      <img src="assets/logos/GUTS-logo-mascot.svg" alt="" width="64" height="64" style="display:block;margin-bottom:var(--p-space-4)">
       <h1>GUTS Internship</h1>
       <p class="lead">GUTS Internship은 교대생을 위한 연구 인턴 과정입니다. 실제 학급의 또래관계를 사례연구로 읽어 보고, 대학원 수업을 청강하며, 교사와 연구자의 길을 미리 걸어 봅니다.</p>
       <div class="btn-row"><a class="btn primary" href="#flow">1년 흐름</a><a class="btn" href="#stories">멤버 스토리</a></div>
     </div>
     <div>
       <div id="net-cycle"></div>
-      <p class="small" id="cycle-cap" aria-live="polite" style="text-align:center;font-weight:700;margin-top:8px"></p>
+      <p class="small" id="cycle-cap" aria-live="polite" style="font-weight:600;margin-top:var(--p-space-3)"></p>
     </div>
   </div>
 </section>
@@ -39,8 +39,8 @@
 <!-- 5-2 무엇을 하나 -->
 <section class="band alt">
   <div class="wrap">
-    <h2 class="reveal">무엇을 하나</h2>
-    <div class="grid reveal" style="--min:250px;margin-top:24px">
+    <h2>무엇을 하나</h2>
+    <div class="grid" style="--min:250px;margin-top:24px">
       <article class="card act"><h3>논문 스터디·Research Seminar</h3><p>또래맥락·또래역동·괴롭힘 논문을 읽고 토론(예: 2026.9 "학교폭력과 방관자")</p></article>
       <article class="card act"><h3>GUTS Workshop</h3><p>측정·시각화 도구 실습(예: 2026.9 CliqueFinder로 학급 클릭 찾기)</p></article>
       <article class="card act dark"><h3>또래관계 사례연구</h3><p>실습 학급에서 또래지명 설문 → SchoolFriends·R 시각화 → 교사용 리포트 → Internal/Open Workshop 발표</p></article>
@@ -77,7 +77,7 @@
       <h2>Workshop 맛보기: 학급 클릭 찾기</h2>
       <p>2026.9 Workshop에서는 CliqueFinder로 학급의 클릭(끈끈한 무리)을 찾았습니다. 같은 학급을 버튼으로 다르게 읽어 보세요.</p>
       <div class="btn-row" id="demo-ctl" style="gap:8px"></div>
-      <div class="tip-box" style="background:var(--navy2);border-color:rgba(247,243,236,.35)">
+      <div class="tip-box">
         <b>Workshop에서 얻은 팁</b>
         <ul class="dot-list" style="margin:6px 0 0">
           <li>클릭은 긍정 지명(친한 친구)만으로 찾는다.</li>

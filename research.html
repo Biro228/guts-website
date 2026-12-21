@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .topic{cursor:pointer;text-align:left;width:100%}
-  .topic[aria-pressed=true]{background:var(--sun);border-color:var(--navy)}
-  .topic b{display:block;font-family:var(--serif);font-size:19px;line-height:1.35}
-  .topic span{font-size:14px;opacity:.8}
-  .pub time{font-weight:700;display:inline-block;min-width:6.5em}
-  .tools{display:flex;flex-wrap:wrap;gap:10px}
-  .tools span{background:var(--white);border:1.5px solid var(--navy);border-radius:999px;padding:8px 16px;font-weight:700}
+  .topic[aria-pressed=true]{border-color:var(--s-accent);box-shadow:inset 0 0 0 1px var(--s-accent)}
+  .topic b{display:block;font-size:var(--s-text-lg);font-weight:var(--p-weight-600);line-height:1.35;font-family:var(--s-font-latin)}
+  .topic span{font-size:var(--s-text-sm);color:var(--s-text-muted)}
+  .pub time{font-weight:var(--p-weight-600);display:inline-block;min-width:6.5em;font-variant-numeric:tabular-nums}
+  .tools{list-style:none;margin:var(--p-space-5) 0;padding:0;border-top:1px solid var(--s-line-inverse)}
+  .tools span{display:block;padding:var(--p-space-3) 0;border-bottom:1px solid var(--s-line-inverse);font-weight:var(--p-weight-600)}
 </style>
 </head>
 <body data-page="research">
@@ -26,10 +26,9 @@
 <section class="wrap page-hero">
   <div class="split">
     <div>
-      <p class="kicker">Research</p>
-      <h1>연구<span class="en">Research</span></h1>
+      <h1>연구</h1>
       <p class="lead">다섯 가지 연구 주제가 서로 이어지고, 그 위에서 프로젝트와 도구가 자랍니다. 주제를 눌러 연결된 프로젝트를 보세요.</p>
-      <div class="btn-row"><a class="pill" href="#projects">Projects</a><a class="pill" href="#tools">Data & Tools</a><a class="pill" href="#pubs">발표·출판</a><a class="pill" href="#schools">협력 학교 안내</a></div>
+      <nav class="toc" aria-label="이 쪽 바로가기"><a href="#projects">Projects</a><a href="#tools">Data & Tools</a><a href="#pubs">발표·출판</a><a href="#schools">협력 학교 안내</a></nav>
     </div>
     <div id="net-topics"></div>
   </div>
@@ -46,13 +45,13 @@
 <!-- 6-2 진행 중 프로젝트 -->
 <section class="band" id="projects">
   <div class="wrap">
-    <h2>진행 중 프로젝트<span class="en" style="display:block;font-family:var(--sans);font-size:.5em;font-weight:500;opacity:.7">Projects</span></h2>
+    <h2>진행 중 프로젝트</h2>
     <div class="grid" style="--min:260px;margin-top:20px">
-      <article class="card"><div class="cover" data-cover="ebd"></div><h3>EBD & Peer Relationships</h3><p>정서·행동 어려움이 있는 학생의 또래관계와 자리배치</p><p class="todo">[설명 2줄]</p></article>
-      <article class="card"><div class="cover" data-cover="qti"></div><h3>QTI</h3><p>교사-학생 관계</p><p class="todo">[설명]</p></article>
-      <article class="card"><div class="cover" data-cover="pti"></div><h3>Professional Teacher Identity</h3><p class="todo">[설명]</p></article>
-      <article class="card"><div class="cover" data-cover="school"></div><h3>GUTS School Project</h3><p>협력 학교 학급 진단과 교사용 리포트. <span class="todo">부산 지역 초·중학교 [N]곳</span></p></article>
-      <article class="card"><div class="cover" data-cover="sf"></div><h3>SchoolFriends</h3><p>또래관계 설문·시각화 도구(2025.09~)</p></article>
+      <article class="card"><h3>EBD & Peer Relationships</h3><p>정서·행동 어려움이 있는 학생의 또래관계와 자리배치</p><p class="todo">[설명 2줄]</p></article>
+      <article class="card"><h3>QTI</h3><p>교사-학생 관계</p><p class="todo">[설명]</p></article>
+      <article class="card"><h3>Professional Teacher Identity</h3><p class="todo">[설명]</p></article>
+      <article class="card"><h3>GUTS School Project</h3><p>협력 학교 학급 진단과 교사용 리포트. <span class="todo">부산 지역 초·중학교 [N]곳</span></p></article>
+      <article class="card"><h3>SchoolFriends</h3><p>또래관계 설문·시각화 도구(2025.09~)</p></article>
     </div>
   </div>
 </section>
@@ -62,12 +61,12 @@
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>Data & Tools</h2>
-      <div class="tools" style="margin:18px 0">
-        <span style="background:var(--navy2);color:var(--ivory);border-color:rgba(247,243,236,.4)">SchoolFriends</span>
-        <span style="background:var(--navy2);color:var(--ivory);border-color:rgba(247,243,236,.4)">CliqueFinder</span>
-        <span style="background:var(--navy2);color:var(--ivory);border-color:rgba(247,243,236,.4)">코드북(Python Codebook Project)</span>
-        <span style="background:var(--navy2);color:var(--ivory);border-color:rgba(247,243,236,.4)">대시보드</span>
-        <span style="background:var(--navy2);color:var(--ivory);border-color:rgba(247,243,236,.4)">자리배치 소프트웨어</span>
+      <div class="tools">
+        <span>SchoolFriends</span>
+        <span>CliqueFinder</span>
+        <span>코드북(Python Codebook Project)</span>
+        <span>대시보드</span>
+        <span>자리배치 소프트웨어</span>
       </div>
       <p class="small">데이터셋 목록은 <a href="members.html">Members</a>에서 볼 수 있습니다.</p>
     </div>

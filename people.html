@@ -12,9 +12,10 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .pi{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-  .quote{font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.45;border-left:6px solid var(--sun);padding-left:20px;margin:0 0 20px}
-  .refs li{margin-bottom:10px;line-height:1.6}
-  .names{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .quote{font-size:var(--s-title-md);font-weight:var(--p-weight-500);line-height:1.45;letter-spacing:-.015em;margin:0 0 var(--p-space-3);text-indent:-.45em}
+  .refs li{line-height:1.6;font-size:var(--s-text-sm)}
+  .names{display:flex;flex-wrap:wrap;gap:var(--p-space-2);margin-top:var(--p-space-5)}
+  .pi-name small{font-size:.6em;font-weight:var(--p-weight-500);color:var(--s-text-muted);letter-spacing:0;margin-left:var(--p-space-2)}
 </style>
 </head>
 <body data-page="people">
@@ -23,10 +24,9 @@
 <section class="wrap page-hero">
   <div class="split">
     <div>
-      <p class="kicker">People</p>
-      <h1>사람들<span class="en">People</span></h1>
+      <h1>사람들</h1>
       <p class="lead">지도교수, 현직 교사와 교대생 멤버, 그리고 네덜란드·핀란드의 협력 연구자들이 하나의 관계망을 이룹니다.</p>
-      <div class="btn-row"><a class="pill" href="#pi">PI</a><a class="pill" href="#members">멤버</a><a class="pill" href="#intl">국제 협력</a><a class="pill" href="#stories">멤버 스토리</a></div>
+      <nav class="toc" aria-label="이 쪽 바로가기"><a href="#pi">PI</a><a href="#members">멤버</a><a href="#intl">국제 협력</a><a href="#stories">멤버 스토리</a></nav>
     </div>
     <div id="net-people"></div>
   </div>
@@ -36,8 +36,7 @@
 <section class="band tight" id="pi">
   <div class="wrap pi">
     <div>
-      <p class="kicker">Principal Investigator</p>
-      <h2>김진구 <span style="font-family:var(--sans);font-weight:500;font-size:.7em">Jingu Kim</span></h2>
+      <h2 class="pi-name">김진구<small lang="en">Jingu Kim</small></h2>
       <p>부산교육대학교 교육학과(교육심리)</p>
       <p><b>연구 분야</b><br>또래관계 · 생활지도 · 학교심리 · 심리학적 컨설팅 · 사회연결망 분석</p>
       <p><b>경력</b></p>
@@ -85,7 +84,7 @@
   <div class="wrap">
     <div class="split">
       <div>
-        <h2>국제 협력 연구자<span class="en" style="display:block;font-family:var(--sans);font-size:.5em;font-weight:500;opacity:.75">International Collaborators</span></h2>
+        <h2>국제 협력 연구자</h2>
         <p>부산 – 나이메헌 – 위트레흐트 – 흐로닝언 – 투르쿠. 도시를 눌러 보세요.</p>
         <div class="names" id="names"></div>
         <p class="todo">Hinke [성 확인 필요] · 각 연구자 소속 입력</p>
@@ -112,7 +111,7 @@
   </div>
 </section>
 <dialog class="sheet" id="story-dlg" aria-labelledby="dlg-title">
-  <div class="head"><div><div class="small" id="dlg-tier" style="opacity:.8"></div><h3 id="dlg-title" style="margin:4px 0 0;font-family:var(--sans)"></h3></div><button type="button" aria-label="닫기" onclick="this.closest('dialog').close()">×</button></div>
+  <div class="head"><div><div class="small muted" id="dlg-tier"></div><h3 id="dlg-title"></h3></div><button type="button" aria-label="닫기" onclick="this.closest('dialog').close()">×</button></div>
   <div class="body" id="dlg-body"></div>
 </dialog>
 

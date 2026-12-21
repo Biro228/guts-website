@@ -29,6 +29,5 @@
     if (on) $('#net-topics').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  $$('[data-cover]').forEach(c => c.innerHTML = Net.cover('proj-' + c.dataset.cover));
   Net.classDemo($('#net-school'), $('#demo-ctl'), 'partner-school', { n: 24, groups: 3, h: 360 });
 }
