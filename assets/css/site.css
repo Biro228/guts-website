@@ -328,3 +328,13 @@ dialog.sheet .body p{white-space:pre-line}
 /* 모바일: 더블탭 확대 대기 없애기, 버튼 글자 길게 눌러도 선택되지 않게 */
 button,a,[role=button],summary{touch-action:manipulation}
 button,[role=button],summary{-webkit-user-select:none;user-select:none}
+
+/* ---------- 날짜 목록 (Home 소식·News) ---------- */
+.news-list{list-style:none;margin:var(--p-space-6) 0 0;padding:0;border-top:1px solid var(--s-line)}
+.news-list li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:var(--p-space-1) var(--p-space-6);padding:var(--p-space-5) 0;border-bottom:1px solid var(--s-line)}
+.news-list time{font-size:var(--s-text-sm);color:var(--s-text-muted);font-variant-numeric:tabular-nums;padding-top:.2em}
+.news-list h3{margin:0 0 var(--p-space-1)}
+.news-list p{font-size:var(--s-text-sm);margin:0;max-width:62ch}
+@media (max-width:640px){.news-list li{grid-template-columns:minmax(0,1fr)}}
+.news-list .cat{display:block;font-size:var(--s-text-xs);color:var(--s-text-muted);margin-top:var(--p-space-1)}
+.btn-members[aria-current]{border-color:var(--s-accent)}

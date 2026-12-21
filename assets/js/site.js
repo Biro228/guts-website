@@ -28,13 +28,13 @@
       <a class="logo" href="index.html" aria-label="GUTS 홈"><img src="assets/logos/logo-horizontal-ivory.svg" alt="GUTS Growing Up Together in School"></a>
       <nav class="main" aria-label="주 메뉴">${navLinks}</nav>
       <div class="tools">
-        <a class="btn-members" href="${S.members.href}">${S.members.label}</a>
+        <a class="btn-members" href="${S.members.href}"${page === 'members' ? ' aria-current="page"' : ''}>${S.members.label}</a>
         <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
-    <nav class="mobile" id="mnav" aria-label="모바일 메뉴"><div>${navLinks}<a class="btn-members" href="${S.members.href}">${S.members.label}</a></div></nav>`;
+    <nav class="mobile" id="mnav" aria-label="모바일 메뉴"><div>${navLinks}<a class="btn-members" href="${S.members.href}"${page === 'members' ? ' aria-current="page"' : ''}>${S.members.label}</a></div></nav>`;
   document.body.prepend(header);
   const mb = $('.menu-btn', header), mn = $('#mnav');
   const setMenu = o => { mn.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); };

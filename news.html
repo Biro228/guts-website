@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1F2A44">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1F2A44">
+<title>GUTS 소식</title>
+<meta name="claude:search" content="GUTS News 페이지. 학기 리뷰, 행사, 성과 소식을 날짜순으로 분류별로 모아 봅니다.">
+<link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .news-page{padding-top:0}
+  #news-filter:empty{min-height:var(--c-toggle-h)} /* JS가 채우기 전 자리 */
+  #news-count:empty::before{content:"\00a0"}
+  .news-page .news-list{margin-top:var(--p-space-2)}
+  .news-list .meta{display:flex;flex-direction:column}
+</style>
+</head>
+<body data-page="news">
+<main>
+
+<section class="wrap page-hero">
+  <h1>소식</h1>
+  <div class="tabs" id="news-filter" role="group" aria-label="분류로 걸러 보기"></div>
+</section>
+
+<section class="band tight news-page">
+  <div class="wrap">
+    <h2 class="sr">소식 목록</h2>
+    <p class="small muted" id="news-count" aria-live="polite"></p>
+    <ul class="news-list" id="news-all"></ul>
+  </div>
+</section>
+
+</main>
+<script src="data/site-config.js"></script>
+<script src="data/content.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/news.js"></script>
+</body>
+</html>
