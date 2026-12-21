@@ -81,7 +81,7 @@
   .kb-row .big-num{font-size:clamp(2rem,4vw,3rem)}
   .kb-row .kb-t{display:block;font-size:var(--s-title-sm);font-weight:var(--p-weight-600);line-height:var(--p-leading-tight);margin-bottom:var(--p-space-1)}
   .kb-row .kb-d{display:block;font-size:var(--s-text-sm)}
-  .kb-row .go{display:inline-flex;align-items:center;gap:var(--p-space-1);font-size:var(--s-text-sm);font-weight:var(--p-weight-600);white-space:nowrap}
+  .kb-row .go{display:inline-flex;align-items:center;justify-content:flex-end;min-width:5.5em;gap:var(--p-space-1);font-size:var(--s-text-sm);font-weight:var(--p-weight-600);white-space:nowrap}
   .kb-row .go svg{transition:transform var(--s-motion-state) var(--s-ease-out)}
   .kb-row[aria-expanded=true] .go svg{transform:rotate(180deg)}
   .kb-row[aria-expanded=true] .kb-t{color:var(--s-accent)}
@@ -118,7 +118,7 @@
     </div>
     <div class="picker" data-fab-avoid>
       <p class="ask-who">누구신가요? 관계망에서 당신의 자리를 눌러 보세요.</p>
-      <div class="soc" id="soc" role="group" aria-label="방문자 유형 고르기"></div>
+      <div class="soc net-box" id="soc" role="group" aria-label="방문자 유형 고르기" style="--ratio:520/420"></div>
       <div class="guide" id="guide" aria-live="polite">
         <b id="g-title">노드를 하나 골라 보세요</b>
         <p id="g-text">GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.</p>
@@ -175,7 +175,7 @@
         <p class="lead" style="margin:0">두 갈래는 학기 초·말 공동 모임에서 만나 서로의 연구와 실천을 나눕니다.</p>
         <p class="small muted" style="margin-top:var(--p-space-3)">그림 속 가운데 노드를 눌러 보세요. 두 무리를 잇는 공동 모임입니다.</p>
       </div>
-      <div id="net-branches"></div>
+      <div class="net-box" id="net-branches" style="--ratio:600/300"></div>
     </div>
   </div>
 </section>

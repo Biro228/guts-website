@@ -12,11 +12,11 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .bars{display:flex;flex-direction:column;gap:10px}
-  .bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 3em;gap:var(--p-space-3);align-items:center;font-size:var(--s-text-sm)}
-  .bar .track{height:14px;background:var(--s-line-inverse);border-radius:var(--p-radius-2);overflow:hidden}
-  .bar .fill{height:100%;background:var(--s-text-inverse);border-radius:var(--p-radius-2);}
-  .bar.pending .fill{background:transparent;border:1.5px dashed var(--s-text-inverse)}
-  .bar b{text-align:right;font-variant-numeric:tabular-nums}
+  .stat-bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 3em;gap:var(--p-space-3);align-items:center;font-size:var(--s-text-sm)}
+  .stat-bar .track{height:14px;background:var(--s-line-inverse);border-radius:var(--p-radius-2);overflow:hidden}
+  .stat-bar .fill{height:100%;background:var(--s-text-inverse);border-radius:var(--p-radius-2);}
+  .stat-bar.pending .fill{background:transparent;border:1.5px dashed var(--s-text-inverse)}
+  .stat-bar b{text-align:right;font-variant-numeric:tabular-nums}
   .case{display:flex;flex-direction:column;gap:var(--p-space-2)}
   .case h3{font-size:var(--s-text-lg);line-height:1.45;margin:0}
   .case .meta{font-size:var(--s-text-sm);color:var(--s-text-muted)}
@@ -33,7 +33,7 @@
       <p class="lead">GUTS 멤버들이 실제 학급에서 또래관계를 측정하고, 시각화하고, 교사의 개입까지 고민한 기록입니다. 모든 사례는 학교와 학생을 알아볼 수 없도록 처리했습니다.</p>
       <div class="btn-row" id="demo-ctl" style="gap:8px"></div>
     </div>
-    <div id="net-case"></div>
+    <div class="net-box" id="net-case" style="--ratio:600/400"></div>
   </div>
 </section>
 

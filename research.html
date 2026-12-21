@@ -16,8 +16,9 @@
   .topic b{display:block;font-size:var(--s-text-lg);font-weight:var(--p-weight-600);line-height:1.35;font-family:var(--s-font-latin)}
   .topic span{font-size:var(--s-text-sm);color:var(--s-text-muted)}
   .pub time{font-weight:var(--p-weight-600);display:inline-block;min-width:6.5em;font-variant-numeric:tabular-nums}
-  .tools{list-style:none;margin:var(--p-space-5) 0;padding:0;border-top:1px solid var(--s-line-inverse)}
-  .tools span{display:block;padding:var(--p-space-3) 0;border-bottom:1px solid var(--s-line-inverse);font-weight:var(--p-weight-600)}
+  .tool-list{list-style:none;margin:var(--p-space-5) 0;padding:0;border-top:1px solid var(--s-line-inverse)}
+  .tool-list span{display:block;padding:var(--p-space-3) 0;border-bottom:1px solid var(--s-line-inverse);font-weight:var(--p-weight-600)}
+  @media (min-width:1024px){#topic-cards:empty{min-height:340px}} /* JS가 채우기 전 자리(첫 화면에 걸리는 폭만) */
 </style>
 </head>
 <body data-page="research">
@@ -30,7 +31,7 @@
       <p class="lead">다섯 가지 연구 주제가 서로 이어지고, 그 위에서 프로젝트와 도구가 자랍니다. 주제를 눌러 연결된 프로젝트를 보세요.</p>
       <nav class="toc" aria-label="이 쪽 바로가기"><a href="#projects">Projects</a><a href="#tools">Data & Tools</a><a href="#pubs">발표·출판</a><a href="#schools">협력 학교 안내</a></nav>
     </div>
-    <div id="net-topics"></div>
+    <div class="net-box" id="net-topics" style="--ratio:600/400"></div>
   </div>
 </section>
 
@@ -61,7 +62,7 @@
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>Data & Tools</h2>
-      <div class="tools">
+      <div class="tool-list">
         <span>SchoolFriends</span>
         <span>CliqueFinder</span>
         <span>코드북(Python Codebook Project)</span>
@@ -129,7 +130,7 @@
       <div>
         <p style="font-weight:700;margin-bottom:6px">리포트 속 소시오그램 예시 — 이름 대신 가명 코드</p>
         <div class="btn-row" id="demo-ctl" style="gap:8px;margin-bottom:10px"></div>
-        <div id="net-school"></div>
+        <div class="net-box" id="net-school" style="--ratio:600/360"></div>
       </div>
     </div>
   </div>

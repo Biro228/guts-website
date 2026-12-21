@@ -59,7 +59,7 @@
     const t = $(b.dataset.toggle); if (!t) return;
     const closed = b.textContent, opened = b.dataset.openText || closed;
     b.setAttribute('aria-expanded', 'false');
-    b.addEventListener('click', () => { const o = t.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.textContent = o ? opened : closed; });
+    b.addEventListener('click', () => { if (!b.style.minWidth) b.style.minWidth = b.offsetWidth + 'px'; /* 글자가 바뀌어도 버튼 폭 유지 */ const o = t.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.textContent = o ? opened : closed; });
   });
 
   /* ---------- 탭: <div data-tabs> 안의 button[data-tab=x] ↔ .tab-panel[data-panel=x] ---------- */
