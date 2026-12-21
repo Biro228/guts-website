@@ -28,15 +28,21 @@
   .tl-fill{position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--s-accent);transform:scaleY(0);transform-origin:top;pointer-events:none;z-index:1}
   .tl-net{position:sticky;top:calc(var(--s-header-h) + var(--p-space-5))}
   .tl-net .cap{font-weight:var(--p-weight-600);margin-top:var(--p-space-2)}
+  .page-hero h1{font-size:clamp(1.5rem,3.2vw + .6rem,3.5rem);max-width:none}
+  .defs{margin-top:var(--p-space-6);border-top:1px solid var(--s-line)}
+  .def{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--p-space-1) var(--p-space-8);padding:var(--p-space-5) 0;border-bottom:1px solid var(--s-line)}
+  .def h3{margin:0;font-size:var(--s-title-sm)}
+  .def p{margin:0;color:var(--s-text-muted);max-width:56ch}
+  @media (max-width:640px){.def{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-page="about">
 <main>
 
 <section class="wrap page-hero">
+  <h1>또래관계로 예비교사와 현직교사를 잇는 전문적 학습공동체</h1>
   <div class="split">
     <div>
-      <h1>또래관계로 예비교사와 현직교사를 잇는 전문적 학습공동체</h1>
       <p class="lead">GUTS(Growing Up Together in Schools)는 부산교육대학교 김진구 교수가 지도하는 또래관계 연구·실천 공동체입니다.</p>
     </div>
     <div id="net-structure"></div>
@@ -47,12 +53,12 @@
 <section class="band tight">
   <div class="wrap">
     <h2>정체성</h2>
-    <div class="grid" style="--min:190px;margin-top:24px">
-      <article class="card"><h3>EDPBL · 전문적 학습공동체</h3><p>근거 기반 교육실천(Evidence-based practice)을 함께 배우고 실행합니다.</p></article>
-      <article class="card"><h3>연구자-실천가</h3><p>학급의 문제에서 질문을 찾고, 데이터로 답하고, 다시 교실로 돌려보냅니다.</p></article>
-      <article class="card"><h3>교사교육도 업데이트가 필요합니다</h3><p>사례연구와 교사연수로 교사교육을 새로 씁니다.</p></article>
-      <article class="card"><h3>Truly International</h3><p>Radboud·Turku·Groningen 등과 함께 연구하고 발표합니다.</p></article>
-      <article class="card"><h3>다양한 PATHS</h3><p>교사, 연구자, 교사교육자. 교육전문가의 여러 길을 함께 고민합니다.</p></article>
+    <div class="defs">
+      <article class="def"><h3>EDPBL · 전문적 학습공동체</h3><p>근거 기반 교육실천(Evidence-based practice)을 함께 배우고 실행합니다.</p></article>
+      <article class="def"><h3>연구자-실천가</h3><p>학급의 문제에서 질문을 찾고, 데이터로 답하고, 다시 교실로 돌려보냅니다.</p></article>
+      <article class="def"><h3>교사교육도 업데이트가 필요합니다</h3><p>사례연구와 교사연수로 교사교육을 새로 씁니다.</p></article>
+      <article class="def"><h3>Truly International</h3><p>Radboud·Turku·Groningen 등과 함께 연구하고 발표합니다.</p></article>
+      <article class="def"><h3>다양한 PATHS</h3><p>교사, 연구자, 교사교육자. 교육전문가의 여러 길을 함께 고민합니다.</p></article>
     </div>
   </div>
 </section>

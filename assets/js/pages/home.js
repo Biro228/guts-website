@@ -140,12 +140,11 @@
       items: ['Cillessen & Rose (2005) Understanding popularity in the peer system', 'Salmivalli (2010) Bullying and the peer group: A review', 'Gest & Rodkin (2011) Teaching practices and elementary classroom peer ecologies'] }
   ];
   $('#kb-cards').innerHTML = KB.map(k => `
-    <button type="button" class="card kb-card press" data-kb="${k.id}" aria-expanded="false" aria-controls="kb-preview">
-      <div class="kb-num">${k.num ? `<span class="big-num">${k.num}<small>${k.unit}</small></span>` : ''}</div>
-      <h3>${esc(k.title)}</h3>
-      <p class="muted">${esc(k.desc)}</p>
+    <li><button type="button" class="kb-row press" data-kb="${k.id}" aria-expanded="false" aria-controls="kb-preview">
+      <span class="kb-num">${k.num ? `<span class="big-num">${k.num}<small>${k.unit}</small></span>` : ''}</span>
+      <span><span class="kb-t">${esc(k.title)}</span><span class="kb-d muted">${esc(k.desc)}</span></span>
       <span class="go"><span class="go-t">미리보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-    </button>`).join('');
+    </button></li>`).join('');
   let kbOpen = null;
   $('#kb-cards').addEventListener('click', e => {
     const b = e.target.closest('[data-kb]'); if (!b) return;
@@ -159,8 +158,5 @@
 
   /* ---------- 소식 3건 ---------- */
   $('#news').innerHTML = GUTS.news.filter(n => n.home).slice(0, 3).map(n => `
-    <article class="card plain news-card">
-      <time>${esc(n.date)}</time><h3>${esc(n.title)}</h3>
-      <p class="muted">${esc(n.desc)}</p>
-    </article>`).join('');
+    <li><time>${esc(n.date)}</time><div><h3>${esc(n.title)}</h3><p class="muted">${esc(n.desc)}</p></div></li>`).join('');
 }
