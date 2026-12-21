@@ -19,9 +19,28 @@
   .stat-bar .fill{height:100%;background:var(--s-text-inverse);border-radius:var(--p-radius-2);}
   .stat-bar.pending .fill{background:transparent;border:1.5px dashed var(--s-text-inverse)}
   .stat-bar b{text-align:right;white-space:nowrap;min-width:3em;font-variant-numeric:tabular-nums}
-  .case{display:flex;flex-direction:column;gap:var(--p-space-2)}
+  .case{display:flex;flex-direction:column;gap:var(--p-space-3)}
+  .case-top{display:flex;gap:var(--p-space-3);align-items:center}
   .case h3{font-size:var(--s-text-lg);line-height:1.45;margin:0}
-  .case .meta{font-size:var(--s-text-sm);color:var(--s-text-muted)}
+  .case .meta{font-size:var(--s-text-xs);color:var(--s-text-muted);line-height:1.5}
+  .case .meta span{font-weight:var(--p-weight-600);color:var(--s-text)}
+  .case .ctx{margin:0;font-size:var(--s-text-sm);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .case .tags{margin-top:auto}
+  .case .btn{align-self:flex-start}
+  .case.pending{background:transparent;border-style:dashed}
+  .btn.sm{min-height:40px;padding:0 var(--p-space-4);font-size:var(--s-text-sm)}
+  .case-dlg .case-meta{display:flex;gap:var(--p-space-2);align-items:center;font-weight:var(--p-weight-600);margin:0;white-space:normal}
+  .case-dlg .case-meta .gl-ic{width:22px;height:22px;flex:none}
+  .case-dlg h4 small{font-weight:var(--p-weight-500);color:var(--s-text-muted);font-size:var(--s-text-xs)}
+  .case-dlg .sub{margin:var(--p-space-3) 0 var(--p-space-1);font-size:var(--s-text-xs);font-weight:var(--p-weight-600);color:var(--s-text-muted)}
+  .case-dlg .dot-list{margin:0}
+  .case-dlg .find{margin:0;padding-left:1.2em;display:grid;gap:var(--p-space-2)}
+  .tipbox{margin-top:var(--p-space-6);background:var(--s-accent-soft);border-radius:var(--s-radius-surface);padding:var(--p-space-4) var(--p-space-5)}
+  .tipbox b{font-size:var(--s-text-sm)} .tipbox p{margin:var(--p-space-1) 0 0}
+  .rel{list-style:none;margin:0;padding:0;display:grid;gap:var(--p-space-3);font-size:var(--s-text-sm)}
+  .rel li{display:flex;gap:var(--p-space-3);align-items:flex-start}
+  .rel .gl-ic{width:20px;height:20px;flex:none;margin-top:2px}
+  .rel a{font-weight:var(--p-weight-600);text-decoration-color:var(--s-accent);text-underline-offset:3px}
   .badge{display:inline-block;border:1px solid var(--s-line-strong);color:var(--s-text);font-size:var(--s-text-xs);font-weight:var(--p-weight-600);border-radius:var(--p-radius-2);padding:0 var(--p-space-2);margin-left:var(--p-space-2);vertical-align:1px}
 </style>
 </head>
@@ -71,7 +90,7 @@
     <h2>사례 하나는 이렇게 읽습니다</h2>
     <ol class="steps" style="margin-top:20px">
       <li>연구 질문</li><li>학급 맥락<small>익명</small></li><li>측정 설계<small>학생·교사 문항</small></li><li>시각화</li><li>핵심 발견 3줄</li>
-      <li>교사 개입·기대 효과<small>2026-1부터</small></li><li>교실 시사점</li><li>관련 문헌<small>문헌 지도 연결</small></li><li>같은 주제의 다른 사례</li>
+      <li>교사 개입·기대 효과<small>2026-1부터</small></li><li>교실 시사점</li><li>관련 문헌·강연<small>지식베이스 연결</small></li><li>같은 주제의 다른 사례</li>
     </ol>
   </div>
 </section>
@@ -94,6 +113,7 @@
 <script src="data/content.js"></script>
 <script src="data/library.js"></script>
 <script src="assets/js/net.js"></script>
+<script src="assets/js/glyph.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/pages/cases.js"></script>
 </body>

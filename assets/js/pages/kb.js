@@ -1,46 +1,114 @@
-/* Knowledge Base 페이지 — 문헌 목록은 data/content.js 의 GUTS.literature / GUTS.litLinks */
+/* Knowledge Base 페이지 — 데이터는 data/library.js 의 GUTS.literature / GUTS.litLinks / GUTS.talks / GUTS.cases */
 {
   const { $, $$, esc } = G;
-  const L = GUTS.literature;
+  const L = GUTS.literature, T = GUTS.talks.items;
+  const scholar = p => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.t ? `"${p.t}"` : p.id);
+  const talkIdx = url => T.findIndex(t => t.url === url);
+  const EV_ICON = { 'WABF': 'mic', '학회 기조강연': 'megaphone', '대학 강연': 'cap', '방법론 강의': 'chart' };
+  const ext = Glyph.icon('external', 'ext');
 
   /* ---------- 문헌 지도 ---------- */
+  const total = L.reduce((n, a) => n + a.papers.length, 0);
+  $('#lit-n').textContent = total; $('#ax-n').textContent = L.length;
   const W = 600, H = 480, nodes = [], links = [];
   L.forEach((a, i) => {
     const ang = -Math.PI / 2 + i / L.length * Math.PI * 2, x = W / 2 + Math.cos(ang) * 175, y = H / 2 + Math.sin(ang) * 165;
-    nodes.push({ id: 'ax' + i, label: a.axis, tip: a.axis + ' · ' + a.ko, r: 16, cls: 'sun', big: true, x, y, ax: x, ay: y });
-    a.papers.forEach(p => { nodes.push({ id: p, tip: p, r: 6, cls: 'alt', axis: i, ax: x, ay: y }); links.push(['ax' + i, p, 55]); });
+    nodes.push({ id: 'ax' + i, label: a.axis, tip: a.axis + ' · ' + a.ko + ` (${a.papers.length}편)`, r: 16, cls: 'sun', big: true, x, y, ax: x, ay: y });
+    a.papers.forEach(p => { nodes.push({ id: p.id, tip: p.id + (p.about ? ' — ' + p.about : ''), r: p.talk ? 7.5 : 6, cls: 'alt', axis: i, ax: x, ay: y }); links.push(['ax' + i, p.id, 55]); });
     links.push(['ax' + i, 'ax' + ((i + 1) % L.length), 200]);
   });
   GUTS.litLinks.forEach(([a, b]) => links.push([a, b, 120]));
-  const net = Net.mount($('#net-lit'), { nodes, links }, { w: W, h: H, charge: 380, label: '다섯 축과 핵심 문헌의 관계망', hint: '해바라기색 = 축 · 흰 노드 = 문헌', onPick: n => mark(n.id) });
+  const net = Net.mount($('#net-lit'), { nodes, links }, { w: W, h: H, charge: 330, label: `여섯 축과 핵심 문헌 ${total}편의 관계망`, hint: '해바라기색 = 축 · 흰 노드 = 문헌(조금 큰 노드는 관련 강연 있음)', onPick: n => n.id.startsWith('ax') ? pickAxis(n.id.slice(2)) : open(n.id) });
 
   const side = $('#lit-side');
-  let axis = '';
+  let axis = '', openId = null;
   function drawSide() {
-    side.innerHTML = L.map((a, i) => axis !== '' && +axis !== i ? '' :
-      `<h3>${esc(a.axis)} <span style="font-weight:500;opacity:.8;color:var(--ivory)">${esc(a.ko)}</span></h3><ul>${a.papers.map(p => `<li tabindex="0" data-p="${esc(p)}">${esc(p)}</li>`).join('')}</ul>`).join('');
+    side.innerHTML = L.map((a, i) => axis !== '' && +axis !== i ? '' : `
+      <h3><span class="ic-badge">${Glyph.icon(a.icon)}</span><span>${esc(a.axis)}<small>${esc(a.ko)} · ${a.papers.length}편</small></span></h3>
+      <ul>${a.papers.map(p => {
+        const on = p.id === openId, ti = p.talk ? talkIdx(p.talk) : -1;
+        return `<li class="${on ? 'on' : ''}"><button type="button" class="lit-p" data-p="${esc(p.id)}" aria-expanded="${on}">
+          <b>${esc(p.id)}</b>${p.t ? `<span>${esc(p.t)}</span>` : ''}</button>
+          ${on ? `<div class="lit-d">
+            ${p.v ? `<p class="v">${esc(p.v)}</p>` : ''}
+            <p>${p.about ? esc(p.about) : '한 줄 소개는 준비 중입니다.'}</p>
+            <p class="lit-a"><a href="${scholar(p)}" target="_blank" rel="noopener">Google Scholar에서 찾기${ext}</a>${ti > -1 ? `<a href="#talk-${ti}" data-talk="${ti}">관련 강연: ${esc(T[ti].sp.split(/[,(]/)[0])}</a>` : ''}</p>
+          </div>` : ''}</li>`;
+      }).join('')}</ul>`).join('');
   }
-  function mark(id) {
-    side.querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.p === id));
-    const on = side.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  function open(id) {
+    openId = openId === id ? null : id;
+    const p = nodes.find(n => n.id === id);
+    if (p && axis !== '' && +axis !== p.axis) { axis = ''; syncPills(); }
+    drawSide(); net.select(openId);
+    const on = side.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-  side.addEventListener('click', e => { const li = e.target.closest('[data-p]'); if (li) { net.select(li.dataset.p); mark(li.dataset.p); } });
-  side.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.p) e.target.click(); });
-
-  $('#axis-pills').innerHTML = `<button type="button" class="pill" data-ax="" aria-pressed="true">전체</button>` + L.map((a, i) => `<button type="button" class="pill" data-ax="${i}" aria-pressed="false">${esc(a.axis)}</button>`).join('');
+  function pickAxis(i) { axis = axis === String(i) ? '' : String(i); openId = null; syncPills(); drawSide(); net.select(axis === '' ? null : 'ax' + axis); }
+  function syncPills() { $$('[data-ax]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ax === axis)); }
+  side.addEventListener('click', e => {
+    const t = e.target.closest('[data-talk]'); if (t) { e.preventDefault(); showTalk(+t.dataset.talk); return; }
+    const b = e.target.closest('[data-p]'); if (b) open(b.dataset.p);
+  });
+  $('#axis-pills').innerHTML = `<button type="button" class="pill" data-ax="" aria-pressed="true">전체 ${total}</button>` + L.map((a, i) => `<button type="button" class="pill" data-ax="${i}" aria-pressed="false">${esc(a.ko)} ${a.papers.length}</button>`).join('');
   $('#axis-pills').addEventListener('click', e => {
     const b = e.target.closest('[data-ax]'); if (!b) return;
-    axis = b.dataset.ax; $$('[data-ax]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    net.select(axis === '' ? null : 'ax' + axis); drawSide();
+    if (b.dataset.ax === '') { axis = ''; openId = null; syncPills(); drawSide(); net.select(null); } else pickAxis(b.dataset.ax);
   });
   drawSide();
 
-  /* ---------- 강연 (커버는 YouTube 썸네일 대신 네트워크 패턴) ---------- */
-  const T = GUTS.talks;
-  $('#talk-n').textContent = T.total; $('#talk-s').textContent = T.summarized;
-  $('#talk-grid').innerHTML = T.items.map(t => `
-    <article class="card talk">
-    <div class="ev">${esc(t.event)}</div><div class="who">${esc(t.who)}</div><h3>${esc(t.title)}</h3></article>`).join('');
+  /* ---------- 강연 라이브러리: 36편 모두 요약 + 유튜브 링크 (썸네일 대신 아이콘) ---------- */
+  const order = T.map((t, i) => i).sort((a, b) => (T[b].ev !== '방법론 강의') - (T[a].ev !== '방법론 강의') || T[b].yr - T[a].yr);
+  $('#talk-n').textContent = T.length;
+  const EV = [...new Set(T.map(t => t.ev))], TOP = [...new Set(T.flatMap(t => t.topics))];
+  const pills = (k, list) => `<button type="button" class="pill" data-${k}="" aria-pressed="true">전체</button>` + list.map(v => `<button type="button" class="pill" data-${k}="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
+  $('#talk-ev').innerHTML = pills('ev', EV); $('#talk-top').innerHTML = pills('top', TOP);
+  const f = { ev: '', top: '', q: '', all: false }, opened = new Set();
+  function drawTalks() {
+    const q = f.q.toLowerCase();
+    const list = order.filter(i => { const t = T[i]; return (!f.ev || t.ev === f.ev) && (!f.top || t.topics.includes(f.top)) && (!q || [t.t, t.sp, t.about, t.ev, ...t.topics, ...t.methods].join(' ').toLowerCase().includes(q)); });
+    const filtered = f.ev || f.top || q, shown = filtered || f.all ? list : list.slice(0, 8);
+    $('#talk-count').textContent = filtered ? `${list.length}편` : `전체 ${list.length}편 중 ${shown.length}편`;
+    $('#talk-list').innerHTML = shown.length ? shown.map(i => {
+      const t = T[i], on = opened.has(i);
+      return `<li class="talk${on ? ' open' : ''}" id="talk-${i}">
+        <span class="ic-badge${t.ev === 'WABF' ? '' : ' sun'}">${Glyph.icon(EV_ICON[t.ev] || 'play')}</span>
+        <div class="talk-main">
+          <p class="talk-meta">${esc(t.ev)} ${t.yr}${t.min ? ` · ${t.min}분` : ''}</p>
+          <h3>${esc(t.t)}</h3>
+          <p class="who">${esc(t.sp)}</p>
+          <p class="about">${esc(t.about)}</p>
+          <div class="talk-act">
+            <button type="button" class="btn sm" data-open="${i}" aria-expanded="${on}" aria-controls="talk-d-${i}">${on ? '접기' : '핵심 3가지'}</button>
+            <a class="btn sm primary" href="${esc(t.url)}" target="_blank" rel="noopener">${Glyph.icon('play')}유튜브에서 보기<span class="sr">(새 창)</span></a>
+          </div>
+          <div class="talk-d" id="talk-d-${i}"${on ? '' : ' hidden'}>
+            <ol>${t.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+            ${t.tip ? `<p class="tip"><b>교실에서</b>${esc(t.tip)}</p>` : ''}
+            <div>${t.topics.concat(t.methods).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+          </div>
+        </div></li>`;
+    }).join('') : '<li class="empty">조건에 맞는 강연이 없어요. 필터를 바꿔 보세요.</li>';
+    $('#talk-more').hidden = filtered || f.all || list.length <= 8;
+  }
+  function setPill(k, v) { f[k] = v; $$(`[data-${k}]`).forEach(x => x.setAttribute('aria-pressed', x.dataset[k] === v)); }
+  $('#talk-ev').addEventListener('click', e => { const b = e.target.closest('[data-ev]'); if (b) { setPill('ev', b.dataset.ev); drawTalks(); } });
+  $('#talk-top').addEventListener('click', e => { const b = e.target.closest('[data-top]'); if (b) { setPill('top', b.dataset.top); drawTalks(); } });
+  $('#tq').addEventListener('input', e => { f.q = e.target.value.trim(); drawTalks(); });
+  $('#talk-more').addEventListener('click', () => { f.all = true; drawTalks(); });
+  $('#talk-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-open]'); if (!b) return;
+    const i = +b.dataset.open, on = !opened.has(i); on ? opened.add(i) : opened.delete(i);
+    const li = b.closest('.talk'); li.classList.toggle('open', on);
+    b.setAttribute('aria-expanded', on); b.textContent = on ? '접기' : '핵심 3가지';
+    li.querySelector('.talk-d').hidden = !on;
+  });
+  function showTalk(i) {
+    setPill('ev', ''); setPill('top', ''); $('#tq').value = ''; f.q = ''; f.all = true; opened.add(i); drawTalks();
+    const li = $('#talk-' + i); li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    li.querySelector('[data-open]').focus({ preventScroll: true });
+  }
+  drawTalks();
+  const m = location.hash.match(/^#talk-(\d+)$/); if (m && T[+m[1]]) showTalk(+m[1]);
 
   /* ---------- 방법 가이드 데모 ---------- */
   Net.classDemo($('#net-method'), $('#demo-ctl'), 'method-guide', { n: 24, groups: 4, h: 360 });
@@ -48,10 +116,23 @@
   /* ---------- 개념 Q&A → 챗봇 ---------- */
   $('#qa-grid').addEventListener('click', e => { const b = e.target.closest('.qbtn'); if (b) G.openChat(b.firstChild.textContent.trim() + '?'); });
 
-  /* ---------- 스포트라이트 형식 ---------- */
-  const sn = [{ id: 'm', label: 'Mikami', r: 18, cls: 'sun', big: true, x: 300, y: 170, fixed: true }], sl = [];
-  [['p1', '대표 연구 1'], ['p2', '대표 연구 2'], ['p3', '대표 연구 3']].forEach(([id, l]) => { sn.push({ id, label: l, r: 9, cls: 'alt' }); sl.push(['m', id, 110]); });
-  sn.push({ id: 'talk', label: '관련 강연', r: 10 }, { id: 'case', label: 'GUTS 사례 1건', r: 10, cls: 'sun' });
-  sl.push(['m', 'talk', 120], ['m', 'case', 120], ['p1', 'case', 140], ['talk', 'p2', 120]);
-  Net.mount($('#net-spot'), { nodes: sn, links: sl }, { h: 340, charge: 1400, label: '연구자 스포트라이트 구성도' });
+  /* ---------- 연구자 스포트라이트: Mikami (아이콘 판) ---------- */
+  const all = L.flatMap(a => a.papers), byId = id => all.find(p => p.id === id);
+  const SP = ['Mikami et al. (2010)', 'Mikami et al. (2012)', 'Mikami et al. (2013)'].map(byId).filter(Boolean);
+  const sTalk = T.findIndex(t => /Colpin/.test(t.sp)), sCase = GUTS.cases.find(c => c.id === 'GC-2025-2-06');
+  const items = [
+    { id: 'm', icon: 'heart', label: 'Amori Yee Mikami', sub: '또래 배척 · 교사의 실천', tip: '정서·행동 어려움이 있는 학생이 또래에게 배척되는 이유를, 학생 개인이 아니라 학급 맥락과 교사의 실천에서 찾는 연구자.', x: 300, y: 165, size: 'lg', tone: 'sun' },
+    ...SP.map((p, i) => ({ id: 'p' + i, icon: 'book', label: p.id.replace(' et al.', ''), tip: p.t + ' — ' + p.about, x: [110, 300, 490][i], y: i === 1 ? 40 : 75, size: 'sm' })),
+    { id: 'talk', icon: 'play', label: '관련 강연', sub: T[sTalk] ? 'Colpin 외 (WABF ' + T[sTalk].yr + ')' : '', tip: T[sTalk] ? T[sTalk].t + ' — ' + T[sTalk].about : '', x: 105, y: 285, size: 'md' },
+    { id: 'case', logo: 'monogram', label: 'GUTS 사례 1건', sub: sCase ? sCase.level + ' · ' + sCase.sem : '', tip: sCase ? 'GUTS 사례 · ' + sCase.q : '', x: 495, y: 285, size: 'md', tone: 'light' }
+  ];
+  Glyph.board($('#net-spot'), {
+    w: 600, h: 340, items, label: 'Mikami 스포트라이트: 대표 연구 3편, 관련 강연, GUTS 사례',
+    links: [['m', 'p0'], ['m', 'p1'], ['m', 'p2'], ['m', 'talk'], ['m', 'case'], ['p1', 'case'], ['talk', 'p1']],
+    hint: '아이콘을 누르면 무엇에 대한 연구인지 보여 줍니다.'
+  });
+  $('#spot-links').innerHTML = SP.map(p => `<li><a href="${scholar(p)}" target="_blank" rel="noopener">${esc(p.id)}${ext}</a> <span class="muted">${esc(p.t)}</span></li>`).join('')
+    + (sTalk > -1 ? `<li><a href="#talk-${sTalk}" data-talk="${sTalk}">관련 강연 · ${esc(T[sTalk].t)}</a></li>` : '')
+    + (sCase ? `<li><a href="cases.html#${sCase.id}">GUTS 사례 · ${esc(sCase.q)}</a></li>` : '');
+  $('#spot-links').addEventListener('click', e => { const t = e.target.closest('[data-talk]'); if (t) { e.preventDefault(); showTalk(+t.dataset.talk); } });
 }

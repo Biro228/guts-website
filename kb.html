@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1F2A44">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1F2A44">
 <title>GUTS 지식베이스</title>
-<meta name="claude:search" content="GUTS 지식베이스. 다섯 축의 핵심 문헌을 관계망으로 펼친 문헌 지도, 강연 라이브러리, 서가, 방법 가이드, 개념 Q&A, 연구자 스포트라이트, 학습 경로를 한 페이지에 모았습니다.">
+<meta name="claude:search" content="GUTS 지식베이스. 여섯 축의 핵심 문헌을 관계망으로 펼친 문헌 지도(한 줄 소개·Google Scholar 링크), 강연 36편의 한국어 요약과 유튜브 링크, 서가, 방법 가이드, 개념 Q&A, 연구자 스포트라이트, 학습 경로를 한 페이지에 모았습니다.">
 <link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,16 +14,44 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .lit{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
-  .lit-side{border-top:1px solid var(--s-line-inverse);padding-top:var(--p-space-4);max-height:520px;overflow:auto;overscroll-behavior:contain}
-  .lit-side h3{font-size:var(--s-text-md);margin:0 0 var(--p-space-2)}
-  .lit-side h3 span,.lit-side h3 b{color:var(--s-accent)}
-  .lit-side li{cursor:pointer;padding:var(--p-space-2);border-radius:var(--p-radius-4);font-size:var(--s-text-sm);transition:background-color var(--s-motion-hover) var(--s-ease-out)}
-  @media (hover:hover) and (pointer:fine){.lit-side li:hover{background:var(--s-surface-inverse)}}
-  .lit-side li.on{background:var(--s-accent);color:var(--s-on-accent)}
-  .lit-side ul{list-style:none;margin:0 0 var(--p-space-4);padding:0}
-  .talk .who{font-weight:var(--p-weight-600)}
-  .talk .ev{font-size:var(--s-text-xs);color:var(--s-text-muted)}
-  .talk h3{font-size:var(--s-text-md);margin:var(--p-space-1) 0 0}
+  .lit-side{border-top:1px solid var(--s-line-inverse);padding-top:var(--p-space-4);max-height:560px;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--s-line-inverse) transparent}
+  .lit-side h3{display:flex;align-items:center;gap:var(--p-space-3);font-size:var(--s-text-md);margin:var(--p-space-2) 0}
+  .lit-side h3 small{display:block;font-weight:var(--p-weight-500);font-size:var(--s-text-xs);color:var(--s-text-inverse-muted)}
+  .lit-side ul{list-style:none;margin:0 0 var(--p-space-5);padding:0}
+  .lit-side li{border-radius:var(--p-radius-4);transition:background-color var(--s-motion-hover) var(--s-ease-out)}
+  .lit-p{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:var(--p-space-2) var(--p-space-3);border-radius:var(--p-radius-4);font-size:var(--s-text-sm);line-height:1.45}
+  .lit-p b{display:block;font-weight:var(--p-weight-600)}
+  .lit-p span{display:block;color:var(--s-text-inverse-muted);font-size:var(--s-text-xs)}
+  .lit-p:focus-visible{outline:2px solid var(--s-focus);outline-offset:-2px}
+  @media (hover:hover) and (pointer:fine){.lit-p:hover{background:var(--s-surface-inverse)}}
+  .lit-side li.on{background:var(--s-surface-inverse);box-shadow:inset 3px 0 0 var(--s-accent)}
+  .lit-d{padding:0 var(--p-space-3) var(--p-space-3);font-size:var(--s-text-sm)}
+  .lit-d p{margin:0 0 var(--p-space-2)}
+  .lit-d .v{font-style:italic;color:var(--s-text-inverse-muted);font-size:var(--s-text-xs)}
+  .lit-a{display:flex;flex-wrap:wrap;gap:var(--p-space-2) var(--p-space-4)}
+  .lit-a a,#spot-links a{color:inherit;text-decoration-color:var(--s-accent);text-underline-offset:3px;font-weight:var(--p-weight-600);display:inline-flex;align-items:center;gap:4px;min-height:32px}
+  .ext{width:14px;height:14px}
+  .talk-tools{display:grid;gap:var(--p-space-3);margin:var(--p-space-5) 0 var(--p-space-3)}
+  .talk-tools .tabs{margin:0}
+  .talk-tools .lbl{font-size:var(--s-text-xs);font-weight:var(--p-weight-600);color:var(--s-text-muted);margin-right:var(--p-space-2)}
+  .talk-list{list-style:none;padding:0;margin:var(--p-space-3) 0 0;display:grid;gap:var(--s-gap-grid);grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start}
+  .talk{display:flex;gap:var(--p-space-4);background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius-surface);padding:var(--c-item-pad);transition:border-color var(--s-motion-hover) var(--s-ease-out)}
+  .talk.open{border-color:var(--s-line-strong)}
+  .talk-main{min-width:0;flex:1}
+  .talk-meta{margin:0;font-size:var(--s-text-xs);font-weight:var(--p-weight-600);color:var(--s-text-muted);letter-spacing:.02em}
+  .talk h3{font-size:var(--s-text-lg);margin:var(--p-space-1) 0;line-height:1.35}
+  .talk .who{margin:0;font-size:var(--s-text-sm);font-weight:var(--p-weight-500)}
+  .talk .about{margin:var(--p-space-3) 0 0;font-size:var(--s-text-sm)}
+  .talk-act{display:flex;flex-wrap:wrap;gap:var(--p-space-2);margin-top:var(--p-space-4)}
+  .btn.sm{min-height:40px;padding:0 var(--p-space-4);font-size:var(--s-text-sm);gap:6px}
+  .btn.sm .gl-ic{width:18px;height:18px}
+  .talk-d{margin-top:var(--p-space-4);padding-top:var(--p-space-4);border-top:1px solid var(--s-line);font-size:var(--s-text-sm)}
+  .talk-d ol{margin:0 0 var(--p-space-3);padding-left:1.2em;display:grid;gap:var(--p-space-2)}
+  .talk-d .tip{background:var(--s-bg-sunken);border-radius:var(--p-radius-4);padding:var(--p-space-3);margin:0 0 var(--p-space-3)}
+  .talk-d .tip b{display:block;font-size:var(--s-text-xs);margin-bottom:2px}
+  #talk-more{margin-top:var(--p-space-6)}
+  #spot-links{list-style:none;padding:0;margin:var(--p-space-5) 0 0;display:grid;gap:var(--p-space-3);font-size:var(--s-text-sm)}
+  #spot-links .muted{display:block}
   .shelf li{padding:var(--p-space-2) 0}
   .methods{list-style:none;padding:0;margin:var(--p-space-5) 0 var(--p-space-6);display:flex;flex-wrap:wrap;gap:var(--p-space-2)}
   .methods span{border:1px solid var(--s-line);border-radius:var(--p-radius-4);padding:var(--p-space-2) var(--p-space-3);font-weight:var(--p-weight-500);font-size:var(--s-text-sm);background:var(--s-surface)}
@@ -48,22 +76,29 @@
 <!-- 8-1 문헌 지도 -->
 <section class="band navy" id="literature">
   <div class="wrap">
-    <div class="section-head"><div><h2>문헌 지도</h2><p class="muted">다섯 축과 핵심 문헌. 축이나 문헌을 누르면 연결이 드러납니다.</p></div></div>
+    <div class="section-head"><div><h2>문헌 지도</h2><p class="muted"><b id="ax-n">6</b>개 축, 핵심 문헌 <b id="lit-n">59</b>편. 그림이나 목록에서 문헌을 누르면 무엇에 대한 논문인지, 함께 들을 강연이 무엇인지 보여 줍니다.</p></div></div>
     <div class="tabs" id="axis-pills" role="group" aria-label="축 고르기"></div>
     <div class="lit">
       <div class="net-box" id="net-lit" style="--ratio:600/480"></div>
       <div class="lit-side" id="lit-side" aria-live="polite"></div>
     </div>
     <p class="small muted" style="margin-top:20px">별도 목록: Conceptual Papers 19편, Empirical Papers 9편. PDF는 게시하지 않고 DOI 링크만 연결합니다.</p>
-    <p class="todo">각 문헌 한 줄 요약 · Selected Literature(약 100편) 병합</p>
-  </div>
+      </div>
 </section>
 
 <!-- 8-2 강연 라이브러리 -->
 <section class="band" id="talks">
   <div class="wrap">
-    <div class="section-head"><div><h2>강연 라이브러리</h2><p>WABF 기조강연부터 SIENA 방법론 강의까지, 한국어 요약. 전체 <b id="talk-n"></b>편 중 <b id="talk-s"></b>편 요약 완료, 나머지는 요약 준비 중입니다.</p></div></div>
-    <div class="grid swipe" style="--min:260px" id="talk-grid" tabindex="0" role="region" aria-label="강연 목록, 가로로 넘겨 보기"></div>
+    <div class="section-head"><div><h2>강연 라이브러리</h2><p>World Anti-Bullying Forum 기조강연부터 SIENA 방법론 강의까지 <b id="talk-n">36</b>편. 강연마다 무엇에 대한 것인지, 핵심 3가지, 교실에서 써 볼 점을 한국어로 정리하고 유튜브 원본으로 연결했습니다.</p></div></div>
+    <div class="talk-tools">
+      <label class="sr" for="tq">강연 검색</label>
+      <input class="search" id="tq" type="search" placeholder="연사, 제목, 주제로 찾기">
+      <div class="tabs" id="talk-ev" role="group" aria-label="행사로 고르기"></div>
+      <div class="tabs" id="talk-top" role="group" aria-label="주제로 고르기"></div>
+    </div>
+    <p class="small muted" id="talk-count" aria-live="polite"></p>
+    <ol class="talk-list" id="talk-list"></ol>
+    <button type="button" class="btn" id="talk-more">36편 모두 보기</button>
   </div>
 </section>
 
@@ -131,7 +166,8 @@
     <div>
       <h2>연구자 스포트라이트</h2>
       <p class="lead">연구자 1명 = 대표 연구 3편 + 관련 강연 + GUTS 사례 1건.</p>
-      <p>첫 스포트라이트는 Mikami. 연구자의 대표 연구와 GUTS 교실 사례를 한 장에 잇습니다.</p>
+      <p>첫 스포트라이트는 Amori Yee Mikami. 또래 배척을 학생 개인이 아니라 학급 맥락과 교사의 실천으로 설명해 온 연구자입니다. 대표 연구와 강연, GUTS 교실 사례를 한 장에 잇습니다.</p>
+      <ul id="spot-links"></ul>
     </div>
     <div class="net-box" id="net-spot" style="--ratio:600/340"></div>
   </div>
@@ -154,6 +190,7 @@
 <script src="data/content.js"></script>
 <script src="data/library.js"></script>
 <script src="assets/js/net.js"></script>
+<script src="assets/js/glyph.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/pages/kb.js"></script>
 </body>
