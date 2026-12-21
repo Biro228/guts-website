@@ -23,7 +23,7 @@
     const tips = { busan: 'GUTS · 부산교육대학교', nijmegen: 'Radboud University — 2024.01 첫 사례연구 발표, Peer Lab', utrecht: 'Utrecht', groningen: 'Groningen', turku: 'University of Turku — INVEST' };
     const nodes = cities.map(([id, label, x, y]) => ({ id, label, x, y, ax: x, ay: y, r: id === 'busan' ? 16 : 11, cls: id === 'busan' ? 'sun' : 'alt', big: true, tip: tips[id] }));
     const links = cities.slice(1).map(c => ['busan', c[0], 420]).concat([['nijmegen', 'utrecht', 80], ['nijmegen', 'groningen', 140], ['groningen', 'turku', 160]]);
-    Net.mount($('#net-world'), { nodes, links }, { h: 320, charge: 200, label: '부산과 네덜란드·핀란드 협력 도시를 잇는 연결도', hint: '위치는 개념도입니다' }).svg.classList.add('flow');
+    Net.mount($('#net-world'), { nodes, links }, { h: 320, charge: 200, label: '부산과 네덜란드·핀란드 협력 도시를 잇는 연결도', hint: '위치는 개념도입니다' });
   }
 
   /* 멤버 카드 (data/content.js 의 GUTS.members 가 채워지면 표시) */

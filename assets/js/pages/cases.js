@@ -9,9 +9,7 @@
   $('#asof').textContent = S.asOf;
   const max = Math.max(...S.groups.concat(S.pending).map(g => g.n));
   $('#bars').innerHTML = S.groups.map(g => [g, '']).concat(S.pending.map(g => [g, 'pending'])).map(([g, c]) =>
-    `<div class="bar ${c}"><span>${esc(g.label)}</span><div class="track"><div class="fill" data-w="${g.n / max * 100}"></div></div><b>${g.n}건</b></div>`).join('');
-  const fills = [...document.querySelectorAll('.fill')];
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { fills.forEach(f => f.style.width = f.dataset.w + '%'); o.disconnect(); } }).observe($('#bars'));
+    `<div class="bar ${c}"><span>${esc(g.label)}</span><div class="track"><div class="fill" style="width:${(g.n / max * 100).toFixed(1)}%"></div></div><b>${g.n}건</b></div>`).join('');
 
   /* 필터 */
   const F = [

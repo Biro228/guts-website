@@ -24,6 +24,8 @@
   .tl-list button.on::before{background:var(--s-accent)}
   .tl-list button.cur{background:var(--s-surface)}
   .tl-list b{font-weight:var(--p-weight-600);font-variant-numeric:tabular-nums}
+  .tl-rail{position:relative}
+  .tl-fill{position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--s-accent);transform:scaleY(0);transform-origin:top;pointer-events:none;z-index:1}
   .tl-net{position:sticky;top:calc(var(--s-header-h) + var(--p-space-5))}
   .tl-net .cap{font-weight:var(--p-weight-600);margin-top:var(--p-space-2)}
 </style>
@@ -98,7 +100,7 @@
   <div class="wrap">
     <div class="section-head"><div><h2>연혁</h2><p class="muted">한 줄씩 누르거나 스크롤하면, 그 시기까지의 관계망이 자라납니다.</p></div></div>
     <div class="tl">
-      <ol class="tl-list" id="tl"></ol>
+      <div class="tl-rail"><span class="tl-fill" aria-hidden="true"></span><ol class="tl-list" id="tl"></ol></div>
       <div class="tl-net"><div id="net-growth"></div><div class="cap" id="tl-cap" aria-live="polite"></div></div>
     </div>
   </div>
@@ -116,6 +118,8 @@
 </main>
 <script src="data/site-config.js"></script>
 <script src="data/content.js"></script>
+<script src="assets/vendor/gsap/gsap.min.js"></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
 <script src="assets/js/net.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/pages/about.js"></script>

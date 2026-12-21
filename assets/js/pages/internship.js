@@ -13,17 +13,16 @@
   for (let i = 0; i < 10; i++) { nodes.push({ id: 'm' + i, r: 6, cls: 'alt', tip: '인턴', ax: cx, ay: cy }); links.push(['m' + i, 's' + (i % S.length), 70]); }
   const net = Net.mount($('#net-cycle'), { nodes, links }, { label: 'GUTS Internship 1년 흐름 순환도', charge: 500 });
 
-  const steps = $$('#steps li'); let cur = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+  const steps = $$('#steps li'); let cur = 0;
   const go = i => {
     cur = i; net.select('s' + i);
-    steps.forEach((li, j) => li.classList.toggle('on', j === i));
+    steps.forEach((li, j) => { li.classList.toggle('on', j === i); li.setAttribute('aria-pressed', j === i); });
     $('#cycle-cap').textContent = (i + 1) + '. ' + S[i];
   };
-  steps.forEach((li, i) => { li.style.cursor = 'pointer'; li.tabIndex = 0;
-    const f = () => { auto = false; clearInterval(timer); go(i); };
+  steps.forEach((li, i) => { li.style.cursor = 'pointer'; li.tabIndex = 0; li.setAttribute('role', 'button');
+    const f = () => go(i);
     li.addEventListener('click', f); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
   go(0);
-  if (auto) timer = setInterval(() => go((cur + 1) % S.length), 2600);
 
   /* Workshop 맛보기 */
   Net.classDemo($('#net-clique'), $('#demo-ctl'), 'workshop-2026-9', { n: 22, groups: 4 });

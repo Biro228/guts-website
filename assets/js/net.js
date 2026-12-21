@@ -9,7 +9,7 @@
    옵션
      w,h       그림 좌표계 크기(기본 600×400) — 상자 비율도 이걸로 정해짐
      dist      선 길이(기본 70)   charge 밀어내는 힘(기본 900)
-     drift     노드가 살짝 떠다님(기본 true)
+     drift     노드가 살짝 떠다님(기본 false — 장식 움직임이라 4단계에서 끔)
      onPick    노드를 눌렀을 때 실행할 함수(node)
      lock      누른 노드의 강조를 유지(다시 누르면 해제, 기본 true)
      hint      그림 아래 작은 안내 문구
@@ -29,7 +29,7 @@
   function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
   function mount(box, graph, opt) {
-    opt = Object.assign({ w: 600, h: 400, dist: 70, charge: 900, drift: true, lock: true, labels: true }, opt || {});
+    opt = Object.assign({ w: 600, h: 400, dist: 70, charge: 900, drift: false, lock: true, labels: true }, opt || {});
     const W = opt.w, H = opt.h, rand = rng(opt.seed || box.id || 'net');
     box.classList.add('net-box');
     box.style.setProperty('--ratio', W + '/' + H);
@@ -59,6 +59,7 @@
     let alpha = 1, raf = 0, visible = false, ptr = null, drag = null, locked = null;
 
     function tick() {
+      let moved = 0;
       const live = nodes.filter(n => n.on);
       for (let i = 0; i < live.length; i++) {
         const a = live[i];
@@ -84,10 +85,11 @@
         }
         if (n.fx != null && n !== drag) { n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; return; }
         if (n === drag) { n.vx = n.vy = 0; return; }
-        n.vx *= .8; n.vy *= .8; n.x += n.vx; n.y += n.vy;
+        n.vx *= .8; n.vy *= .8; n.x += n.vx; n.y += n.vy; moved = Math.max(moved, Math.abs(n.vx) + Math.abs(n.vy));
         const p = n.r + 16; n.x = Math.max(p, Math.min(W - p, n.x)); n.y = Math.max(p, Math.min(H - p, n.y));
       });
       alpha = Math.max(alpha * .985, .04);
+      return moved;
     }
     function render() {
       links.forEach(l => {
@@ -100,12 +102,14 @@
         if (n.tx) { n.tx.style.display = n.on ? '' : 'none'; n.tx.setAttribute('x', n.x.toFixed(1)); n.tx.setAttribute('y', (n.y + n.r + 16).toFixed(1)); }
       });
     }
-    function loop() { tick(); render(); raf = visible ? requestAnimationFrame(loop) : 0; }
+    // 멈춘 그림은 다시 그리지 않는다(포인터·끌기가 없고 움직임이 거의 없으면 루프 종료)
+    function loop() { const m = tick(); render(); const idle = !ptr && !drag && m < .03; raf = visible && !idle ? requestAnimationFrame(loop) : 0; }
     function start() { if (!raf && !REDUCE) raf = requestAnimationFrame(loop); }
-    if (REDUCE) { for (let i = 0; i < 300; i++) tick(); }
+    // 처음부터 자리 잡은 그림을 보여 준다(마운트 때 노드가 튀어 흩어지는 움직임 없음)
+    for (let i = 0; i < 260; i++) tick();
     render();
 
-    const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); });
+    const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
     io.observe(box);
 
     // ---- 강조 ----
@@ -153,7 +157,7 @@
     }
 
     const api = {
-      svg, nodes, byId,
+      svg, nodes, byId, links,
       highlight(id) { highlight(id); },
       select(id) { locked = id; highlight(id); },
       reheat(a) { alpha = a || .8; start(); },

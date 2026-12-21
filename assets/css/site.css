@@ -138,8 +138,9 @@ a.card:hover,button.card:hover{border-color:var(--c-item-border-hover)}
 
 /* 접고 펼치기 */
 .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--s-motion-enter) var(--s-ease-drawer)}
-.more>div{overflow:hidden}
+.more>div{overflow:hidden;visibility:hidden;transition:visibility 0s var(--s-motion-enter)}
 .more.open{grid-template-rows:1fr}
+.more.open>div{visibility:visible;transition:visibility 0s}
 
 /* 묻고 답하기 (details) — 더하기 표시는 선 두 개 */
 details.qa{border-top:1px solid var(--s-line-strong)}
@@ -266,6 +267,8 @@ th{font-weight:var(--p-weight-600);background:var(--s-bg-sunken)}
 .msg{background:var(--s-bg-sunken);border-radius:var(--p-radius-8);padding:var(--p-space-3);max-width:90%}
 .msg p{margin:0}
 .msg.me{align-self:flex-end;background:var(--s-bg-inverse);color:var(--s-text-inverse)}
+.msg,.chips{transition:opacity var(--s-motion-state) var(--s-ease-out),translate var(--s-motion-state) var(--s-ease-out)}
+@starting-style{.msg,.chips{opacity:0;translate:0 6px}}
 .msg a{font-weight:var(--p-weight-600)}
 .msg.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--s-text-muted);margin-right:3px;animation:blink 1s infinite}
 .msg.typing span:nth-child(2){animation-delay:.15s}.msg.typing span:nth-child(3){animation-delay:.3s}
@@ -308,11 +311,6 @@ dialog.sheet .body p{white-space:pre-line}
 @keyframes sheet-in{from{opacity:0;transform:translateY(16px)}}
 @keyframes fade-in{from{opacity:0}}
 
-/* 흐르는 선 (연결 지도 등) — 움직임은 4단계에서 다시 판단 */
-@media (prefers-reduced-motion:no-preference){
-  .net.flow line{stroke-dasharray:6 7;animation:flow 1.8s linear infinite}
-}
-@keyframes flow{to{stroke-dashoffset:-26}}
 
 /* 움직임 줄이기: 모든 전환·애니메이션 끔 */
 @media (prefers-reduced-motion: reduce){

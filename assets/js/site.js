@@ -70,17 +70,6 @@
     show(btns[0] && btns[0].dataset.tab);
   });
 
-  /* ---------- 숫자 올라가기: <span data-count="21">21</span> ---------- */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const counter = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; counter.unobserve(e.target);
-      const el = e.target, to = +el.dataset.count, t0 = performance.now();
-      const step = t => { const k = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    }), { threshold: .6 });
-    $$('[data-count]').forEach(el => counter.observe(el));
-  }
-
   /* ---------- Ask GUTS ---------- */
   const ask = document.createElement('div');
   ask.className = 'ask';

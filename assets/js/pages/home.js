@@ -1,6 +1,8 @@
 /* Home 페이지 동작 — 문구는 index.html, 목록은 data/ 에 있습니다. */
 {
   const { $, esc } = G;
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(.23,1,.32,1)'; /* tokens.css --p-ease-out */
 
   /* ---------- 히어로 소시오그램 (좌표는 520×420 기준) ----------
      vis: 방문자 노드(HTML 버튼이 위에 겹침), a~g: 익명 노드, 나머지 작은 점은 분위기용 */
@@ -35,7 +37,7 @@
   });
 
   let picked = null;
-  function pick(id) {
+  function pick(id, fromUser = true) {
     picked = picked === id ? null : id;
     G.setVisitor(picked);
     net.select(picked);
@@ -45,11 +47,46 @@
     $('#g-title').textContent = v ? v.title : '노드를 하나 골라 보세요';
     $('#g-text').textContent = v ? v.hint : 'GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.';
     L.hidden = !v;
+    if (!REDUCE && fromUser) box.querySelectorAll('#g-title,#g-text,#g-links').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, delay: i * 30, easing: EASE, fill: 'backwards' }));
     L.innerHTML = v ? '<ul class="g-list">' + v.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('') + '</ul><button type="button" class="btn primary sm press" id="g-ask">Ask GUTS에 물어보기</button>' : '';
     if (v) $('#g-ask').addEventListener('click', () => { G.resetChat(); G.openChat(); });
   }
   // 이전 방문 때 고른 유형 복원
-  const saved = G.visitor(); if (saved) pick(saved.id);
+  const saved = G.visitor(); if (saved) pick(saved.id, false);
+
+
+  /* ---------- 첫 화면 등장 (choreograph) ----------
+     제목(주연) → 영문·본문(조연) → 관계망: GUTS에서 바깥으로 선이 그려지고, 선이 닿은 노드와 이름표가 켜짐.
+     간격은 점점 줄어든다(균일한 지연 금지). 세션당 한 번, 투명도·변형만 쓰고 클릭은 막지 않는다. */
+  (function intro() {
+    let seen = false; try { seen = sessionStorage.getItem('guts.intro') === '1'; sessionStorage.setItem('guts.intro', '1'); } catch (e) {}
+    if (REDUCE || seen || !Element.prototype.animate) return;
+    const rise = (el, delay, dur, dy) => el && el.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: dur, delay, easing: EASE, fill: 'backwards' });
+    rise($('.hero h1'), 0, 640, 14);
+    rise($('.hero .en'), 90, 560, 10);
+    rise($('.hero-copy'), 160, 520, 8);
+    rise($('.picker .ask-who'), 220, 420, 0);
+    const H = net.byId.hub, dist = n => Math.hypot(n.x - H.x, n.y - H.y);
+    const order = net.links.slice().sort((a, b) => Math.max(dist(a.s), dist(a.t)) - Math.max(dist(b.s), dist(b.t)));
+    const lit = new Map();
+    order.forEach((l, i) => {
+      const t = 260 + Math.round(520 * Math.sqrt(i / order.length)); // 줄어드는 간격
+      l.el.setAttribute('pathLength', '1');
+      l.el.animate([{ strokeDasharray: '1', strokeDashoffset: 1 }, { strokeDasharray: '1', strokeDashoffset: 0 }], { duration: 380, delay: t, easing: EASE, fill: 'backwards' })
+        .finished.then(() => l.el.removeAttribute('pathLength')).catch(() => {});
+      [l.s, l.t].forEach(n => { const end = t + 300; if (!lit.has(n) || lit.get(n) > end) lit.set(n, end); });
+    });
+    lit.set(H, 200);
+    lit.forEach((t, n) => {
+      n.el.style.transformBox = 'fill-box'; n.el.style.transformOrigin = 'center';
+      n.el.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: t, easing: EASE, fill: 'backwards' });
+      const b = soc.querySelector(`.vbtn[data-id="${n.id}"]`);
+      if (b) b.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 320, delay: t, easing: EASE, fill: 'backwards' });
+    });
+    const hubText = net.svg.querySelector('.hubt');
+    hubText && hubText.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 260, easing: EASE, fill: 'backwards' });
+    rise($('#guide'), 900, 420, 6);
+  })();
 
   /* ---------- 두 갈래 관계망: GUTS(네이비) ↔ 공동 모임 ↔ Internship(흰색) ---------- */
   const bn = [{ id: 'meet', label: 'GUTS Begins / Finale', r: 13, cls: 'sun', x: 300, y: 150, ax: 300, ay: 150, big: true, tip: '학기 초·말 공동 모임' }];
@@ -80,8 +117,9 @@
     const b = e.target.closest('[data-kb]'); if (!b) return;
     kbOpen = kbOpen === b.dataset.kb ? null : b.dataset.kb;
     document.querySelectorAll('[data-kb]').forEach(x => { const on = x.dataset.kb === kbOpen; x.setAttribute('aria-expanded', on); x.querySelector('.go-t').textContent = on ? '접기' : '미리보기'; });
-    const k = KB.find(x => x.id === kbOpen), p = $('#kb-preview');
-    p.hidden = !k;
+    const k = KB.find(x => x.id === kbOpen), p = $('#kb-preview'), wrap = $('#kb-more');
+    wrap.classList.toggle('open', !!k); wrap.setAttribute('aria-hidden', !k);
+    if (k && !REDUCE && p.innerHTML) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: EASE });
     if (k) p.innerHTML = `<h3>${esc(k.title)} 미리보기</h3><ul class="list-clean">${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><a class="more-link" href="${k.href}">${esc(k.title)} 열기</a>`;
   });
 
