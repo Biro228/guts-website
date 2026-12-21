@@ -34,6 +34,10 @@
     box.classList.add('net-box');
     box.style.setProperty('--ratio', W + '/' + H);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'net', role: 'img', 'aria-label': opt.label || '관계망 그림' }, box);
+    // 좁은 화면에서 그림이 줄어들면 이름표도 같이 작아져 읽을 수 없게 된다 → 글자만 거꾸로 키운다(최대 1.8배)
+    let k = 1;
+    const fit = () => { const bw = box.clientWidth; if (!bw) return; const nk = Math.min(1.8, Math.max(1, W / bw)); if (Math.abs(nk - k) > .01) { k = nk; svg.style.setProperty('--k', k.toFixed(3)); if (typeof render === 'function') render(); } };
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
     const gL = el('g', {}, svg), gN = el('g', {}, svg), gT = el('g', {}, svg);
     const tip = document.createElement('div'); tip.className = 'net-tip'; box.appendChild(tip);
     if (opt.hint) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = opt.hint; box.appendChild(h); }
@@ -91,6 +95,17 @@
       alpha = Math.max(alpha * .985, .04);
       return moved;
     }
+    // 이름표가 서로 겹치면 덜 중요한 쪽(작은 노드, 뒤에 나온 노드)을 숨긴다. 숨긴 이름은 노드를 누르면 말풍선으로 보인다.
+    function declutter() {
+      const kept = [];
+      nodes.filter(n => n.tx && n.on).sort((a, b) => (b.big ? 1 : 0) - (a.big ? 1 : 0)).forEach(n => {
+        const fs = (n.big ? 16 : 14) * k, w = [...n.label].reduce((t, c) => t + (/[가-힣]/.test(c) ? 1 : .58), 0) * fs, y = n.y + n.r + 16 * k;
+        const r = { l: n.x - w / 2, r: n.x + w / 2, t: y - fs, b: y + fs * .25 };
+        const hit = kept.some(o => r.l < o.r && o.l < r.r && r.t < o.b && o.t < r.b);
+        n.tx.style.display = hit ? 'none' : '';
+        if (!hit) kept.push(r);
+      });
+    }
     function render() {
       links.forEach(l => {
         const show = l.s.on && l.t.on; l.el.style.display = show ? '' : 'none';
@@ -99,8 +114,9 @@
       nodes.forEach(n => {
         n.el.style.display = n.on ? '' : 'none';
         n.el.setAttribute('cx', n.x.toFixed(1)); n.el.setAttribute('cy', n.y.toFixed(1));
-        if (n.tx) { n.tx.style.display = n.on ? '' : 'none'; n.tx.setAttribute('x', n.x.toFixed(1)); n.tx.setAttribute('y', (n.y + n.r + 16).toFixed(1)); }
+        if (n.tx) { n.tx.style.display = n.on ? '' : 'none'; n.tx.setAttribute('x', n.x.toFixed(1)); n.tx.setAttribute('y', (n.y + n.r + 16 * k).toFixed(1)); }
       });
+      declutter();
     }
     // 멈춘 그림은 다시 그리지 않는다(포인터·끌기가 없고 움직임이 거의 없으면 루프 종료)
     function loop() { const m = tick(); render(); const idle = !ptr && !drag && m < .03; raf = visible && !idle ? requestAnimationFrame(loop) : 0; }

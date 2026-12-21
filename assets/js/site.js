@@ -137,6 +137,18 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
   $('.ask-form', ask).addEventListener('submit', e => { e.preventDefault(); send(input.value); input.value = ''; });
 
+  /* 한글 줄바꿈 보정: "Schools)는"처럼 닫는 괄호·따옴표 뒤 조사가 다음 줄 첫머리로 떨어지지 않게
+     그 사이에 단어 결합 문자(U+2060, 보이지 않음)를 넣는다. 페이지 스크립트가 나중에 그린 글에도 적용. */
+  const GLUE = /([)\]’”"'»])(?=[가-힣])/g;
+  const glue = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('script,style,textarea,input,code,pre') ? 2 : 1 });
+    for (let n; (n = w.nextNode());) if (GLUE.test(n.data)) { GLUE.lastIndex = 0; n.data = n.data.replace(GLUE, '$1\u2060'); }
+  };
+  addEventListener('DOMContentLoaded', () => {
+    glue(document.body);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 ? glue(n) : n.nodeType === 3 && n.parentNode && glue(n.parentNode)))).observe(document.body, { childList: true, subtree: true });
+  });
+
   /* 페이지 스크립트에서 쓰는 공용 도구 */
   window.G = { $, $$, esc, openChat: open, resetChat: reset, visitor, setVisitor: v => { store.set(v); }, page };
 })();

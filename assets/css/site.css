@@ -63,6 +63,8 @@ button{font:inherit;color:inherit}
 .toc.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .toc.scroll::-webkit-scrollbar{display:none}
 .toc.scroll a{flex:none}
+/* 가로로 넘기는 목차: 오른쪽 끝을 흐리게 해 더 있다는 것을 보여 준다(마지막 항목은 여백만큼 끝까지 밀려 나옴) */
+@media (max-width:760px){.toc.scroll{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);padding-right:40px}}
 
 /* ---------- 머리글 ---------- */
 /* 헤더는 site.js가 넣는다. 들어오기 전까지 같은 높이·색의 자리를 잡아 본문이 밀려나지 않게 한다(layout shift 방지) */
@@ -194,8 +196,8 @@ th{font-weight:var(--p-weight-600);background:var(--s-bg-sunken)}
 .net circle.n.alt{fill:var(--s-surface);stroke:var(--c-net-node);stroke-width:1.5}
 .net circle.n.sun{fill:var(--c-net-ego);stroke:var(--c-net-node)}
 .net circle.n.pale{fill:var(--c-net-node);opacity:.5}
-.net text{font:var(--c-net-label);fill:var(--s-text);pointer-events:none;paint-order:stroke;stroke:var(--s-bg);stroke-width:4px;stroke-linejoin:round}
-.net text.big{font-size:var(--s-text-md);font-weight:var(--p-weight-700)}
+.net text{font:var(--c-net-label);font-size:calc(var(--s-text-sm) * var(--k,1));fill:var(--s-text);pointer-events:none;paint-order:stroke;stroke:var(--s-bg);stroke-width:4px;stroke-linejoin:round}
+.net text.big{font-size:calc(var(--s-text-md) * var(--k,1));font-weight:var(--p-weight-700)}
 .net.dim line{opacity:.08}
 .net.dim circle.n{opacity:.22}
 .net.dim text{opacity:.28}
