@@ -1,0 +1,141 @@
+/* =========================================================
+   site.js — 모든 페이지 공통 동작
+   · 헤더/푸터 자동 삽입 (data/site-config.js 기준)
+   · 모바일 메뉴, 접기/펼치기, 탭
+   · Ask GUTS 챗봇 (구색: endpoint 비어 있으면 준비 중 안내)
+   · 주소 끝에 ?todo 를 붙이면 숨겨진 ⬜ 자리표시를 노란 상자로 보여 줌(검토용)
+   ========================================================= */
+(function () {
+  const S = GUTS.site, C = GUTS.chat;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const page = document.body.dataset.page || '';
+
+  if (/[?&]todo\b/.test(location.search)) document.documentElement.classList.add('show-todo');
+
+  /* ---------- 방문자 유형 (Home에서 고르면 모든 페이지 챗봇이 기억) ---------- */
+  const store = { get: () => { try { return localStorage.getItem('guts.visitor'); } catch (e) { return null; } },
+                  set: v => { try { v ? localStorage.setItem('guts.visitor', v) : localStorage.removeItem('guts.visitor'); } catch (e) {} } };
+  const visitor = () => GUTS.visitors.find(v => v.id === store.get()) || null;
+
+  /* ---------- 헤더 ---------- */
+  const navLinks = S.nav.map(n => `<a href="${n.href}"${n.page === page ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
+  const header = document.createElement('header');
+  header.className = 'site-header';
+  header.innerHTML = `
+    <div class="wrap bar">
+      <a class="logo" href="index.html" aria-label="GUTS 홈"><img src="assets/logos/logo-horizontal-ivory.svg" alt="GUTS Growing Up Together in School"></a>
+      <nav class="main" aria-label="주 메뉴">${navLinks}</nav>
+      <div class="tools">
+        <a class="btn-members" href="${S.members.href}">${S.members.label}</a>
+        <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile" id="mnav" aria-label="모바일 메뉴">${navLinks}<a class="btn-members" href="${S.members.href}">${S.members.label}</a></nav>`;
+  document.body.prepend(header);
+  const mb = $('.menu-btn', header), mn = $('#mnav');
+  mb.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); });
+
+  /* ---------- 푸터 ---------- */
+  const f = S.footer;
+  const footer = document.createElement('footer');
+  footer.className = 'site-footer';
+  footer.innerHTML = `
+    <div class="wrap bar">
+      <img src="assets/logos/logo-horizontal-ivory.svg" alt="GUTS">
+      <nav aria-label="바닥 메뉴">${S.nav.map(n => `<a href="${n.href}">${esc(n.label)}</a>`).join('')}<a href="en.html">English</a></nav>
+      <div>${esc(f.org)}${f.email ? ` · <a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}<br><span style="opacity:.7">노션 원본 기준 ${esc(f.sourceDate)}</span></div>
+    </div>`;
+  document.body.append(footer);
+
+  /* ---------- 접기/펼치기: <button data-toggle="#대상" data-open-text="접기"> ---------- */
+  $$('[data-toggle]').forEach(b => {
+    const t = $(b.dataset.toggle); if (!t) return;
+    const closed = b.textContent, opened = b.dataset.openText || closed;
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => { const o = t.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.textContent = o ? opened : closed; });
+  });
+
+  /* ---------- 탭: <div data-tabs> 안의 button[data-tab=x] ↔ .tab-panel[data-panel=x] ---------- */
+  $$('[data-tabs]').forEach(box => {
+    const btns = $$('[data-tab]', box), panels = $$('[data-panel]', box);
+    const show = k => { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === k)); panels.forEach(p => p.hidden = p.dataset.panel !== k); };
+    btns.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    show(btns[0] && btns[0].dataset.tab);
+  });
+
+  /* ---------- 숫자 올라가기: <span data-count="21">21</span> ---------- */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const counter = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; counter.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count, t0 = performance.now();
+      const step = t => { const k = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    $$('[data-count]').forEach(el => counter.observe(el));
+  }
+
+  /* ---------- Ask GUTS ---------- */
+  const ask = document.createElement('div');
+  ask.className = 'ask';
+  ask.innerHTML = `
+    <div class="ask-panel" role="dialog" aria-label="Ask GUTS" hidden>
+      <div class="ask-head"><b><span class="ico"><img src="assets/logos/icon-mascot-navy.svg" alt=""></span><span>Ask GUTS<span class="who"></span></span></b>
+        <button type="button" class="x" aria-label="챗봇 닫기">×</button></div>
+      <div class="ask-log" aria-live="polite"></div>
+      <form class="ask-form"><label class="sr" for="ask-in">질문 입력</label>
+        <input id="ask-in" autocomplete="off" placeholder="또래관계에 대해 물어보세요"><button type="submit">보내기</button></form>
+      <div class="ask-note">공개된 GUTS 자료로만 답합니다. 개인정보는 입력하지 마세요.</div>
+    </div>
+    <button class="ask-fab press" type="button" aria-expanded="false" aria-label="Ask GUTS 챗봇 열기"><span class="ico"><img src="assets/logos/icon-mascot-navy.svg" alt=""></span>Ask GUTS</button>`;
+  document.body.append(ask);
+  const panel = $('.ask-panel', ask), log = $('.ask-log', ask), fab = $('.ask-fab', ask), input = $('#ask-in');
+
+  function say(html, me) { const d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.innerHTML = html; log.append(d); log.scrollTop = log.scrollHeight; return d; }
+  function reset() {
+    const v = visitor();
+    log.innerHTML = '';
+    $('.who', ask).textContent = v ? v.title + ' 맞춤' : '';
+    say(esc(v ? C.greetingFor.replace('{유형}', v.title) : C.greeting));
+    const chips = document.createElement('div'); chips.className = 'chips';
+    chips.innerHTML = (v ? v.questions : C.defaultQuestions).map(q => `<button type="button" class="chip">${esc(q)}</button>`).join('');
+    chips.addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent); });
+    log.append(chips);
+  }
+  async function send(q) {
+    q = q.trim(); if (!q) return;
+    say(esc(q), true);
+    const wait = say('<span></span><span></span><span></span>'); wait.classList.add('typing');
+    let answer;
+    if (C.endpoint) {
+      // 중계 서버 형식(예정): POST { question, visitor, page } → { answer, sources:[{title,url}] }
+      try {
+        const r = await fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, visitor: store.get(), page }) });
+        const j = await r.json();
+        answer = esc(j.answer || C.unknown) + (j.sources || []).map(s => `<br>→ <a href="${esc(s.url)}">${esc(s.title)}</a>`).join('');
+      } catch (e) { answer = '지금은 연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.'; }
+    } else {
+      await new Promise(r => setTimeout(r, 700));
+      const hit = C.routes.find(([re]) => re.test(q));
+      const [, t, u] = hit || [0, 'GUTS 소개', 'about.html'];
+      answer = esc(C.notReady) + `<br>→ <a href="${u}">${esc(t)}</a>`;
+    }
+    wait.remove(); say(answer);
+  }
+  function open(q) {
+    if (panel.hidden) reset();
+    panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); fab.setAttribute('aria-label', 'Ask GUTS 챗봇 닫기');
+    if (q) send(q); else setTimeout(() => input.focus({ preventScroll: true }), 50);
+  }
+  function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-label', 'Ask GUTS 챗봇 열기'); fab.focus(); }
+  fab.addEventListener('click', () => panel.hidden ? open() : close());
+  $('.x', ask).addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
+  $('.ask-form', ask).addEventListener('submit', e => { e.preventDefault(); send(input.value); input.value = ''; });
+
+  /* 페이지 스크립트에서 쓰는 공용 도구 */
+  window.G = { $, $$, esc, openChat: open, resetChat: reset, visitor, setVisitor: v => { store.set(v); }, page };
+})();

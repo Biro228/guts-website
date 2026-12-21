@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUTS Internship</title>
+<meta name="claude:search" content="교대생을 위한 연구 인턴 과정 GUTS Internship 안내. 논문 스터디, 워크숍, 또래관계 사례연구, 대학원 수업 청강, PATHS, GUTS Academy 활동과 1년 흐름, 클릭 찾기 실습 그림, 멤버 스토리를 담았습니다.">
+<link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .act h3{font-family:var(--sans);font-size:18px}
+  .act p{font-size:15px;margin:0}
+  .act .when{font-size:13px;font-weight:700;opacity:.7;display:block;margin-bottom:6px}
+  .tip-box{background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r-sm);padding:16px 18px;margin-top:16px}
+</style>
+</head>
+<body data-page="internship">
+<main>
+
+<section class="wrap page-hero">
+  <div class="split">
+    <div>
+      <img src="assets/logos/GUTS-logo-mascot.svg" alt="" style="width:76px;margin-bottom:12px">
+      <p class="kicker">GUTS Internship · 학부 인턴</p>
+      <h1>GUTS Internship</h1>
+      <p class="lead">GUTS Internship은 교대생을 위한 연구 인턴 과정입니다. 실제 학급의 또래관계를 사례연구로 읽어 보고, 대학원 수업을 청강하며, 교사와 연구자의 길을 미리 걸어 봅니다.</p>
+      <div class="btn-row"><a class="btn primary" href="#flow">1년 흐름</a><a class="btn" href="#stories">멤버 스토리</a></div>
+    </div>
+    <div>
+      <div id="net-cycle"></div>
+      <p class="small" id="cycle-cap" aria-live="polite" style="text-align:center;font-weight:700;margin-top:8px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5-2 무엇을 하나 -->
+<section class="band alt">
+  <div class="wrap">
+    <h2 class="reveal">무엇을 하나</h2>
+    <div class="grid reveal" style="--min:250px;margin-top:24px">
+      <article class="card act"><h3>논문 스터디·Research Seminar</h3><p>또래맥락·또래역동·괴롭힘 논문을 읽고 토론(예: 2026.9 "학교폭력과 방관자")</p></article>
+      <article class="card act"><h3>GUTS Workshop</h3><p>측정·시각화 도구 실습(예: 2026.9 CliqueFinder로 학급 클릭 찾기)</p></article>
+      <article class="card act dark"><h3>또래관계 사례연구</h3><p>실습 학급에서 또래지명 설문 → SchoolFriends·R 시각화 → 교사용 리포트 → Internal/Open Workshop 발표</p></article>
+      <article class="card act"><h3>대학원 수업 청강</h3><p>또래생태 과목 청강(타과 교차수강 불가, 청강 옵션)</p></article>
+      <article class="card act"><h3>PATHS Workshop</h3><p>현장 교사·교수 초청 진로 특강(2026: 오아름·신나리 선생님, 임이삭 선생님, 이혜미 교수님)</p></article>
+      <article class="card act"><h3>GUTS Academy</h3><p>미래교육원 예비교사 특강(2026.10 실습 준비, 2026.11 또래 생태와 교사의 보이지 않는 손)</p></article>
+      <article class="card act plain"><span class="when">2027 예정</span><h3>FAIRY Project</h3><p class="todo">[내용]</p></article>
+      <article class="card act plain"><span class="when">2027 예정</span><h3>Writing Day / 사례연구 문집</h3></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5-3 1년 흐름 -->
+<section class="band tight" id="flow">
+  <div class="wrap">
+    <h2>1년 흐름</h2>
+    <p class="muted">단계를 누르면 위 그림의 순환에서 그 자리가 켜집니다.</p>
+    <ol class="steps" id="steps">
+      <li data-i="0">GUTS Begins<small>학기 초</small></li>
+      <li data-i="1">Research Seminar</li>
+      <li data-i="2">Workshop 1·2</li>
+      <li data-i="3">사례연구</li>
+      <li data-i="4">Internal Workshop<small>내부 검토: 동료 피드백 → Supervisor → 발표</small></li>
+      <li data-i="5">Open Workshop<small>교육심리 수강생 대상</small></li>
+      <li data-i="6">GUTS Finale<small>학기 말</small></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Workshop 실습 맛보기 -->
+<section class="band navy" id="workshop">
+  <div class="wrap split">
+    <div>
+      <h2>Workshop 맛보기: 학급 클릭 찾기</h2>
+      <p>2026.9 Workshop에서는 CliqueFinder로 학급의 클릭(끈끈한 무리)을 찾았습니다. 같은 학급을 버튼으로 다르게 읽어 보세요.</p>
+      <div class="btn-row" id="demo-ctl" style="gap:8px"></div>
+      <div class="tip-box" style="background:var(--navy2);border-color:rgba(247,243,236,.35)">
+        <b>Workshop에서 얻은 팁</b>
+        <ul class="dot-list" style="margin:6px 0 0">
+          <li>클릭은 긍정 지명(친한 친구)만으로 찾는다.</li>
+          <li>부정 척도를 섞으면 결과가 불안정해진다.</li>
+          <li>SchoolFriends 데이터를 그대로 넣으면 집단이 과분할된다.</li>
+        </ul>
+      </div>
+    </div>
+    <div id="net-clique"></div>
+  </div>
+</section>
+
+<!-- 5-4 참여 방법 -->
+<section class="band tight">
+  <div class="wrap split">
+    <div><h2>참여 방법</h2><p class="lead">모집 시기는 News에서 안내합니다.</p></div>
+    <div class="btn-row"><a class="btn primary" href="news.html">News 보기</a><button class="btn" type="button" onclick="G.openChat('GUTS Internship은 어떻게 참여하나요?')">Ask GUTS에 물어보기</button></div>
+  </div>
+</section>
+
+<!-- 5-5 멤버 스토리 -->
+<section class="band alt" id="stories">
+  <div class="wrap">
+    <div class="section-head"><div><h2>멤버 스토리</h2><p>들어오기 전에, 먼저 읽어 보세요.</p></div></div>
+    <div class="tabs" id="story-q" role="group" aria-label="질문으로 골라 읽기"></div>
+    <div class="grid" style="--min:280px" id="story-grid"></div>
+  </div>
+</section>
+<dialog class="sheet" id="story-dlg" aria-labelledby="dlg-title">
+  <div class="head"><div><div class="small" id="dlg-tier" style="opacity:.8"></div><h3 id="dlg-title" style="margin:4px 0 0;font-family:var(--sans)"></h3></div><button type="button" aria-label="닫기" onclick="this.closest('dialog').close()">×</button></div>
+  <div class="body" id="dlg-body"></div>
+</dialog>
+
+</main>
+<script src="data/site-config.js"></script>
+<script src="data/content.js"></script>
+<script src="data/stories.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/stories.js"></script>
+<script src="assets/js/pages/internship.js"></script>
+</body>
+</html>

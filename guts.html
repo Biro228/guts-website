@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUTS 대학원 과정</title>
+<meta name="claude:search" content="GUTS 대학원 과정(학교 및 교육심리 전공) 안내 페이지. 전공 목표, 연구자 트랙과 교사교육자·데이터과학 트랙 비교, 12과목 교육과정, 하이브리드 운영, 졸업 산출물, 입학 요건과 3단계 면접, 학급 소시오그램 맛보기, 자주 묻는 질문을 담았습니다.">
+<link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .track-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  .track{transition:opacity .3s,transform .3s}
+  .track dl{margin:0}.track dt{font-weight:700;font-size:14px;margin-top:14px;opacity:.75}.track dd{margin:2px 0 0}
+  .track-grid.focus-r .track[data-t=t]{opacity:.35}
+  .track-grid.focus-t .track[data-t=r]{opacity:.35}
+  .courses{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));counter-reset:c;list-style:none;padding:0;margin:0}
+  .courses li{background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r-sm);padding:14px 16px;font-weight:500;transition:background .2s,transform .2s}
+  .courses li:hover{background:var(--sun);transform:translateY(-3px)}
+  .courses li::before{counter-increment:c;content:counter(c,decimal-leading-zero);display:block;font-size:13px;font-weight:700;opacity:.6}
+  .outputs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+  .outputs div{background:var(--navy2);border-radius:var(--r-sm);padding:22px 18px;font-family:var(--serif);font-size:20px;font-weight:700;border-bottom:4px solid var(--sun)}
+  .accept{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);line-height:1.5;border-left:6px solid var(--sun);padding-left:18px}
+</style>
+</head>
+<body data-page="guts">
+<main>
+
+<section class="wrap page-hero">
+  <div class="split">
+    <div>
+      <p class="kicker">GUTS · 대학원 과정</p>
+      <h1>학교 및 교육심리 전공<span class="en">GUTS Graduate Program</span></h1>
+      <p class="lead" id="goal">요즘 학급, 예전 같지 않습니다. 또래관계와 또래괴롭힘을 제대로 다룰 줄 아는 전문가가 그 어느 때보다 필요합니다. 이 전공은 학교심리학 기반의 전문성과 데이터로 말하는 근거 기반 컨설팅에서 출발합니다. 이론 교과로 안목을 기르고, 실습 교과로 직접 설계·실행·평가하며, 창의 융합 교과로 학생·학부모·동료와 협업하는 법까지 익힙니다.</p>
+      <div class="btn-row"><a class="btn primary" href="#admission">입학 요건</a><a class="btn" href="#tracks">두 트랙 비교</a></div>
+    </div>
+    <div id="net-tracks"></div>
+  </div>
+</section>
+
+<!-- 4-2 두 트랙 -->
+<section class="band alt" id="tracks">
+  <div class="wrap">
+    <div class="section-head"><h2>두 트랙</h2>
+      <div class="tabs" style="margin:0" role="group" aria-label="트랙 강조">
+        <button class="pill" type="button" data-track="">둘 다</button><button class="pill" type="button" data-track="r">연구자</button><button class="pill" type="button" data-track="t">교사교육자·데이터과학</button>
+      </div>
+    </div>
+    <div class="track-grid" id="track-grid">
+      <article class="card dark track" data-t="r">
+        <h3>연구자 트랙 <span style="font-family:var(--sans);font-size:.75em;font-weight:500;opacity:.8">Research</span></h3>
+        <dl><dt>지향</dt><dd>학위논문·국제학술지 출판</dd>
+        <dt>분석 과목</dt><dd>Research Methods Basic → SEM / Multilevel / SNA</dd>
+        <dt>공통</dt><dd>Peer Relationship 1–4, Research Supervision, Academic English</dd></dl>
+      </article>
+      <article class="card track" data-t="t">
+        <h3>교사교육자·데이터과학 트랙 <span style="font-family:var(--sans);font-size:.75em;font-weight:500;opacity:.8">Teacher Education & Data Science</span></h3>
+        <dl><dt>지향</dt><dd>교사연수·학교 컨설팅·모니터링 시스템</dd>
+        <dt>분석 과목</dt><dd>Identity Development, Psycho-educational Assessment, Personality, Child Abnormal Psychology, Data Science, Monitoring System Development</dd>
+        <dt>공통</dt><dd>Peer Relationship 1–4, Research Supervision, Academic English</dd></dl>
+      </article>
+    </div>
+    <p class="todo">학점: 27학점(+6) + GUTS Program [최종 학점 구조 확인]</p>
+  </div>
+</section>
+
+<!-- 4-3 세부 교육과정 -->
+<section class="band tight" id="courses">
+  <div class="wrap">
+    <h2 class="reveal">세부 교육과정 12과목</h2>
+    <ol class="courses reveal" id="course-list" style="margin-top:20px"></ol>
+  </div>
+</section>
+
+<!-- 4-4 운영 / 4-5 산출물 -->
+<section class="band navy" id="operation">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>운영</h2>
+      <ul class="dot-list">
+        <li>하이브리드: 오프라인 + 온라인 집중수업, 야간 주 2회</li>
+        <li>학기당 2과목, 대면 + 온라인 + 프로젝트</li>
+        <li>국제 연구자 초청 세미나·팀티칭, 현장 전문가 팀티칭</li>
+        <li>졸업 연구는 국제 연구자 위원회와 함께</li>
+        <li>연구 활동: 학회 발표, 해외 연구실 방문, 국제 공동 프로젝트, 네덜란드·핀란드·한국 데이터셋 활용 가능성</li>
+      </ul>
+    </div>
+    <div>
+      <h2>무엇을 만들어 졸업하나</h2>
+      <div class="outputs"><div>Course Work</div><div>Yearly CASE Report</div><div>Teaching Portfolio</div><div>Research Proposal</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4-6 입학 -->
+<section class="band" id="admission">
+  <div class="wrap">
+    <h2>입학</h2>
+    <div class="split" style="align-items:start">
+      <div>
+        <h3>지원 요건</h3>
+        <ul class="list-clean">
+          <li>또래관계 사례연구</li>
+          <li>IELTS 6.0 이상(또는 공인영어)</li>
+          <li>연구 경험(주제 또는 방법론)</li>
+          <li>교육 경험(현장 또는 교사연수)</li>
+          <li>CV와 지원 동기서</li>
+        </ul>
+        <p style="margin-top:16px">THE GUTS 이수자 선발 우대 <span class="todo">[표현 확인]</span></p>
+        <p class="small">모집 시기·졸업 요건은 "부산교육대학교 교육대학원 입학전형 기본계획"을 따릅니다.</p>
+      </div>
+      <div>
+        <h3>3단계 면접</h3>
+        <ol class="steps" style="flex-direction:column">
+          <li>그룹 인터뷰<small>토론</small></li>
+          <li>지도교수 인터뷰</li>
+          <li>동료와의 비공식 인터뷰</li>
+        </ol>
+        <p class="accept" style="margin-top:24px">합격 통보는 일방적 발표가 아니라 서로 확인하는 과정입니다.</p>
+        <p class="small muted">Acceptance System</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4-7 교육과정 맛보기 -->
+<section class="band alt" id="taste">
+  <div class="wrap split">
+    <div>
+      <h2>교육과정 맛보기</h2>
+      <p><b>Shuffle to Learn School</b> — 학부·대학원 연계 또래관계 기반 학급 생활지도 프로젝트. 리포트에는 학급 소시오그램(가명 처리본)과 인포그램이 들어갑니다.</p>
+      <p class="small">아래 버튼으로 같은 학급을 다르게 읽어 보세요.</p>
+      <div class="btn-row" id="demo-ctl" style="gap:8px"></div>
+      <p class="todo">InPSYCHT 인포그램 임베드 · 6학년 소시오그램(가명 처리본) 실제 파일</p>
+    </div>
+    <div id="net-class"></div>
+  </div>
+</section>
+
+<!-- 4-8 FAQ -->
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2>자주 묻는 질문</h2>
+    <details class="qa todo"><summary>현직 교사가 아니어도 지원할 수 있나요?</summary><div class="a">[답변]</div></details>
+    <details class="qa"><summary>영어 성적이 꼭 필요한가요?</summary><div class="a">연구자 트랙은 Academic English가 필수이며 IELTS 6.0 이상을 요건으로 합니다. <span class="todo">[교사교육자 트랙 기준 확인]</span></div></details>
+    <details class="qa"><summary>사례연구는 어떻게 준비하나요?</summary><div class="a">사례연구 아카이브와 "How to do a Case Study"에서 시작하세요. GUTS Internship에서 먼저 경험해 볼 수 있습니다. <br><a href="cases.html">사례연구 아카이브 →</a></div></details>
+    <details class="qa"><summary>수업은 언제 열리나요?</summary><div class="a">야간 주 2회, 하이브리드로 운영합니다.</div></details>
+    <p style="margin-top:24px"><button class="btn dark" type="button" onclick="G.openChat('입학 요건이 어떻게 되나요?')">더 궁금하면 Ask GUTS</button></p>
+  </div>
+</section>
+
+</main>
+<script src="data/site-config.js"></script>
+<script src="data/content.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/guts.js"></script>
+</body>
+</html>

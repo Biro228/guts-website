@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>GUTS Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F3EC}
+a{color:#1F2A44}a:hover{color:#3A4A70}
+.nav a{color:#F7F3EC;text-decoration:none}
+.nav a:hover{color:#F2B632}
+.card{transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion: reduce){.card{transition:none}}
+.drift{animation:drift 4s ease-in-out infinite alternate}
+.drift2{animation:drift 5s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@media (prefers-reduced-motion: reduce){.drift,.drift2{animation:none}}
+.chip{background:#F7F3EC;border:1.5px solid #1F2A44;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:14px;color:#1F2A44;cursor:pointer;text-align:left}
+.chip:hover{background:#F2B632}
+.press:active{transform:scale(.97)}
+.show-sm{display:none}
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion: no-preference){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.pulse{transform-origin:260px 205px;transform-box:view-box}
+@media (prefers-reduced-motion: no-preference){.pulse{animation:pulse 2.4s ease-out infinite}}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.vnode{transition:background .2s, box-shadow .2s}
+.menu-btn{display:none}
+@media (max-width:760px){
+.nav{display:none !important}
+.menu-btn{display:flex}
+.hide-sm{display:none}
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.track{flex-direction:column}
+.show-sm{display:block}
+.swipe{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px !important;padding-bottom:10px;margin-right:-20px;padding-right:20px}
+.swipe > *{flex:0 0 80%;scroll-snap-align:start}
+.swipe{scrollbar-width:none}.swipe::-webkit-scrollbar{display:none}
+}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans KR',sans-serif;color:#1F2A44;background:#F7F3EC;position:relative">
+
+<header style="background:#1F2A44;position:sticky;top:0;z-index:10">
+<div class="wrap" style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+<a href="#top" aria-label="GUTS 홈"><img src="/_blob/9a343f7470f1ce420bea2fcb262122c4" alt="GUTS Growing Up Together in School" style="height:54px;width:auto;display:block"></a>
+<nav class="nav" aria-label="주 메뉴" style="display:flex;gap:26px;flex-wrap:wrap;font-size:15px;font-weight:500">
+<a href="#">About</a><a href="#">People</a><a href="#">GUTS</a><a href="#">Internship</a><a href="#">Research</a><a href="#">사례연구</a><a href="#">지식베이스</a><a href="#">News</a>
+</nav>
+<div style="display:flex;gap:10px;align-items:center"><a href="#" class="hide-sm" style="color:#1F2A44;background:#F2B632;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-decoration:none">Members</a><button class="menu-btn" onClick="{{toggleMenu}}" aria-label="메뉴 열기" aria-expanded="{{menuOpen}}" style="align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1.5px solid #F7F3EC;border-radius:8px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7F3EC" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><nav aria-label="모바일 메뉴" class="wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding:8px 32px 20px;font-size:16px;font-weight:500"><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">About</a><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">People</a><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">GUTS</a><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">Internship</a><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">Research</a><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">사례연구</a><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">지식베이스</a><a href="#" style="color:#F7F3EC;padding:10px 0;text-decoration:none">News</a><a href="#" style="color:#1F2A44;background:#F2B632;border-radius:8px;padding:10px 14px;font-weight:700;text-decoration:none;grid-column:1 / -1;text-align:center">Members</a></nav></sc-if>
+</header>
+
+<section id="top" class="wrap" style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,88px) 32px clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 320px;min-width:0">
+<p style="margin:0 0 18px;font-size:14px;font-weight:700;letter-spacing:.08em;color:#1F2A44;opacity:.8">BNUE · 또래관계 연구와 실천 공동체</p>
+<h1 style="margin:0 0 22px;font-family:'Noto Serif KR',serif;font-size:clamp(34px,7vw,56px);line-height:1.25;font-weight:700;color:#1F2A44">교사인 척 하는 연습은<br>이제, 그만.</h1>
+<p style="margin:0 0 32px;font-size:clamp(16px,2.6vw,19px);line-height:1.75;max-width:560px">또래관계로 학급을 읽고, 연구와 교실을 잇습니다. 대학원 과정의 GUTS와 학부 인턴 과정의 GUTS Internship이 함께 자랍니다.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#" style="background:#F2B632;color:#1F2A44;padding:14px 22px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none">사례연구 둘러보기</a>
+<a href="#" style="border:1.5px solid #1F2A44;color:#1F2A44;padding:13px 22px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none">대학원 과정 알아보기</a>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+<p style="margin:0;font-size:15px;font-weight:700;text-align:center">누구신가요? 관계망에서 당신의 자리를 눌러 보세요.</p>
+<div role="group" aria-label="방문자 유형 고르기" style="position:relative;width:100%;max-width:520px;aspect-ratio:520 / 420">
+<svg viewBox="0 0 520 420" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<g class="drift" stroke-linecap="round"><line x1="135" y1="95" x2="260" y2="205" stroke="{{ed.e0.c}}" stroke-width="{{ed.e0.w}}" opacity="{{ed.e0.o}}"/><line x1="390" y1="90" x2="260" y2="205" stroke="{{ed.e1.c}}" stroke-width="{{ed.e1.w}}" opacity="{{ed.e1.o}}"/><line x1="95" y1="285" x2="260" y2="205" stroke="{{ed.e2.c}}" stroke-width="{{ed.e2.w}}" opacity="{{ed.e2.o}}"/><line x1="430" y1="290" x2="260" y2="205" stroke="{{ed.e3.c}}" stroke-width="{{ed.e3.w}}" opacity="{{ed.e3.o}}"/><line x1="260" y1="370" x2="260" y2="205" stroke="{{ed.e4.c}}" stroke-width="{{ed.e4.w}}" opacity="{{ed.e4.o}}"/><line x1="135" y1="95" x2="255" y2="40" stroke="{{ed.e5.c}}" stroke-width="{{ed.e5.w}}" opacity="{{ed.e5.o}}"/><line x1="390" y1="90" x2="255" y2="40" stroke="{{ed.e6.c}}" stroke-width="{{ed.e6.w}}" opacity="{{ed.e6.o}}"/><line x1="390" y1="90" x2="470" y2="180" stroke="{{ed.e7.c}}" stroke-width="{{ed.e7.w}}" opacity="{{ed.e7.o}}"/><line x1="430" y1="290" x2="470" y2="180" stroke="{{ed.e8.c}}" stroke-width="{{ed.e8.w}}" opacity="{{ed.e8.o}}"/><line x1="135" y1="95" x2="45" y2="185" stroke="{{ed.e9.c}}" stroke-width="{{ed.e9.w}}" opacity="{{ed.e9.o}}"/><line x1="95" y1="285" x2="45" y2="185" stroke="{{ed.e10.c}}" stroke-width="{{ed.e10.w}}" opacity="{{ed.e10.o}}"/><line x1="135" y1="95" x2="185" y2="205" stroke="{{ed.e11.c}}" stroke-width="{{ed.e11.w}}" opacity="{{ed.e11.o}}"/><line x1="95" y1="285" x2="185" y2="205" stroke="{{ed.e12.c}}" stroke-width="{{ed.e12.w}}" opacity="{{ed.e12.o}}"/><line x1="185" y1="205" x2="260" y2="205" stroke="{{ed.e13.c}}" stroke-width="{{ed.e13.w}}" opacity="{{ed.e13.o}}"/><line x1="390" y1="90" x2="335" y2="205" stroke="{{ed.e14.c}}" stroke-width="{{ed.e14.w}}" opacity="{{ed.e14.o}}"/><line x1="430" y1="290" x2="335" y2="205" stroke="{{ed.e15.c}}" stroke-width="{{ed.e15.w}}" opacity="{{ed.e15.o}}"/><line x1="335" y1="205" x2="260" y2="205" stroke="{{ed.e16.c}}" stroke-width="{{ed.e16.w}}" opacity="{{ed.e16.o}}"/><line x1="95" y1="285" x2="175" y2="340" stroke="{{ed.e17.c}}" stroke-width="{{ed.e17.w}}" opacity="{{ed.e17.o}}"/><line x1="260" y1="370" x2="175" y2="340" stroke="{{ed.e18.c}}" stroke-width="{{ed.e18.w}}" opacity="{{ed.e18.o}}"/><line x1="260" y1="370" x2="355" y2="335" stroke="{{ed.e19.c}}" stroke-width="{{ed.e19.w}}" opacity="{{ed.e19.o}}"/><line x1="430" y1="290" x2="355" y2="335" stroke="{{ed.e20.c}}" stroke-width="{{ed.e20.w}}" opacity="{{ed.e20.o}}"/><line x1="175" y1="340" x2="185" y2="205" stroke="{{ed.e21.c}}" stroke-width="{{ed.e21.w}}" opacity="{{ed.e21.o}}"/><line x1="355" y1="335" x2="335" y2="205" stroke="{{ed.e22.c}}" stroke-width="{{ed.e22.w}}" opacity="{{ed.e22.o}}"/></g>
+<g class="drift" fill="#1F2A44" opacity=".6"><circle cx="255" cy="40" r="8"/><circle cx="470" cy="180" r="8"/><circle cx="45" cy="185" r="8"/><circle cx="185" cy="205" r="8"/><circle cx="335" cy="205" r="8"/><circle cx="175" cy="340" r="8"/><circle cx="355" cy="335" r="8"/></g>
+<circle class="pulse" cx="260" cy="205" r="38" fill="none" stroke="#F2B632" stroke-width="3"/>
+<circle cx="260" cy="205" r="34" fill="#1F2A44"/>
+<text x="260" y="211" text-anchor="middle" font-size="17" font-weight="700" fill="#F7F3EC" font-family="Noto Sans KR, sans-serif">GUTS</text>
+</svg>
+<button class="press vnode" onClick="{{vn.grad.pick}}" aria-pressed="{{vn.grad.on}}" style="position:absolute;left:25.96%;top:22.62%;transform:translate(-50%,-50%);background:{{vn.grad.bg}};color:#1F2A44;border:2px solid #1F2A44;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:clamp(13px,1.6vw,15px);font-weight:700;white-space:nowrap;cursor:pointer;min-height:36px;box-shadow:{{vn.grad.sh}}">{{vn.grad.title}}</button>
+<button class="press vnode" onClick="{{vn.teacher.pick}}" aria-pressed="{{vn.teacher.on}}" style="position:absolute;left:75.00%;top:21.43%;transform:translate(-50%,-50%);background:{{vn.teacher.bg}};color:#1F2A44;border:2px solid #1F2A44;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:clamp(13px,1.6vw,15px);font-weight:700;white-space:nowrap;cursor:pointer;min-height:36px;box-shadow:{{vn.teacher.sh}}">{{vn.teacher.title}}</button>
+<button class="press vnode" onClick="{{vn.student.pick}}" aria-pressed="{{vn.student.on}}" style="position:absolute;left:18.27%;top:67.86%;transform:translate(-50%,-50%);background:{{vn.student.bg}};color:#1F2A44;border:2px solid #1F2A44;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:clamp(13px,1.6vw,15px);font-weight:700;white-space:nowrap;cursor:pointer;min-height:36px;box-shadow:{{vn.student.sh}}">{{vn.student.title}}</button>
+<button class="press vnode" onClick="{{vn.intl.pick}}" aria-pressed="{{vn.intl.on}}" style="position:absolute;left:82.69%;top:69.05%;transform:translate(-50%,-50%);background:{{vn.intl.bg}};color:#1F2A44;border:2px solid #1F2A44;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:clamp(13px,1.6vw,15px);font-weight:700;white-space:nowrap;cursor:pointer;min-height:36px;box-shadow:{{vn.intl.sh}}">{{vn.intl.title}}</button>
+<button class="press vnode" onClick="{{vn.school.pick}}" aria-pressed="{{vn.school.on}}" style="position:absolute;left:50.00%;top:88.10%;transform:translate(-50%,-50%);background:{{vn.school.bg}};color:#1F2A44;border:2px solid #1F2A44;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:clamp(13px,1.6vw,15px);font-weight:700;white-space:nowrap;cursor:pointer;min-height:36px;box-shadow:{{vn.school.sh}}">{{vn.school.title}}</button>
+</div>
+<div aria-live="polite" style="width:100%;max-width:520px;background:{{panelBg}};border:1.5px solid #1F2A44;border-radius:14px;padding:18px 20px;box-sizing:border-box">
+<div style="font-size:17px;font-weight:700;margin-bottom:6px">{{panelTitle}}</div>
+<p style="margin:0;font-size:15px;line-height:1.65">{{panelText}}</p>
+<sc-if value="{{hasPick}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<sc-for list="{{pickLinks}}" as="l" hint-placeholder-count="3"><a href="#" class="press" style="display:inline-block;border:1.5px solid #1F2A44;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;color:#1F2A44;text-decoration:none;background:#F7F3EC">{{l}} →</a></sc-for>
+<button class="press" onClick="{{openChat}}" style="background:#1F2A44;color:#F7F3EC;border:0;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">Ask GUTS에 물어보기</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="max-width:1280px;margin:0 auto;padding:72px 32px">
+<h2 class="reveal" style="margin:0 0 28px;font-family:'Noto Serif KR',serif;font-size:32px">두 갈래, 하나의 공동체</h2>
+<div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start">
+<div style="background:#1F2A44;color:#F7F3EC;border-radius:16px;padding:clamp(22px,4vw,32px);display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+<img src="/_blob/5065886eeb66ea3a4445ea6936f2a6d1" alt="" style="width:72px;height:72px;flex:none">
+<div><div style="font-size:clamp(20px,3.4vw,24px);font-weight:700;margin-bottom:6px">GUTS <span style="color:#F2B632">대학원 과정</span></div>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.7">현직 교사가 중심이 되어 학급 또래생태를 연구하고 교사교육으로 잇습니다. 연구자 트랙과 교사교육자 트랙.</p>
+<sc-if value="{{gutsMore}}" hint-placeholder-val="{{ false }}"><ul style="margin:0 0 14px;padding-left:18px;font-size:15px;line-height:1.8"><li>트랙: 연구자 트랙 / 교사교육자·데이터과학 트랙</li><li>입학 요건: 또래관계 사례연구, 공인영어(IELTS 6.0), 연구·교육 경험</li><li>운영: 야간 주 2회, 오프라인+온라인 하이브리드</li></ul></sc-if>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="press" onClick="{{toggleGuts}}" aria-expanded="{{gutsMore}}" style="background:#F2B632;color:#1F2A44;border:0;border-radius:8px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px">{{gutsBtn}}</button><a href="#" style="color:#F2B632;font-weight:700;font-size:15px">전공·입학 안내 →</a></div></div>
+</div>
+<div style="background:#FFFFFF;border:1.5px solid #1F2A44;border-radius:16px;padding:clamp(22px,4vw,32px);display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+<img src="/_blob/56c3338ba6b8445c84c31a1d4eaf7803" alt="" style="width:72px;height:auto;flex:none">
+<div><div style="font-size:clamp(20px,3.4vw,24px);font-weight:700;margin-bottom:6px">GUTS Internship <span style="font-weight:500;font-size:18px">학부 인턴</span></div>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.7">교대생이 사례연구로 학급을 읽고, 대학원 수업 청강과 PATHS·Academy로 교사의 길을 넓힙니다.</p>
+<sc-if value="{{internMore}}" hint-placeholder-val="{{ false }}"><ul style="margin:0 0 14px;padding-left:18px;font-size:15px;line-height:1.8"><li>학기별 또래관계 사례연구와 발표</li><li>대학원 수업 청강과 논문 읽기 (선택)</li><li>미래교육원 GUTS Academy, PATHS 워크숍</li></ul></sc-if>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="press" onClick="{{toggleIntern}}" aria-expanded="{{internMore}}" style="background:#1F2A44;color:#F7F3EC;border:0;border-radius:8px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px">{{internBtn}}</button><a href="#" style="font-weight:700;font-size:15px">인턴 활동 보기 →</a></div></div>
+</div>
+</div>
+</section>
+
+<section style="background:#1F2A44;color:#F7F3EC">
+<div class="wrap" style="max-width:1280px;margin:0 auto;padding:72px 32px">
+<h2 class="reveal" style="margin:0 0 8px;font-family:'Noto Serif KR',serif;font-size:32px">지식베이스</h2>
+<p style="margin:0 0 32px;font-size:16px;opacity:.85">GUTS가 읽고, 듣고, 교실에서 확인한 것들.</p>
+<div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<button class="card press" onClick="{{kb.case.pick}}" aria-expanded="{{kb.case.on}}" style="display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:#F7F3EC;background:{{kb.case.bg}};border:1px solid rgba(247,243,236,.35);border-radius:16px;padding:28px">
+<div style="font-size:clamp(36px,6vw,44px);font-weight:700;color:#F2B632;line-height:1">21<span style="font-size:20px">건</span></div>
+<div style="font-size:20px;font-weight:700;margin:14px 0 6px">사례연구 아카이브</div>
+<div style="font-size:15px;line-height:1.6;opacity:.85">학년·측정 문항·주제별로 찾아보는 학급 또래관계 사례</div><div style="margin-top:14px;font-size:14px;font-weight:700;color:#F2B632">미리보기 ▾</div></button>
+<button class="card press" onClick="{{kb.lec.pick}}" aria-expanded="{{kb.lec.on}}" style="display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:#F7F3EC;background:{{kb.lec.bg}};border:1px solid rgba(247,243,236,.35);border-radius:16px;padding:28px">
+<div style="font-size:clamp(36px,6vw,44px);font-weight:700;color:#F2B632;line-height:1">36<span style="font-size:20px">편</span></div>
+<div style="font-size:20px;font-weight:700;margin:14px 0 6px">강연 라이브러리</div>
+<div style="font-size:15px;line-height:1.6;opacity:.85">WABF 기조강연부터 SIENA 방법론 강의까지, 한국어 요약</div><div style="margin-top:14px;font-size:14px;font-weight:700;color:#F2B632">미리보기 ▾</div></button>
+<button class="card press" onClick="{{kb.lit.pick}}" aria-expanded="{{kb.lit.on}}" style="display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:#F7F3EC;background:{{kb.lit.bg}};border:1px solid rgba(247,243,236,.35);border-radius:16px;padding:28px">
+<div style="font-size:clamp(36px,6vw,44px);font-weight:700;color:#F2B632;line-height:1">[N]<span style="font-size:20px">편</span></div>
+<div style="font-size:20px;font-weight:700;margin:14px 0 6px">문헌 지도</div>
+<div style="font-size:15px;line-height:1.6;opacity:.85">또래 맥락·역동, 괴롭힘, 교사의 역할을 잇는 주제별 핵심 논문</div><div style="margin-top:14px;font-size:14px;font-weight:700;color:#F2B632">미리보기 ▾</div></button>
+</div>
+<sc-if value="{{kbOpen}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:20px;background:#F7F3EC;color:#1F2A44;border-radius:16px;padding:24px">
+<div style="font-size:16px;font-weight:700;margin-bottom:10px">{{kbTitle}}</div>
+<ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.9"><sc-for list="{{kbItems}}" as="k" hint-placeholder-count="3"><li>{{k}}</li></sc-for></ul>
+</div>
+</sc-if>
+</div>
+</section>
+
+<section class="wrap" style="max-width:1280px;margin:0 auto;padding:72px 32px 96px">
+<h2 class="reveal" style="margin:0 0 24px;font-family:'Noto Serif KR',serif;font-size:32px">소식</h2>
+<div class="swipe reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<sc-for list="{{news}}" as="n" hint-placeholder-count="3">
+<article style="border-top:3px solid #1F2A44;padding-top:16px">
+<div style="font-size:14px;font-weight:700;opacity:.75">{{n.date}}</div>
+<div style="font-size:19px;font-weight:700;margin:8px 0 6px">{{n.title}}</div>
+<div style="font-size:15px;line-height:1.6;opacity:.85">{{n.desc}}</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<footer style="background:#1F2A44;color:#F7F3EC">
+<div class="wrap" style="max-width:1280px;margin:0 auto;padding:36px 32px 96px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px">
+<img src="/_blob/9a343f7470f1ce420bea2fcb262122c4" alt="GUTS" style="height:48px;width:auto">
+<div style="opacity:.85">부산교육대학교 교육학과 · GUTS · [연락처 이메일]</div>
+</div>
+</footer>
+
+<div style="position:sticky;bottom:20px;height:0;z-index:9;pointer-events:none">
+<sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Ask GUTS" style="pointer-events:auto;position:absolute;right:20px;bottom:72px;max-height:70vh;overflow-y:auto;width:min(360px,calc(100% - 40px));background:#FFFFFF;border:1.5px solid #1F2A44;border-radius:16px;overflow:hidden;z-index:5">
+<div style="background:#1F2A44;color:#F7F3EC;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:10px;font-weight:700"><span style="display:flex;background:#F2B632;border-radius:50%;width:34px;height:34px;align-items:center;justify-content:center"><img src="/_blob/56c3338ba6b8445c84c31a1d4eaf7803" alt="" style="width:26px;height:auto"></span>Ask GUTS</div>
+<button onClick="{{toggleChat}}" aria-label="챗봇 닫기" style="background:transparent;border:0;color:#F7F3EC;font-size:22px;cursor:pointer;width:44px;height:44px">×</button>
+</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.6">
+<div style="background:#F7F3EC;border-radius:12px;padding:10px 12px">{{chatGreeting}}</div>
+<sc-if value="{{chatQ}}" hint-placeholder-val="{{ false }}">
+<div style="align-self:flex-end;background:#1F2A44;color:#F7F3EC;border-radius:12px;padding:10px 12px;max-width:85%">{{chatQ}}</div>
+<div style="background:#F7F3EC;border-radius:12px;padding:10px 12px">지식베이스에서 찾아 답하고, 근거가 된 페이지 링크를 함께 드려요. <span style="opacity:.75">(시안: 실제 답변은 사이트 구현 후 연결)</span></div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><button class="chip" onClick="{{c.ask}}">{{c.q}}</button></sc-for>
+</div>
+<label style="display:flex;gap:8px;align-items:center;border:1.5px solid #1F2A44;border-radius:10px;padding:6px 6px 6px 12px"><span style="position:absolute;left:-9999px">질문 입력</span><input placeholder="또래관계에 대해 물어보세요" style="flex:1;border:0;outline:0;background:transparent;font-family:inherit;font-size:14px;color:#1F2A44;min-width:0"><span style="background:#F2B632;border-radius:8px;padding:6px 10px;font-weight:700">보내기</span></label>
+</div>
+</div>
+</sc-if>
+<button onClick="{{toggleChat}}" aria-expanded="{{chatOpen}}" aria-label="Ask GUTS 챗봇 열기" class="press" style="pointer-events:auto;position:absolute;right:20px;bottom:0;display:flex;align-items:center;gap:10px;background:#F2B632;color:#1F2A44;border:2px solid #1F2A44;border-radius:999px;padding:8px 18px 8px 10px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer">
+<img src="/_blob/56c3338ba6b8445c84c31a1d4eaf7803" alt="" style="width:36px;height:auto">Ask GUTS
+</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2390}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { picked: null, menuOpen: false, chatOpen: false, chatQ: '', gutsMore: false, internMore: false, kb: null }; }
+  renderVals() {
+    const list = [
+      { id:'grad', title:'대학원 지원자', desc:'전공, 트랙, 입학 요건과 교육과정 맛보기', hint:' — 전공 소개, 입학 요건, 교육과정 맛보기를 먼저 보여드려요.' },
+      { id:'teacher', title:'현직 교사', desc:'우리 반 또래관계 진단 사례와 교사용 리포트', hint:' — 사례연구 아카이브와 교사용 리포트 예시를 먼저 보여드려요.' },
+      { id:'student', title:'학부생', desc:'GUTS Internship 활동과 사례연구 입문', hint:' — 인턴 활동, 사례연구 입문, 멤버 스토리를 먼저 보여드려요.' },
+      { id:'intl', title:'국제 연구자', desc:'English overview, projects, collaborations', hint:' — 영문 소개와 진행 중인 프로젝트를 먼저 보여드려요.' },
+      { id:'school', title:'협력 학교', desc:'연구 참여 절차와 학교가 받는 결과물', hint:' — 참여 절차, 연구윤리, 결과물 예시를 먼저 보여드려요.' }
+    ];
+    const picked = list.find(x => x.id === this.state.picked);
+    const kbData = {
+      case: { title:'사례연구 아카이브 미리보기', items:['인기 추구 동기가 높으면 인기 있는 친구를 선망 친구로 지목할까?','[사례연구 제목]','[사례연구 제목]'] },
+      lec: { title:'강연 라이브러리 미리보기', items:['Christina Salmivalli · Prevention: from celebrating success to analyzing failure (WABF 2023)','Wendy Craig · What we know about peer defending (WABF 2021)','David Schaefer · Siena Models'] },
+      lit: { title:'문헌 지도 미리보기', items:['Cillessen & Rose (2005) Understanding popularity in the peer system','Salmivalli (2010) Bullying and the peer group: A review','Gest & Rodkin (2011) Teaching practices and elementary classroom peer ecologies'] }
+    };
+    const kbSel = this.state.kb ? kbData[this.state.kb] : null;
+    const kbVals = {};
+    Object.keys(kbData).forEach(k => { kbVals[k] = { on: this.state.kb === k, bg: this.state.kb === k ? '#2C3A5C' : 'transparent', pick: () => this.setState({ kb: this.state.kb === k ? null : k }) }; });
+    const chipsBy = {
+      grad: ['입학 요건이 어떻게 되나요?','연구자 트랙과 교사교육자 트랙은 뭐가 달라요?','대학원 수업은 언제 열려요?'],
+      teacher: ['우리 반 또래관계는 어떻게 측정하나요?','인기와 사회적 선호는 어떻게 달라요?','자리배치로 또래관계를 바꿀 수 있나요?'],
+      student: ['GUTS Internship은 어떻게 참여하나요?','사례연구는 어떻게 시작하나요?','PATHS 워크숍은 뭐예요?'],
+      intl: ['What does GUTS research?','Who are GUTS collaborators?','How can we collaborate?'],
+      school: ['연구 참여 절차가 궁금해요','학교는 어떤 결과물을 받나요?','학생 개인정보는 어떻게 보호하나요?']
+    };
+    const linksBy = {"grad": ["전공·트랙 소개", "입학 요건", "교육과정 맛보기"], "teacher": ["사례연구 아카이브", "교사용 리포트 예시", "측정 방법 가이드"], "student": ["GUTS Internship", "사례연구 입문", "멤버 스토리"], "intl": ["English overview", "Projects", "Collaborations"], "school": ["참여 절차", "연구윤리", "결과물 예시"]};
+    const E = [["grad", "hub"], ["teacher", "hub"], ["student", "hub"], ["intl", "hub"], ["school", "hub"], ["grad", "a"], ["teacher", "a"], ["teacher", "b"], ["intl", "b"], ["grad", "c"], ["student", "c"], ["grad", "d"], ["student", "d"], ["d", "hub"], ["teacher", "e"], ["intl", "e"], ["e", "hub"], ["student", "f"], ["school", "f"], ["school", "g"], ["intl", "g"], ["f", "d"], ["g", "e"]];
+    const pk = this.state.picked;
+    const ed = {};
+    E.forEach((e,i) => { const hot = pk && (e[0] === pk || e[1] === pk); ed['e'+i] = { c: hot ? '#F2B632' : '#1F2A44', w: hot ? 4 : 1.6, o: hot ? 1 : (pk ? .25 : .5) }; });
+    const vn = {};
+    list.forEach(x => { const on = x.id === pk; vn[x.id] = { title: x.title, on, bg: on ? '#F2B632' : '#F7F3EC', sh: on ? '0 0 0 5px rgba(242,182,50,.35)' : 'none', pick: () => this.setState({ picked: on ? null : x.id, chatQ: '' }) }; });
+    const qs = chipsBy[this.state.picked] || ['GUTS는 어떤 곳인가요?','사례연구는 어떻게 하나요?','괴롭힘 연구 강연을 추천해 주세요'];
+    return {
+      menuOpen: this.state.menuOpen,
+      ed, vn, hasPick: !!picked,
+      panelBg: picked ? '#FFFFFF' : 'transparent',
+      panelTitle: picked ? picked.title : '노드를 하나 골라 보세요',
+      panelText: picked ? picked.hint.replace(' — ','') : 'GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.',
+      pickLinks: picked ? linksBy[picked.id] : [],
+      openChat: () => this.setState({ chatOpen: true }),
+      gutsMore: this.state.gutsMore, internMore: this.state.internMore,
+      gutsBtn: this.state.gutsMore ? '접기' : '자세히 보기', internBtn: this.state.internMore ? '접기' : '자세히 보기',
+      toggleGuts: () => this.setState({ gutsMore: !this.state.gutsMore }),
+      toggleIntern: () => this.setState({ internMore: !this.state.internMore }),
+      kb: kbVals, kbOpen: !!kbSel, kbTitle: kbSel ? kbSel.title : '', kbItems: kbSel ? kbSel.items : [],
+      chatOpen: this.state.chatOpen,
+      toggleChat: () => this.setState({ chatOpen: !this.state.chatOpen }),
+      chatQ: this.state.chatQ,
+      chatGreeting: picked ? picked.title + '로 오셨군요. 이런 질문부터 시작해 보세요.' : '안녕하세요! GUTS 지식베이스에 대해 물어보세요.',
+      chips: qs.map(q => ({ q, ask: () => this.setState({ chatQ: q }) })),
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      news: [
+        { date:'2026.12', title:'학교·교육심리 대학원 과정 출범', desc:'GUTS가 대학원 과정과 학부 인턴 과정의 두 갈래로 새롭게 시작합니다.' },
+        { date:'2026.06', title:'Peer Lab in Busan', desc:'Radboud 대학교 Peer Lab 연구진이 부산을 방문해 학교 방문과 공동 세미나를 열었습니다.' },
+        { date:'2026.06', title:'ISSBD 국제학회 발표', desc:'GUTS 멤버들이 ISSBD에서 또래공동체 연구를 발표했습니다.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

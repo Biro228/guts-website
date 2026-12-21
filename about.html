@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUTS 소개</title>
+<meta name="claude:search" content="GUTS 소개 페이지. 정체성, 세 가지 가치, 대학원 GUTS와 학부 GUTS Internship의 구조, 2022년부터의 연혁과 영문 요약을 담았습니다. 연혁을 누르면 관계망이 시기별로 자라는 인터랙티브 그림이 있습니다.">
+<link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .values{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .value b{display:block;color:var(--sun);font-size:14px;letter-spacing:.06em;margin-bottom:8px}
+  .value p{font-family:var(--serif);font-size:clamp(19px,2.2vw,22px);line-height:1.5;margin:0}
+  .tl{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+  .tl-list{list-style:none;margin:0;padding:0;border-left:2px solid var(--navy)}
+  .tl-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:7.5em 1fr;gap:12px;width:100%;padding:12px 14px 12px 22px;cursor:pointer;position:relative;border-radius:0 10px 10px 0;transition:background .2s}
+  .tl-list button::before{content:"";position:absolute;left:-7px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--ivory);border:2px solid var(--navy);transition:background .2s}
+  .tl-list button:hover,.tl-list button:focus-visible{background:var(--white)}
+  .tl-list button.on::before{background:var(--sun)}
+  .tl-list button.cur{background:var(--white)}
+  .tl-list b{font-weight:700}
+  .tl-net{position:sticky;top:calc(var(--header-h) + 20px)}
+  .tl-net .cap{font-weight:700;margin-top:6px}
+</style>
+</head>
+<body data-page="about">
+<main>
+
+<section class="wrap page-hero">
+  <div class="split">
+    <div>
+      <p class="kicker">About</p>
+      <h1>또래관계로 예비교사와 현직교사를 잇는 전문적 학습공동체</h1>
+      <p class="lead">GUTS(Growing Up Together in Schools)는 부산교육대학교 김진구 교수가 지도하는 또래관계 연구·실천 공동체입니다.</p>
+    </div>
+    <div id="net-structure"></div>
+  </div>
+</section>
+
+<!-- 2-1 정체성 -->
+<section class="band tight">
+  <div class="wrap">
+    <h2 class="reveal">정체성</h2>
+    <div class="grid reveal" style="--min:190px;margin-top:24px">
+      <article class="card"><h3>EDPBL · 전문적 학습공동체</h3><p>근거 기반 교육실천(Evidence-based practice)을 함께 배우고 실행합니다.</p></article>
+      <article class="card"><h3>연구자-실천가</h3><p>학급의 문제에서 질문을 찾고, 데이터로 답하고, 다시 교실로 돌려보냅니다.</p></article>
+      <article class="card"><h3>교사교육도 업데이트가 필요합니다</h3><p>사례연구와 교사연수로 교사교육을 새로 씁니다.</p></article>
+      <article class="card"><h3>Truly International</h3><p>Radboud·Turku·Groningen 등과 함께 연구하고 발표합니다.</p></article>
+      <article class="card"><h3>다양한 PATHS</h3><p>교사, 연구자, 교사교육자. 교육전문가의 여러 길을 함께 고민합니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 2-2 세 가지 가치 -->
+<section class="band navy">
+  <div class="wrap">
+    <h2 class="reveal">세 가지 가치</h2>
+    <div class="values reveal" style="margin-top:28px">
+      <div class="value card"><b>01 EXPERTISE</b><p>사례연구로 시작해 사례연구로 깊어지는 전문성</p></div>
+      <div class="value card"><b>02 COMMUNITY</b><p>또래관계를 함께 파고드는 학습공동체</p></div>
+      <div class="value card"><b>03 READY</b><p>교사인 척이 아니라, 진짜 준비된 교사</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2-3 구조 -->
+<section class="band tight" id="structure">
+  <div class="wrap split">
+    <div>
+      <h2 class="reveal">두 갈래 구조</h2>
+      <p class="lead">GUTS는 2027년부터 두 갈래로 운영됩니다. 대학원 과정의 GUTS는 현직 교사가 중심이 되어 연구하고, GUTS Internship은 학부생이 사례연구와 청강으로 연구의 첫걸음을 뗍니다.</p>
+      <ol class="steps" style="margin-top:20px">
+        <li>김진구 교수<small>지도</small></li>
+        <li>GUTS<small>대학원·현직 · Supervisor 김진구</small></li>
+        <li>GUTS Internship<small>학부 · Supervisor <span class="todo">[이은호 선생님 — 확인 필요]</span></small></li>
+        <li>공동 모임<small>GUTS Begins / Finale</small></li>
+      </ol>
+      <p class="todo">위원회(Workshop & Seminar / PATHS & Minion's Day / HR)는 2027 구조 확정 후 반영</p>
+    </div>
+    <div>
+      <div class="tabs" role="group" aria-label="구조 그림에서 강조할 갈래">
+        <button class="pill" type="button" data-focus="pi">김진구 교수</button>
+        <button class="pill" type="button" data-focus="guts">GUTS</button>
+        <button class="pill" type="button" data-focus="intern">GUTS Internship</button>
+        <button class="pill" type="button" data-focus="meet">공동 모임</button>
+      </div>
+      <div id="net-structure2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2-4 연혁 -->
+<section class="band alt" id="history">
+  <div class="wrap">
+    <div class="section-head"><div><h2>연혁</h2><p class="muted">한 줄씩 누르거나 스크롤하면, 그 시기까지의 관계망이 자라납니다.</p></div></div>
+    <div class="tl">
+      <ol class="tl-list" id="tl"></ol>
+      <div class="tl-net"><div id="net-growth"></div><div class="cap" id="tl-cap" aria-live="polite"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2-5 영문 요약 -->
+<section class="band tight" id="english" lang="en">
+  <div class="wrap">
+    <h2>In English</h2>
+    <p class="lead">GUTS (Growing Up Together in Schools) is a research–practice community on classroom peer relations at Busan National University of Education, led by Prof. Jingu Kim. Practising teachers in the graduate track and pre-service teachers in the GUTS Internship study real classrooms through sociometric case studies, social network analysis, and teacher-led interventions, in close collaboration with peer-relations labs in the Netherlands and Finland.</p>
+    <a class="btn" href="en.html">English overview →</a>
+  </div>
+</section>
+
+</main>
+<script src="data/site-config.js"></script>
+<script src="data/content.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUTS 지식베이스</title>
+<meta name="claude:search" content="GUTS 지식베이스. 다섯 축의 핵심 문헌을 관계망으로 펼친 문헌 지도, 강연 라이브러리, 서가, 방법 가이드, 개념 Q&A, 연구자 스포트라이트, 학습 경로를 한 페이지에 모았습니다.">
+<link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .jump{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .jump a{flex:none}
+  .lit{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+  .lit-side{background:var(--navy2);border-radius:var(--r);padding:20px 22px;max-height:520px;overflow:auto}
+  .lit-side h3{color:var(--sun);font-family:var(--sans);font-size:17px;margin:0 0 6px}
+  .lit-side li{cursor:pointer;padding:6px 8px;border-radius:6px}
+  .lit-side li:hover,.lit-side li.on{background:var(--sun);color:var(--navy)}
+  .lit-side ul{list-style:none;margin:0 0 16px;padding:0}
+  .talk .who{font-weight:700}
+  .talk .ev{font-size:13px;opacity:.75}
+  .shelf li{padding:8px 0;border-bottom:1px solid rgba(31,42,68,.15)}
+  .methods{display:flex;flex-wrap:wrap;gap:10px}
+  .methods span{background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r-sm);padding:10px 14px;font-weight:700}
+  .qbtn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--white);border:1.5px solid var(--navy);border-radius:var(--r);padding:20px;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.45;transition:background .2s,transform .2s}
+  .qbtn:hover,.qbtn:focus-visible{background:var(--sun);transform:translateY(-3px)}
+  .qbtn small{display:block;font-family:var(--sans);font-size:13px;font-weight:500;margin-top:10px;opacity:.75}
+  .path h3{font-family:var(--sans);font-size:18px}
+</style>
+</head>
+<body data-page="kb">
+<main>
+
+<section class="wrap page-hero" style="padding-bottom:16px">
+  <p class="kicker">Knowledge Base</p>
+  <h1>지식베이스<span class="en">Knowledge Base</span></h1>
+  <p class="lead">GUTS가 읽고, 듣고, 교실에서 확인한 것들.</p>
+  <nav class="jump" aria-label="지식베이스 바로가기">
+    <a class="pill" href="#literature">문헌 지도</a><a class="pill" href="#talks">강연 라이브러리</a><a class="pill" href="#shelf">서가</a><a class="pill" href="#methods">방법 가이드</a><a class="pill" href="#qa">개념 Q&A</a><a class="pill" href="#spotlight">연구자 스포트라이트</a><a class="pill" href="#paths">학습 경로</a>
+  </nav>
+</section>
+
+<!-- 8-1 문헌 지도 -->
+<section class="band navy" id="literature">
+  <div class="wrap">
+    <div class="section-head"><div><h2>문헌 지도</h2><p class="muted">다섯 축과 핵심 문헌. 축이나 문헌을 누르면 연결이 드러납니다.</p></div></div>
+    <div class="tabs" id="axis-pills" role="group" aria-label="축 고르기"></div>
+    <div class="lit">
+      <div id="net-lit"></div>
+      <div class="lit-side" id="lit-side" aria-live="polite"></div>
+    </div>
+    <p class="small muted" style="margin-top:20px">별도 목록: Conceptual Papers 19편, Empirical Papers 9편. PDF는 게시하지 않고 DOI 링크만 연결합니다.</p>
+    <p class="todo">각 문헌 한 줄 요약 · Selected Literature(약 100편) 병합</p>
+  </div>
+</section>
+
+<!-- 8-2 강연 라이브러리 -->
+<section class="band" id="talks">
+  <div class="wrap">
+    <div class="section-head"><div><h2>강연 라이브러리</h2><p>WABF 기조강연부터 SIENA 방법론 강의까지, 한국어 요약. 전체 <b id="talk-n"></b>편 중 <b id="talk-s"></b>편 요약 완료, 나머지는 요약 준비 중입니다.</p></div></div>
+    <div class="grid swipe" style="--min:260px" id="talk-grid"></div>
+  </div>
+</section>
+
+<!-- 8-3 서가 -->
+<section class="band alt" id="shelf">
+  <div class="wrap" data-tabs>
+    <h2>서가</h2>
+    <div class="tabs">
+      <button class="pill" type="button" data-tab="hb">Handbooks</button>
+      <button class="pill" type="button" data-tab="tb">Textbooks</button>
+      <button class="pill" type="button" data-tab="gen">교양서</button>
+      <button class="pill" type="button" data-tab="phd">Ph.D Dissertation Series</button>
+      <button class="pill" type="button" data-tab="big">대형 프로젝트</button>
+    </div>
+    <div class="tab-panel" data-panel="hb"><ul class="list-clean shelf"><li>Handbook of Peer Relationships</li><li>Handbook of Identity Development</li><li>Handbook of Classroom Management</li></ul></div>
+    <div class="tab-panel" data-panel="tb"><ul class="list-clean shelf"><li>Popularity in the Peer System</li><li>발달심리학</li><li>집단역학</li><li>이상심리학</li><li>아동정신병리학</li><li>성격심리학</li><li>고독의 심리학</li></ul></div>
+    <div class="tab-panel" data-panel="gen"><ul class="list-clean shelf"><li>이상심리 시리즈</li><li>정체성의 심리학</li><li>우리와 그들, 갈등과 협력에 관하여</li><li>진짜 칭찬</li><li>괴롭힘의 예방과 개입</li><li>불안과 우울의 예방과 개입</li><li>사회정서학습 프로그램 시리즈</li><li>우리는 모두 인기를 원한다</li></ul></div>
+    <div class="tab-panel" data-panel="phd"><ul class="list-clean shelf"><li>Tessa (Lansu)</li><li>Yvonne (van den Berg)</li><li>Chloé (Tolmatcheff)</li><li>Nathalie (Hoekstra)</li><li>Henrike</li><li>Lydia</li><li>Takuya (Yanagida)</li><li>Claire (Garandeau)</li></ul><p class="todo">[서지]</p></div>
+    <div class="tab-panel" data-panel="big"><ul class="list-clean shelf"><li>DWELL</li><li>SHADES</li><li>CATS</li><li>VOS</li><li>KLS</li><li>KiVa</li></ul><p class="todo">[한 줄 설명] · GUTS Series / Magazine GUTS</p></div>
+  </div>
+</section>
+
+<!-- 8-4 방법 가이드 -->
+<section class="band" id="methods">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>방법 가이드</h2>
+      <div class="methods" style="margin:18px 0 24px">
+        <span>Basic · 또래지명·소시오메트리, Excel 처리</span><span>SEM</span><span>Multilevel</span><span>SIENA</span><span>Latent Transition Analysis</span><span>Qualitative</span><span>시각화 · R, Infogram, UCINET, SchoolFriends</span><span>CliqueFinder</span>
+      </div>
+      <div class="card dark">
+        <h3>2026.9 Workshop에서 얻은 팁</h3>
+        <ul class="dot-list" style="margin:0">
+          <li>클릭은 긍정 지명(친한 친구)만으로 찾는다.</li>
+          <li>부정 척도를 섞으면 결과가 불안정해진다.</li>
+          <li>SchoolFriends 데이터를 그대로 넣으면 집단이 과분할된다.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <p style="font-weight:700;margin-bottom:8px">직접 해 보기 — 같은 학급, 다른 읽기</p>
+      <div class="btn-row" id="demo-ctl" style="gap:8px;margin-bottom:10px"></div>
+      <div id="net-method"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8-5 개념 Q&A -->
+<section class="band alt" id="qa">
+  <div class="wrap">
+    <h2>개념 Q&A</h2>
+    <p class="muted">질문을 누르면 Ask GUTS에 바로 물어봅니다.</p>
+    <div class="grid" style="--min:240px;margin-top:20px" id="qa-grid">
+      <button type="button" class="qbtn">인기와 사회적 선호는 어떻게 다른가<small>Ask GUTS에 물어보기 →</small></button>
+      <button type="button" class="qbtn">CPCQ로 또래지위를 대체할 수 있나<small>Ask GUTS에 물어보기 →</small></button>
+      <button type="button" class="qbtn">클릭이란 무엇인가<small>Ask GUTS에 물어보기 →</small></button>
+      <button type="button" class="qbtn">교사의 '보이지 않는 손'이란<small>Ask GUTS에 물어보기 →</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- 8-6 연구자 스포트라이트 -->
+<section class="band" id="spotlight">
+  <div class="wrap split">
+    <div>
+      <h2>연구자 스포트라이트</h2>
+      <p class="lead">연구자 1명 = 대표 연구 3편 + 관련 강연 + GUTS 사례 1건.</p>
+      <p>첫 스포트라이트는 Mikami. 연구자의 대표 연구와 GUTS 교실 사례를 한 장에 잇습니다.</p>
+    </div>
+    <div id="net-spot"></div>
+  </div>
+</section>
+
+<!-- 8-7 학습 경로 -->
+<section class="band navy" id="paths">
+  <div class="wrap">
+    <h2>학습 경로</h2>
+    <div class="grid" style="--min:280px;margin-top:20px">
+      <div class="path"><h3>대학원 준비</h3><ol class="steps" style="flex-direction:column"><li>How to do a Case Study</li><li>Conceptual Papers 10편</li><li>사례연구 1건 따라 읽기</li><li>입학 요건</li></ol></div>
+      <div class="path"><h3>우리 반 진단</h3><ol class="steps" style="flex-direction:column"><li>측정 문항 고르기</li><li>설문</li><li>Excel·R 처리</li><li>교사용 리포트 해석</li></ol></div>
+      <div class="path"><h3>또래관계 입문</h3><ol class="steps" style="flex-direction:column"><li>Cillessen & Rose (2005)</li><li>Salmivalli (2010)</li><li>사례연구 발표 자료</li></ol></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="data/site-config.js"></script>
+<script src="data/content.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/kb.js"></script>
+</body>
+</html>
