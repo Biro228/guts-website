@@ -15,7 +15,17 @@
 - 11개 페이지가 모두 있음: index, about, people, guts, internship, research, cases, kb, news, members, en.
 - 7단계 리디자인 계획을 모두 마쳤음. 기록은 `docs/redesign/01~07*.md`와 `DESIGN.md`에 있음.
 - 마지막 작업 커밋: d3d62c4 (아이콘·로고 그림). 그 앞 c2c98c2 (지식 베이스·사례연구 내용), 52d7b0d (library.js 데이터).
-- 배포: guts-homepage `1515867`, 실서버에서 JS 오류 없음을 확인했음.
+- 배포: guts-homepage `0c8ef18`, 실서버 반영을 확인했음.
+- **모바일 글자 보완 (54a1ff8)**
+  - net.js가 좁은 화면에서 관계망 이름표를 최대 1.8배까지 키움 (CSS 변수 `--k`).
+  - 겹치는 이름표는 숨김 (`declutter`, 큰 노드 우선).
+  - site.js가 닫는 괄호·따옴표 뒤에 조사가 오면 그 사이에 U+2060을 넣음 (예: "Schools)는"이 줄 끝에서 갈라지지 않게).
+  - 그 밖의 조정:
+    - research 발표 목록은 날짜|내용 격자로 바꿈
+    - kb 강연 카드는 520px 이하에서 세로로 배치
+    - 가로로 넘기는 목차는 오른쪽 끝을 흐리게 함
+  - 모바일 점검 스크립트 `mob.js`가 잡는 것: 화면 밖 글자, 단어 중간 줄바꿈, 그림 이름표 겹침.
+    - body에 `overflow-x:clip`이 걸려 있어서 overflowX 검사만으로는 잘림을 잡지 못함.
 - **지식 베이스·사례연구 내용 (완료)**
   - 데이터는 `data/library.js`에 있음. 모든 html이 content.js 다음에 불러옴.
     - 강연 36편: 전부 유튜브 링크, 한 줄 소개, 핵심 3가지, 교실 팁.
