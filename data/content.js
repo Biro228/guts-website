@@ -36,68 +36,10 @@ GUTS.timeline = [
   ['2027', '(예정) 현직 GUTS 프로그램, FAIRY Project']
 ];
 
-/* ---------- 사례연구 아카이브 ----------
-   현황 숫자(묶음별 건수)와 공개된 카드 목록. 카드를 늘리려면 cases 배열에 추가하세요.
-   type: 'ug'(학부 사례연구) | 'grad'(대학원 사례연구) | 'int'(개입 사례)
-   ready:false 는 "정리 중"으로 표시됩니다. */
-GUTS.caseStats = {
-  total: 21, asOf: '2025-2학기 기준',
-  groups: [
-    { label: '2024-1학기', n: 4 },
-    { label: '2025-1학기', n: 10 },
-    { label: '2025-2학기', n: 6 },
-    { label: '별도(초등 5학년)', n: 1 }
-  ],
-  pending: [
-    { label: '2026-1 Internal Workshop', n: 5 },
-    { label: '대학원 선생님 사례연구(2026.7)', n: 5 }
-  ]
-};
-GUTS.cases = [
-  { id: 'GC-2025-1-ex', ready: true, sem: '2025-1', level: '초등', type: 'ug',
-    q: '인기 추구 동기가 높으면 인기 있는 친구를 선망 친구로 지목할까?',
-    topics: ['인기·사회적 선호'], methods: ['또래지명'] },
-  { id: 'GC-2026-1-01', ready: false, sem: '2026-1', level: '', type: 'int',
-    q: '공격성에 대한 교사 개입과 종단 추적, 자리배치에 따른 지위 재분배',
-    topics: ['공격성·괴롭힘', '교사의 역할·SDM', '자리배치'], methods: [] },
-  { id: 'GC-2026-1-02', ready: false, sem: '2026-1', level: '', type: 'int',
-    q: "성별에 따른 또래관계와 성별을 잇는 '다리' 학생",
-    topics: ['친구관계 네트워크'], methods: [] },
-  { id: 'GC-2026-1-03', ready: false, sem: '2026-1', level: '', type: 'int',
-    q: '반목 관계가 많은 학생의 특징과 교사 개입',
-    topics: ['친구관계 네트워크', '교사의 역할·SDM'], methods: [] },
-  { id: 'GC-2026-1-04', ready: false, sem: '2026-1', level: '', type: 'ug',
-    q: '인기 있는 공격자와 배척받는 공격자를 가르는 요인',
-    topics: ['공격성·괴롭힘', '인기·사회적 선호'], methods: [] },
-  { id: 'GC-2026-1-05', ready: false, sem: '2026-1', level: '', type: 'ug',
-    q: '자리배치와 또래관계',
-    topics: ['자리배치'], methods: [] }
-];
-GUTS.caseTypes = { ug: '학부 사례연구', grad: '대학원 사례연구', int: '개입 사례' };
+/* 사례연구(cases·caseStats·caseTypes), 문헌 지도(literature·litLinks), 강연(talks)은 data/library.js 에 있습니다. */
 GUTS.tags = {
   topics: ['인기·사회적 선호', '친구관계 네트워크', '공격성·괴롭힘', '교사의 역할·SDM', '자리배치', 'EBD 학생', '학급 풍토·또래공동체의식', '교사-학생 관계(QTI)'],
   methods: ['또래지명·소시오메트리', 'SNA(SIENA)', '다층모형', 'SEM', '질적 접근', '시각화(R, Infogram)']
-};
-
-/* ---------- 문헌 지도 (Knowledge Base) — 5개 축 ---------- */
-GUTS.literature = [
-  { axis: 'Peer Context', ko: '또래맥락', papers: ['Cappella & Hwang (2015)', 'Garandeau & Cillessen (2006)', 'Bukowski & Sippola (2001)', 'Kim & Cillessen (2023, JEA)', 'Garandeau, Ahn, & Rodkin (2011)', 'DeLay & Bukowski (2021)', 'Krijnen et al. (2024)'] },
-  { axis: 'Peer Dynamics', ko: '또래역동', papers: ['Veenstra et al. (2013)', '김진구 (2017)', 'Kim et al. (2024, JOYO)', 'Logis et al. (2013)'] },
-  { axis: 'Teacher & SDM', ko: '교사의 역할', papers: ['Audley-Piotrowski et al. (2015)', 'Gest & Rodkin (2011)', 'Farmer et al. (2018)', 'Wubbels et al. (2014)', 'Ahn & Rodkin (2014)', 'Farmer et al. (2013, SEALS)', 'Madill (2014)', 'Hoekstra et al. (2023)', 'Steggerda et al. (2023)', 'Faur & Laursen (2022)'] },
-  { axis: 'EBD', ko: '정서·행동 어려움', papers: ['Mikami et al. (2010)', 'Mikami & Normand (2015)', 'van den Berg & Stoltz (2018)', 'Granger et al. (2025)', 'GRIP manual'] },
-  { axis: 'Bullying', ko: '괴롭힘', papers: ['Tolmatcheff & Veenstra (2025)', 'Troop-Gordon (2015)', 'Salmivalli (2010)', 'Juvonen & Graham (2014)', 'Tolmatcheff (2021, 박사논문)', 'Sutton et al. (1999)', 'Crick & Dodge (1999)'] }
-];
-// 축을 가로지르는 연결(문헌 지도 그림의 선). 함께 읽으면 좋은 짝을 추가하세요.
-GUTS.litLinks = [['Sutton et al. (1999)', 'Crick & Dodge (1999)', '논쟁'], ['Kim & Cillessen (2023, JEA)', 'Gest & Rodkin (2011)'], ['Salmivalli (2010)', 'Veenstra et al. (2013)'], ['Mikami et al. (2010)', 'Farmer et al. (2018)']];
-
-/* ---------- 강연 라이브러리 (36편 중 공개 미리보기) ---------- */
-GUTS.talks = {
-  total: 36, summarized: 29,
-  items: [
-    { who: 'Christina Salmivalli', title: 'Prevention: from celebrating success to analyzing failure', event: 'WABF 2023' },
-    { who: 'Wendy Craig', title: 'What we know about peer defending', event: 'WABF 2021' },
-    { who: 'David Schaefer', title: 'Siena Models', event: '방법론 강의' }
-  ]
 };
 
 /* ---------- 사람 ---------- */

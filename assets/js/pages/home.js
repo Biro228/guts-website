@@ -141,11 +141,11 @@
   const T = GUTS.talks, C = GUTS.cases;
   const KB = [
     { id: 'case', num: GUTS.caseStats.total, unit: '건', title: '사례연구 아카이브', desc: '학년·측정 문항·주제별로 찾아보는 학급 또래관계 사례', href: 'cases.html',
-      items: C.slice(0, 3).map(c => c.q + (c.ready ? '' : ' (정리 중)')) },
+      items: C.filter(c => c.ready !== false).slice(-3).reverse().map(c => `${c.level} · ${c.q}`) },
     { id: 'lec', num: T.total, unit: '편', title: '강연 라이브러리', desc: 'WABF 기조강연부터 SIENA 방법론 강의까지, 한국어 요약', href: 'kb.html#talks',
-      items: T.items.map(t => `${t.who} · ${t.title} (${t.event})`) },
-    { id: 'lit', num: '', unit: '편', title: '문헌 지도', desc: '또래 맥락·역동, 괴롭힘, 교사의 역할을 잇는 주제별 핵심 논문', href: 'kb.html#literature',
-      items: ['Cillessen & Rose (2005) Understanding popularity in the peer system', 'Salmivalli (2010) Bullying and the peer group: A review', 'Gest & Rodkin (2011) Teaching practices and elementary classroom peer ecologies'] }
+      items: T.items.slice(0, 3).map(t => `${t.sp} · ${t.t} (${t.ev} ${t.yr})`) },
+    { id: 'lit', num: GUTS.literature.reduce((n, a) => n + a.papers.length, 0), unit: '편', title: '문헌 지도', desc: '또래 맥락·역동, 괴롭힘, 교사의 역할을 잇는 주제별 핵심 논문', href: 'kb.html#literature',
+      items: GUTS.literature.slice(0, 3).map(a => `${a.ko} · ${a.papers[0].id} ${a.papers[0].t}`) }
   ];
   $('#kb-cards').innerHTML = KB.map(k => `
     <li><button type="button" class="kb-row press" data-kb="${k.id}" aria-expanded="false" aria-controls="kb-preview">

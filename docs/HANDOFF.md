@@ -40,6 +40,10 @@
      - 강연 DB: `collection://43d32384-cc9a-81f4-9927-000b0811c755` (36편, URL 속성은 `userDefined:URL`).
      - 문헌: Selected Literature (읽기만).
      - 사례: 아카이브 DB 2df32384cc9a805cbd3add60af38c94f.
+     - **데이터 완료:** `data/library.js` (강연 36편 전부 유튜브 링크·요약·핵심 3가지·교실 팁 / 문헌 6축 59편, 한 줄 소개·관련 강연 링크 / 사례 21건 익명 요약 + 2026-1 5건 정리 중).
+       content.js에서 해당 부분은 빠졌고, 모든 html이 content.js 다음에 library.js를 불러옴. home.js 미리보기도 새 필드(sp/t/ev/yr)로 바꿈.
+     - **남은 것:** `assets/js/pages/kb.js`(논문 객체 p.id·p.t·p.about·p.talk 사용, 강연 목록을 필터+펼침+"유튜브에서 보기"로, kb.html의 .todo 제거), `cases.js`(카드 펼침: 연구 질문/학급 맥락/측정(학생·교사)/수집/분석·시각화/관찰/교실 시사점), 그 뒤 ② 아이콘 작업.
+     - 학교명은 A초~M초 기호만. ADHD·함구증·글쓰기 부진·학생 이름은 일부러 뺐음.
    - ② 관계망 이미지의 절반 정도를 상황에 맞는 아이콘이나 GUTS 로고(`assets/logos/`)로 바꾸기. 인터랙티브하게.
    - 끝나면 guts-homepage에도 배포하고, 실서버에서 확인.
 1. Members 페이지의 노션 링크 주소 (⬜)
