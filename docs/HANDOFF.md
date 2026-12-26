@@ -1,6 +1,6 @@
 # 세션 인수인계 (HANDOFF)
 
-> 마지막 갱신: 2026-12-26 · 브랜치 `claude/nice-curie-vp4thn`
+> 마지막 갱신: 2026-12-26 · 브랜치 `homepage-rebuild` (2026-12-26에 `claude/nice-curie-vp4thn`에서 이름 바꿈)
 > 이 문서는 세션이 끝날 때, 그리고 컨텍스트가 요약(compact)될 때 갱신합니다 (`.claude/settings.json` 훅이 알려 줌).
 
 ## 목표
@@ -111,5 +111,5 @@
 
 ## 다음 세션 시작 메시지 (복사해서 붙여넣기)
 ```
-guts-website 브랜치 claude/nice-curie-vp4thn 이어서 작업할게. docs/HANDOFF.md 먼저 읽고 현재 상태 요약해 줘. 그다음 남은 일 중에서 내가 고를게.
+guts-website 브랜치 homepage-rebuild 이어서 작업할게. 이 브랜치에 커밋·푸시해도 돼. docs/HANDOFF.md 먼저 읽고 현재 상태 요약해 줘. 그다음 남은 일 중에서 내가 고를게.
 ```
