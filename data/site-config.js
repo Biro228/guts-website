@@ -18,6 +18,17 @@ GUTS.site = {
   ],
   members: { label: 'Members', href: 'members.html' },
 
+  /* 노션 링크 — 워크스페이스에 초대받은 멤버만 열립니다(화면에는 "멤버 전용"으로 표시). */
+  notion: {
+    rules:      'https://www.notion.so/38132384cc9a805fa84bc944919050f0', // Guts 활동 규정
+    calendar:   'https://www.notion.so/7823469974f44c8ca8b1051b0f6fb79c', // GUTS Calendar (회의·행사 페이지 포함)
+    lab:        'https://www.notion.so/28ae83a9115b46dc838fb8f48bf713e3', // Lab Work Flow (LAB Calendar)
+    data:       'https://www.notion.so/fc2658e09a304f568891442ec1beac14', // 데이터수집 (데이터셋 구성)
+    cases:      'https://www.notion.so/2df32384cc9a805cbd3add60af38c94f', // 사례연구 아카이브 DB
+    talks:      'https://www.notion.so/43d32384cc9a817eaf65ce6f50a278ca', // GUTS 강연 라이브러리
+    literature: 'https://www.notion.so/2d432384cc9a80739443cac09171178c'  // Selected Literature (원본, 읽기 전용)
+  },
+
   footer: {
     org: '부산교육대학교 교육학과 · GUTS',
     email: '',                 // ⬜ 연락처 이메일 — 확정되면 'guts@example.com' 처럼 넣으면 푸터에 표시됩니다.
@@ -29,14 +40,14 @@ GUTS.site = {
 GUTS.visitors = [
   { id: 'grad', title: '대학원 지원자',
     hint: '전공 소개, 입학 요건, 교육과정 맛보기를 먼저 보여드려요.',
-    links: [['전공·트랙 소개', 'guts.html#tracks'], ['입학 요건', 'guts.html#admission'], ['교육과정 맛보기', 'guts.html#taste']],
+    links: [['전공·트랙 소개', 'guts.html#tracks'], ['입학 요건', 'guts.html#admission'], ['교육대학원 모집요강 (학교·교육심리)', 'https://gs.bnue.ac.kr/board/detail/board01/44483'], ['교육과정 맛보기', 'guts.html#taste']],
     questions: ['입학 요건이 어떻게 되나요?', '연구자 트랙과 교사교육자 트랙은 뭐가 달라요?', '대학원 수업은 언제 열려요?'] },
   { id: 'teacher', title: '현직 교사',
     hint: '사례연구 아카이브와 교사용 리포트 예시를 먼저 보여드려요.',
     links: [['사례연구 아카이브', 'cases.html'], ['교사용 리포트 예시', 'guts.html#taste'], ['측정 방법 가이드', 'kb.html#methods']],
     questions: ['우리 반 또래관계는 어떻게 측정하나요?', '인기와 사회적 선호는 어떻게 달라요?', '자리배치로 또래관계를 바꿀 수 있나요?'] },
   { id: 'student', title: '학부생',
-    hint: '인턴 활동, 사례연구 입문, 멤버 스토리를 먼저 보여드려요.',
+    hint: '인턴 활동, 사례연구 입문, 멤버 스토리를 먼저 보여드려요. (Internship은 현재 모집하지 않으며, 문의는 gutsclass@gmail.com)',
     links: [['GUTS Internship', 'internship.html'], ['사례연구 입문', 'cases.html#howto'], ['멤버 스토리', 'people.html#stories']],
     questions: ['GUTS Internship은 어떻게 참여하나요?', '사례연구는 어떻게 시작하나요?', 'PATHS 워크숍은 뭐예요?'] },
   { id: 'intl', title: '국제 연구자',
@@ -63,7 +74,7 @@ GUTS.chat = {
   // 준비 중일 때 질문 낱말로 안내할 페이지
   routes: [
     [/입학|요건|IELTS|영어|지원|트랙|대학원|수업|admission/i, '대학원 과정 안내', 'guts.html#admission'],
-    [/인턴|Internship|학부|참여|PATHS|Academy/i, 'GUTS Internship', 'internship.html'],
+    [/인턴|Internship|학부|참여|PATHS|Academy/i, 'GUTS Internship (현재 모집 없음 · 문의 gutsclass@gmail.com)', 'internship.html#join'],
     [/사례|case/i, '사례연구 아카이브', 'cases.html'],
     [/측정|설문|지명|시각화|클릭|SIENA|방법|measure/i, '방법 가이드', 'kb.html#methods'],
     [/인기|선호|개념|자리배치|보이지 않는 손/i, '개념 Q&A', 'kb.html#qa'],

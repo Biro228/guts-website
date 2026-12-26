@@ -6,6 +6,10 @@
   const talkIdx = url => T.findIndex(t => t.url === url);
   const EV_ICON = { 'WABF': 'mic', '학회 기조강연': 'megaphone', '대학 강연': 'cap', '방법론 강의': 'chart' };
   const ext = Glyph.icon('external', 'ext');
+  const N = GUTS.notion || {};
+  // 논문 링크: DOI가 있으면 출판사 페이지(doi.org), 없으면 Google Scholar 검색
+  const paperUrl = p => p.doi ? 'https://doi.org/' + p.doi : scholar(p);
+  const notionA = (u, txt) => u ? `<a class="nt" href="${esc(u)}" target="_blank" rel="noopener">${esc(txt)} <span class="lk">멤버 전용</span><span class="sr">(노션, 새 창)</span></a>` : '';
 
   /* ---------- 문헌 지도 ---------- */
   const total = L.reduce((n, a) => n + a.papers.length, 0);
@@ -32,7 +36,7 @@
           ${on ? `<div class="lit-d">
             ${p.v ? `<p class="v">${esc(p.v)}</p>` : ''}
             <p>${p.about ? esc(p.about) : '한 줄 소개는 준비 중입니다.'}</p>
-            <p class="lit-a"><a href="${scholar(p)}" target="_blank" rel="noopener">Google Scholar에서 찾기${ext}</a>${ti > -1 ? `<a href="#talk-${ti}" data-talk="${ti}">관련 강연: ${esc(T[ti].sp.split(/[,(]/)[0])}</a>` : ''}</p>
+            <p class="lit-a">${p.doi ? `<a href="${paperUrl(p)}" target="_blank" rel="noopener">논문 보기 (DOI)${ext}</a>` : ''}<a href="${scholar(p)}" target="_blank" rel="noopener">Google Scholar${p.doi ? '' : '에서 찾기'}${ext}</a>${ti > -1 ? `<a href="#talk-${ti}" data-talk="${ti}">관련 강연: ${esc(T[ti].sp.split(/[,(]/)[0])}</a>` : ''}</p>
           </div>` : ''}</li>`;
       }).join('')}</ul>`).join('');
   }
@@ -80,6 +84,7 @@
           <div class="talk-act">
             <button type="button" class="btn sm" data-open="${i}" aria-expanded="${on}" aria-controls="talk-d-${i}">${on ? '접기' : '핵심 3가지'}</button>
             <a class="btn sm primary" href="${esc(t.url)}" target="_blank" rel="noopener">${Glyph.icon('play')}유튜브에서 보기<span class="sr">(새 창)</span></a>
+            ${notionA(t.notion, '노션 요약')}
           </div>
           <div class="talk-d" id="talk-d-${i}"${on ? '' : ' hidden'}>
             <ol>${t.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
@@ -131,7 +136,7 @@
     links: [['m', 'p0'], ['m', 'p1'], ['m', 'p2'], ['m', 'talk'], ['m', 'case'], ['p1', 'case'], ['talk', 'p1']],
     hint: '아이콘을 누르면 무엇에 대한 연구인지 보여 줍니다.'
   });
-  $('#spot-links').innerHTML = SP.map(p => `<li><a href="${scholar(p)}" target="_blank" rel="noopener">${esc(p.id)}${ext}</a> <span class="muted">${esc(p.t)}</span></li>`).join('')
+  $('#spot-links').innerHTML = SP.map(p => `<li><a href="${paperUrl(p)}" target="_blank" rel="noopener">${esc(p.id)}${ext}</a> <span class="muted">${esc(p.t)}</span></li>`).join('')
     + (sTalk > -1 ? `<li><a href="#talk-${sTalk}" data-talk="${sTalk}">관련 강연 · ${esc(T[sTalk].t)}</a></li>` : '')
     + (sCase ? `<li><a href="cases.html#${sCase.id}">GUTS 사례 · ${esc(sCase.q)}</a></li>` : '');
   $('#spot-links').addEventListener('click', e => { const t = e.target.closest('[data-talk]'); if (t) { e.preventDefault(); showTalk(+t.dataset.talk); } });

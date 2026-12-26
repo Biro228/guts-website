@@ -85,7 +85,7 @@
         ${sec('관찰·발견', c.notes?.length ? `<ol class="find">${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '<p class="muted">발견 요약은 정리 중입니다.</p>')}
         ${c.tip ? `<div class="tipbox"><b>교실 시사점</b><p>${esc(c.tip)}</p></div>` : ''}
         ${sec('함께 읽고 들을 것', `<ul class="rel">
-          ${r.papers.map(p => `<li>${Glyph.icon('book')}<span><a href="kb.html#literature">${esc(p.id)}</a> ${esc(p.about)}</span></li>`).join('')}
+          ${r.papers.map(p => `<li>${Glyph.icon('book')}<span><a href="kb.html#literature">${esc(p.id)}</a> ${esc(p.about)}${p.doi ? ` <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">논문</a>` : ''}</span></li>`).join('')}
           ${r.talks.map(([t, i]) => `<li>${Glyph.icon('play')}<span><a href="kb.html#talk-${i}">${esc(t.sp.split(/[,(]/)[0])} · ${esc(t.t)}</a> <a href="${esc(t.url)}" target="_blank" rel="noopener">유튜브</a></span></li>`).join('')}
         </ul>`)}
         ${r.same.length ? sec('같은 주제의 다른 사례', `<ul class="rel">${r.same.map(o => `<li>${Glyph.icon(iconOf(o))}<span><a href="#${o.id}" data-case="${o.id}">${esc(o.level)} · ${esc(o.q)}</a></span></li>`).join('')}</ul>`) : ''}
