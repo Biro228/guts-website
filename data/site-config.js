@@ -12,11 +12,14 @@ GUTS.site = {
     { page: 'guts',       label: 'GUTS',       href: 'guts.html' },
     { page: 'internship', label: 'Internship', href: 'internship.html' },
     { page: 'research',   label: 'Research',   href: 'research.html' },
-    { page: 'cases',      label: '사례연구',    href: 'cases.html' },
-    { page: 'kb',         label: '지식베이스',  href: 'kb.html' },
+    { page: 'cases',      label: '사례연구',    labelEn: 'Cases',          href: 'cases.html' },
+    { page: 'kb',         label: '지식베이스',  labelEn: 'Knowledge Base', href: 'kb.html' },
     { page: 'news',       label: 'News',       href: 'news.html' }
   ],
   members: { label: 'Members', href: 'members.html' },
+
+  // 언어 선택 (헤더 오른쪽). 기본은 한국어. 영어는 en.html 한 페이지(영문 개요)로 연결됩니다.
+  lang: { ko: { label: 'KO', name: '한국어', href: 'index.html' }, en: { label: 'EN', name: 'English', href: 'en.html' } },
 
   /* 노션 링크 — 워크스페이스에 초대받은 멤버만 열립니다(화면에는 "멤버 전용"으로 표시). */
   notion: {
