@@ -11,6 +11,11 @@
 - 챗봇(Ask GUTS)은 겉모습만 있음.
 - 디자인은 설치한 스킬·플러그인으로 하고, "클로드 티"가 나지 않게.
 
+## 언어 선택 (2026-12-26, 4fb5413 · 배포 5cd1108)
+- 헤더 오른쪽 KO | EN 토글. 기본 KO. EN을 누르면 en.html(영문 개요 1페이지)로, KO를 누르면 index.html로 감. 설정은 `GUTS.site.lang`.
+- en.html에서는 헤더 메뉴(`labelEn`)와 접근성 라벨이 영어로 바뀜.
+- 다른 페이지는 영문판이 없음. 전 페이지 영문화가 필요하면 페이지별 en 버전이나 사전(i18n) 방식을 정해야 함.
+
 ## 링크 보강 (2026-12-26, 완료·배포 guts-homepage 70692cf, 작업 커밋 2eb30f8)
 - 논문: 59편 중 50편에 `doi` 필드(Crossref로 제목 일치 확인). DOI가 있으면 "논문 보기 (DOI)"로 연결하고, Google Scholar 링크도 같이 둠. DOI가 없는 9편은 Scholar만: 책 장, 학위논문, 매뉴얼, 제목 미상 4편.
 - 노션(멤버 전용): 링크 모음은 `GUTS.notion`(site-config.js)에 있음.
@@ -31,7 +36,7 @@
 - 11개 페이지가 모두 있음: index, about, people, guts, internship, research, cases, kb, news, members, en.
 - 7단계 리디자인 계획을 모두 마쳤음. 기록은 `docs/redesign/01~07*.md`와 `DESIGN.md`에 있음.
 - 마지막 작업 커밋: d3d62c4 (아이콘·로고 그림). 그 앞 c2c98c2 (지식 베이스·사례연구 내용), 52d7b0d (library.js 데이터).
-- 배포: guts-homepage `70692cf`, 실서버 반영을 확인했음.
+- 배포: guts-homepage `5cd1108`, 실서버 반영을 확인했음.
 - **모바일 글자 보완 (54a1ff8)**
   - net.js가 좁은 화면에서 관계망 이름표를 최대 1.8배까지 키움 (CSS 변수 `--k`).
   - 겹치는 이름표는 숨김 (`declutter`, 큰 노드 우선).
