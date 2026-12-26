@@ -11,21 +11,27 @@
 - 챗봇(Ask GUTS)은 겉모습만 있음.
 - 디자인은 설치한 스킬·플러그인으로 하고, "클로드 티"가 나지 않게.
 
-## 진행 중 요청 (2026-12-26)
-1. 강연은 유튜브 링크 유지, 논문은 실제 페이지(Google Scholar·DOI)로 바로 열리게 연결.
-   - scholar.google.com·api.crossref.org·api.openalex.org는 네트워크 허용 목록에 없음 → WebSearch로 찾거나 허용 요청.
-2. 노션 링크 연결 (워크스페이스 초대받은 사람만 열림 → "멤버 전용" 표시).
-   - members.html의 `.todo` 노션 링크 자리 5곳.
-   - 찾은 페이지: Guts 활동 규정 38132384cc9a805fa84bc944919050f0, GUTS Calendar DB 7823469974f44c8ca8b1051b0f6fb79c, 사례 아카이브 DB 2df32384cc9a805cbd3add60af38c94f, 강연 라이브러리 43d32384cc9a817eaf65ce6f50a278ca.
-   - 링크 형식: https://www.notion.so/<id>
-3. GUTS 지원 페이지 링크: 부산교대 교육대학원 또래관계 관련 모집·전공 페이지를 찾아 guts.html 입학, index "전공·입학 안내"에 연결.
-4. Internship은 현재 모집하지 않으며 문의는 gutsclass@gmail.com으로 안내 (internship.html:100 "모집 시기는 News에서 안내합니다." 교체 등).
+## 링크 보강 (2026-12-26, 완료·배포 guts-homepage 70692cf, 작업 커밋 2eb30f8)
+- 논문: 59편 중 50편에 `doi` 필드(Crossref로 제목 일치 확인). DOI가 있으면 "논문 보기 (DOI)"로 연결하고, Google Scholar 링크도 같이 둠. DOI가 없는 9편은 Scholar만: 책 장, 학위논문, 매뉴얼, 제목 미상 4편.
+- 노션(멤버 전용): 링크 모음은 `GUTS.notion`(site-config.js)에 있음.
+  - 강연 36편에 `notion` 필드(강연 라이브러리 DB의 각 페이지).
+  - members.html 5곳.
+  - kb 문헌·강연 머리말, cases 현황에 원본 DB 링크.
+- 교육대학원 지원: 2027 모집요강의 전공명은 **학교·교육심리**(야간제). 학교 사이트에는 전공 소개 페이지가 아직 없음.
+  - guts.html 입학 섹션: 모집요강 공지(gs.bnue.ac.kr/board/detail/board01/44483), 입학전형 기본계획(/content/enter01), 입학안내 게시판(/board/enter04).
+  - index: "교육대학원 지원" 링크.
+  - 참고: 모집요강은 학교 이름을 "부산대학교 교육대학원(現 부산교대)"으로 표기함. 사이트 본문은 아직 "부산교육대학교"임.
+- Internship: "현재 모집하지 않습니다. 문의 gutsclass@gmail.com". 넣은 곳: internship 히어로(.notice), #join 섹션(메일 버튼), 홈 카드, 방문자 안내, 챗봇 경로.
+- 환경 허용 호스트 추가: api.crossref.org, gs.bnue.ac.kr. Node fetch는 `NODE_USE_ENV_PROXY=1`이 필요함.
+- 남은 것:
+  - 푸터 이메일(site-config `footer.email`)은 비어 있음. gutsclass@gmail.com을 넣을지 사용자 확인 필요.
+  - members "연구윤리·데이터 관리·저자 순서"는 아직 `.todo`.
 
 ## 지금 상태
 - 11개 페이지가 모두 있음: index, about, people, guts, internship, research, cases, kb, news, members, en.
 - 7단계 리디자인 계획을 모두 마쳤음. 기록은 `docs/redesign/01~07*.md`와 `DESIGN.md`에 있음.
 - 마지막 작업 커밋: d3d62c4 (아이콘·로고 그림). 그 앞 c2c98c2 (지식 베이스·사례연구 내용), 52d7b0d (library.js 데이터).
-- 배포: guts-homepage `0c8ef18`, 실서버 반영을 확인했음.
+- 배포: guts-homepage `70692cf`, 실서버 반영을 확인했음.
 - **모바일 글자 보완 (54a1ff8)**
   - net.js가 좁은 화면에서 관계망 이름표를 최대 1.8배까지 키움 (CSS 변수 `--k`).
   - 겹치는 이름표는 숨김 (`declutter`, 큰 노드 우선).
