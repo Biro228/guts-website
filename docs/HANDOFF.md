@@ -1,6 +1,6 @@
 # 세션 인수인계 (HANDOFF)
 
-> 마지막 갱신: 2026-12-21 · 브랜치 `claude/nice-curie-vp4thn`
+> 마지막 갱신: 2026-12-26 · 브랜치 `claude/nice-curie-vp4thn`
 > 이 문서는 세션이 끝날 때, 그리고 컨텍스트가 요약(compact)될 때 갱신합니다 (`.claude/settings.json` 훅이 알려 줌).
 
 ## 목표
@@ -10,6 +10,16 @@
 - 피드백으로 계속 고칠 예정이라 수정하기 쉬워야 함.
 - 챗봇(Ask GUTS)은 겉모습만 있음.
 - 디자인은 설치한 스킬·플러그인으로 하고, "클로드 티"가 나지 않게.
+
+## 진행 중 요청 (2026-12-26)
+1. 강연은 유튜브 링크 유지, 논문은 실제 페이지(Google Scholar·DOI)로 바로 열리게 연결.
+   - scholar.google.com·api.crossref.org·api.openalex.org는 네트워크 허용 목록에 없음 → WebSearch로 찾거나 허용 요청.
+2. 노션 링크 연결 (워크스페이스 초대받은 사람만 열림 → "멤버 전용" 표시).
+   - members.html의 `.todo` 노션 링크 자리 5곳.
+   - 찾은 페이지: Guts 활동 규정 38132384cc9a805fa84bc944919050f0, GUTS Calendar DB 7823469974f44c8ca8b1051b0f6fb79c, 사례 아카이브 DB 2df32384cc9a805cbd3add60af38c94f, 강연 라이브러리 43d32384cc9a817eaf65ce6f50a278ca.
+   - 링크 형식: https://www.notion.so/<id>
+3. GUTS 지원 페이지 링크: 부산교대 교육대학원 또래관계 관련 모집·전공 페이지를 찾아 guts.html 입학, index "전공·입학 안내"에 연결.
+4. Internship은 현재 모집하지 않으며 문의는 gutsclass@gmail.com으로 안내 (internship.html:100 "모집 시기는 News에서 안내합니다." 교체 등).
 
 ## 지금 상태
 - 11개 페이지가 모두 있음: index, about, people, guts, internship, research, cases, kb, news, members, en.
