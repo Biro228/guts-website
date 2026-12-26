@@ -57,7 +57,7 @@
     $('#g-text').textContent = v ? v.hint : 'GUTS 주변에는 지원자, 교사, 학부생, 연구자, 학교가 이어져 있어요. 고르시면 필요한 정보와 챗봇 질문을 맞춰 드려요.';
     L.hidden = !v;
     if (!REDUCE && fromUser) box.querySelectorAll('#g-title,#g-text,#g-links').forEach((el, i) => fadeFrom(el, { duration: 180, delay: i * 30, dy: 4 }));
-    L.innerHTML = v ? '<ul class="g-list">' + v.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('') + '</ul><button type="button" class="btn primary sm press" id="g-ask">Ask GUTS에 물어보기</button>' : '';
+    L.innerHTML = v ? '<ul class="g-list">' + v.links.map(([t, u]) => `<li><a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a></li>`).join('') + '</ul><button type="button" class="btn primary sm press" id="g-ask">Ask GUTS에 물어보기</button>' : '';
     if (v) $('#g-ask').addEventListener('click', () => { G.resetChat(); G.openChat(); });
   }
 
