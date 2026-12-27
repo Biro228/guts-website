@@ -8,6 +8,10 @@
    - 숫자([data-count]): 화면에 보일 때 0부터 세어 올라감
    - 움직이는 아이콘(.ai): 올리거나 누르면 통통 튐
    - 주요 버튼(.btn.primary): 포인터를 살짝 따라옴
+   - 스크롤: 위쪽 진행 막대, 헤더(내릴 때 숨고 올릴 때 나타남), 내용이 들어오며 나타남, 목차의 현재 위치 강조, 맨 위로 버튼
+   - 포인터: 네이비 영역에 은은한 빛, 관계망은 포인터 근처 노드가 밝아짐(노드는 움직이지 않음)
+   - 방문자: 다시 온 사람에게 시간대 인사 + 지난번 보던 쪽 '이어 보기', 고른 방문자 유형에 맞는 메뉴에 추천 점,
+     한동안 아무 동작이 없으면 Ask GUTS 버튼이 한 번 손짓
    prefers-reduced-motion 이면 모두 멈춘 상태로 둠(숫자는 바로 최종값, 마스코트는 그려진 채)
    ========================================================= */
 (function () {
@@ -114,5 +118,109 @@
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px'); b.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * .28).toFixed(1) + 'px'); });
       b.addEventListener('pointerleave', () => { b.style.setProperty('--bx', '0px'); b.style.setProperty('--by', '0px'); });
     });
+  }
+
+  /* =================== 스크롤에 반응 =================== */
+  const header = document.querySelector('.site-header');
+  const bar = document.createElement('div'); bar.className = 'scroll-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  const top = document.createElement('button'); top.type = 'button'; top.className = 'to-top'; top.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back to top' : '맨 위로');
+  top.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>'; document.body.appendChild(top);
+  top.addEventListener('click', () => { scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' }); (header && header.querySelector('a, button') || document.body).focus({ preventScroll: true }); });
+  let lastY = scrollY, ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    if (header) {
+      header.classList.toggle('scrolled', y > 8);
+      const open = header.querySelector('[aria-expanded="true"]');
+      if (!open && !REDUCE) header.classList.toggle('tuck', y > 320 && y > lastY + 4 ? true : y < lastY - 4 ? false : header.classList.contains('tuck'));
+      if (y < 320) header.classList.remove('tuck');
+    }
+    top.classList.toggle('show', y > innerHeight * 1.4);
+    lastY = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  if (header) header.addEventListener('focusin', () => header.classList.remove('tuck'));
+  onScroll();
+
+  // 내용이 화면에 들어올 때 살짝 떠오르며 나타남(같은 줄의 형제는 차례로)
+  if (!REDUCE && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('main .section-head, main .card, main .stat, main .grid > *, main .steps > li, main .lit, main .net-box:not(.page-hero .net-box)');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }), { rootMargin: '0px 0px -8% 0px' });
+    const done = new Set();
+    targets.forEach(el => {
+      if (done.has(el) || el.closest('.page-hero, dialog, .ask')) return; done.add(el);
+      const r = el.getBoundingClientRect(); if (r.top < innerHeight * .9) return; // 처음 화면에 이미 보이는 것은 건드리지 않음
+      const sib = [...el.parentElement.children].filter(c => done.has(c)).indexOf(el);
+      el.classList.add('rv'); el.style.setProperty('--rv-d', Math.min(sib, 6) * 70 + 'ms'); io.observe(el);
+    });
+  }
+
+  // 쪽 안 목차(.toc): 지금 보고 있는 부분을 강조
+  document.querySelectorAll('.toc').forEach(toc => {
+    const links = [...toc.querySelectorAll('a[href^="#"]')], secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if (!secs.length) return;
+    const io = new IntersectionObserver(() => {
+      let cur = secs[0]; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = s; });
+      links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + cur.id));
+    }, { threshold: [0, .25, .5, 1] });
+    secs.forEach(s => io.observe(s));
+  });
+
+  /* =================== 포인터에 반응 =================== */
+  if (FINE && !REDUCE) {
+    // 네이비 영역: 포인터를 따라 은은한 빛
+    document.addEventListener('pointermove', e => {
+      const b = e.target.closest && e.target.closest('.band.navy, .site-footer'); if (!b) return;
+      const r = b.getBoundingClientRect(); b.classList.add('glow');
+      b.style.setProperty('--gx', (e.clientX - r.left) + 'px'); b.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+    document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('.band.navy.glow, .site-footer.glow'); if (b && !b.contains(e.relatedTarget)) b.classList.remove('glow'); });
+    // 관계망: 포인터 근처 노드가 밝아짐
+    let netRaf = 0;
+    document.addEventListener('pointermove', e => {
+      const svg = e.target.closest && e.target.closest('svg.net'); 
+      if (!svg) { document.querySelectorAll('svg.net circle.near').forEach(c => c.classList.remove('near')); return; }
+      if (netRaf) return;
+      netRaf = requestAnimationFrame(() => {
+        netRaf = 0; const m = svg.getScreenCTM(); if (!m) return;
+        const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+        svg.querySelectorAll('circle.n').forEach(c => { const d = Math.hypot(c.cx.baseVal.value - pt.x, c.cy.baseVal.value - pt.y); c.classList.toggle('near', d < 70); });
+      });
+    }, { passive: true });
+  }
+
+  /* =================== 방문자에 반응 =================== */
+  const EN = document.documentElement.lang === 'en', here = location.pathname.split('/').pop() || 'index.html';
+  const titleOf = () => { const n = document.querySelector('.site-header nav a[aria-current]'); return n ? n.textContent : (document.querySelector('main h1') || {}).textContent || document.title; };
+  // 지난번 보던 쪽을 기억했다가 홈에서 '이어 보기'
+  let last = null; try { last = JSON.parse(localStorage.getItem('guts.last') || 'null'); } catch (e) {}
+  const remember = () => { try { if (here !== 'index.html' && here !== 'en.html') localStorage.setItem('guts.last', JSON.stringify({ href: here, title: titleOf().trim().slice(0, 40), t: Date.now() })); } catch (e) {} };
+  addEventListener('pagehide', remember); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') remember(); });
+  if (here === 'index.html' && !EN) {
+    let shown = false; try { shown = sessionStorage.getItem('guts.welcome') === '1'; sessionStorage.setItem('guts.welcome', '1'); } catch (e) {}
+    if (!shown && last && Date.now() - last.t < 30 * 864e5) {
+      const h = new Date().getHours(), hi = h < 5 ? '늦은 밤이에요' : h < 11 ? '좋은 아침이에요' : h < 17 ? '좋은 오후예요' : '좋은 저녁이에요';
+      const t = document.createElement('div'); t.className = 'welcome'; t.setAttribute('role', 'status');
+      t.innerHTML = `<span><b>${hi}.</b> 지난번엔 <b>${last.title.replace(/[<>&]/g, '')}</b> 쪽을 보셨어요.</span><a href="${encodeURI(last.href)}">이어 보기</a><button type="button" aria-label="닫기">×</button>`;
+      document.body.appendChild(t); requestAnimationFrame(() => t.classList.add('show'));
+      const close = () => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); };
+      t.querySelector('button').addEventListener('click', close); setTimeout(close, 12000);
+    }
+  }
+  // 고른 방문자 유형에 맞는 메뉴에 추천 점
+  const markNav = () => {
+    const v = window.G && G.visitor && G.visitor(); document.querySelectorAll('.site-header nav a.rec').forEach(a => { a.classList.remove('rec'); a.removeAttribute('title'); });
+    if (!v) return;
+    const pages = new Set(v.links.map(l => l[1].split('#')[0]).filter(h => !/^https?:/.test(h)));
+    document.querySelectorAll('.site-header nav a').forEach(a => { if (pages.has(a.getAttribute('href'))) { a.classList.add('rec'); a.title = `${v.title}에게 추천`; } });
+  };
+  markNav(); addEventListener('storage', markNav); document.addEventListener('click', () => setTimeout(markNav, 50));
+  // 한동안 동작이 없으면 Ask GUTS가 한 번 손짓
+  if (!REDUCE) {
+    let idle = 0, waved = false; const reset = () => { clearTimeout(idle); if (!waved) idle = setTimeout(wave, 45000); };
+    const wave = () => { const f = document.querySelector('.ask-fab'); if (!f || document.hidden || f.getAttribute('aria-expanded') === 'true') return reset(); waved = true; f.classList.add('wave'); setTimeout(() => f.classList.remove('wave'), 1600); };
+    ['pointermove', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, reset, { passive: true })); reset();
   }
 })();
