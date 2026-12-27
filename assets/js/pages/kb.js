@@ -15,24 +15,57 @@
   const total = L.reduce((n, a) => n + a.papers.length, 0);
   $('#lit-n').textContent = total; $('#ax-n').textContent = L.length;
   // 정돈된 배치: 여섯 축을 육각형 꼭짓점에, 각 축의 문헌은 바깥쪽으로 부채꼴(두 줄)로 펼친다.
-  // 축끼리 직접 잇는 선은 없애고, 서로 다른 축 문헌 사이의 관계(litLinks)만 점선으로 그린다.
-  const NARROW = $('#net-lit').clientWidth < 520; // 좁은 화면: 이름표가 커지므로 모두 위·아래에 씀
-  const W = 600, H = 500, CX = W / 2, CY = H / 2 - 6, nodes = [], links = [];
-  L.forEach((a, i) => {
-    const ang = -Math.PI / 2 + i / L.length * Math.PI * 2, x = CX + Math.cos(ang) * 172, y = CY + Math.sin(ang) * 148;
-    // 축 이름은 언제나 가운데 쪽(문헌 부채꼴의 반대편)에 쓴다
-    nodes.push({ id: 'ax' + i, label: a.ko, tip: a.ko + ' · ' + a.axis + ` (${a.papers.length}편)`, r: 15, cls: 'sun hub', big: true, x, y, ax: x, ay: y, ...(Math.abs(Math.cos(ang)) < .2 || NARROW ? { lo: [0, (Math.sin(ang) < 0 ? 1 : -1) * 30] } : { la: Math.cos(ang) > 0 ? 'end' : 'start', lo: [-Math.sign(Math.cos(ang)) * 22, 0] }) });
-    const m = a.papers.length, rows = m > 8 ? 3 : 2, per = Math.ceil(m / rows), step = Math.min(24, 120 / Math.max(1, per - 1)) * Math.PI / 180;
+  /* 문헌 지도: 처음엔 여섯 축만 보이고(크기 = 문헌 수, 선 굵기 = 축 사이 관계 수),
+     축을 누르면 그 축으로 확대해 들어가 그 축의 문헌과 다른 축으로 이어지는 관계를 보여 준다. */
+  const box = $('#net-lit'), NARROW = box.clientWidth < 520, W = 600, H = 500;
+  const axisOf = {}; L.forEach((a, i) => a.papers.forEach(p => { axisOf[p.id] = i; }));
+  const short = id => { const m = id.match(/^(.*?)\s*\((\d{4})/); if (!m) return id; const au = m[1].includes(',') || (NARROW && m[1].includes('&')) ? m[1].split(/,| &/)[0] + ' et al.' : m[1]; return au + ' ' + m[2]; };
+  const crumb = document.createElement('div'); crumb.className = 'lit-crumb'; box.closest('.lit').before(crumb);
+  let net = null, view = -1;
+  const hexPos = i => { const ang = -Math.PI / 2 + i / L.length * Math.PI * 2; return { ang, x: W / 2 + Math.cos(ang) * 190, y: H / 2 - 14 + Math.sin(ang) * 150 }; };
+  function overview(from) {
+    view = -1; if (net) net.destroy();
+    const nodes = L.map((a, i) => { const { ang, x, y } = hexPos(i), up = Math.sin(ang) < -.3;
+      return { id: 'ax' + i, label: `${a.ko} ${a.papers.length}`, tip: `${a.axis} — 눌러서 이 축의 문헌 ${a.papers.length}편 보기`, r: 16 + a.papers.length * 1.1, cls: 'sun', big: true, x, y, ax: x, ay: y, lp: up ? 'top' : undefined, nodrag: false }; });
+    const cnt = {}; GUTS.litLinks.forEach(([a, b]) => { const A = axisOf[a], B = axisOf[b]; if (A == null || B == null || A === B) return; const k = Math.min(A, B) + '-' + Math.max(A, B); cnt[k] = (cnt[k] || 0) + 1; });
+    const links = Object.entries(cnt).map(([k, c]) => { const [a, b] = k.split('-'); return ['ax' + a, 'ax' + b, Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y), 'ax' + (c > 1 ? ' w2' : '')]; });
+    net = Net.mount(box, { nodes, links }, { w: W, h: H, charge: 60, anchor: .14, springBack: true, lock: false, from, kMax: 1.35, label: `문헌 지도: 여섯 축과 축 사이의 관계`, hint: '축을 누르면 그 축으로 들어갑니다 · 선 = 축 사이 문헌 관계', onPick: n => setAxis(+n.id.slice(2)) });
+    crumb.innerHTML = `<span>여섯 축 · 핵심 문헌 <b>${total}</b>편</span>`;
+  }
+  function focus(i) {
+    if (view === i) return; const prev = view; view = i;
+    const a = L[i], CX = W / 2, CY = H / 2 + 12, nodes = [], links = [], seen = new Set();
+    nodes.push({ id: 'ax' + i, label: a.ko, tip: a.axis, r: 22, cls: 'sun', big: true, x: CX, y: CY, ax: CX, ay: CY, lo: [0, 40] });
+    const m = a.papers.length;
     a.papers.forEach((p, k) => {
-      const row = k % rows, col = Math.floor(k / rows), cols = Math.ceil((m - row) / rows);
-      const t = ang + (col - (cols - 1) / 2) * step + (row === 1 ? step / 2 : 0) * (cols < per ? 0 : 1) * 0, rr = 42 + row * 17;
-      const px = Math.max(10, Math.min(W - 10, x + Math.cos(t) * rr)), py = Math.max(10, Math.min(H - 34, y + Math.sin(t) * rr));
-      nodes.push({ id: p.id, tip: p.id + (p.about ? ' — ' + p.about : ''), r: p.talk ? 7 : 5.5, cls: 'alt' + (p.talk ? ' talk' : ''), axis: i, x: px, y: py, ax: px, ay: py });
-      links.push(['ax' + i, p.id, Math.hypot(px - x, py - y), 'spoke']);
+      const t = -Math.PI / 2 + k / m * Math.PI * 2, c = Math.cos(t), sn = Math.sin(t), x = CX + c * (NARROW ? 85 : 100), y = CY + sn * 160;
+      const side = Math.abs(c) > .25;
+      nodes.push({ id: p.id, label: short(p.id), sm: true, tip: p.id + (p.about ? ' — ' + p.about : ''), r: p.talk ? 8 : 6.5, cls: 'alt' + (p.talk ? ' talk' : ''), x, y, ax: x, ay: y,
+        ...(side ? { la: c > 0 ? 'start' : 'end', lo: [c > 0 ? 12 : -12, 0] } : sn < 0 ? { lp: 'top' } : {}) });
+      links.push(['ax' + i, p.id, 0, 'spoke']);
     });
-  });
-  GUTS.litLinks.forEach(([a, b]) => { const A = nodes.find(n => n.id === a), B = nodes.find(n => n.id === b); if (A && B) links.push([a, b, Math.hypot(A.x - B.x, A.y - B.y), 'x']); });
-  const net = Net.mount($('#net-lit'), { nodes, links }, { w: W, h: H, charge: 40, anchor: .14, springBack: true, label: `여섯 축과 핵심 문헌 ${total}편의 관계망`, hint: '굵은 테두리 = 관련 강연 · 점선 = 다른 축과의 관계' });
+    // 다른 다섯 축은 위쪽 띠에 작게 — 이 축 문헌과 이어진 관계가 있으면 점선
+    const others = L.map((o, j) => j).filter(j => j !== i);
+    others.forEach((j, q) => { const x = 60 + q * (W - 120) / (others.length - 1), y = 26;
+      nodes.push({ id: 'ax' + j, label: L[j].ko, sm: true, tip: `${L[j].axis} — 눌러서 이 축으로 이동`, r: 9, cls: 'sun dim', x, y, ax: x, ay: y, fixed: true, nodrag: true }); });
+    GUTS.litLinks.forEach(([pa, pb]) => {
+      const A = axisOf[pa], B = axisOf[pb]; if (A !== i && B !== i) return;
+      if (A === i && B === i) links.push([pa, pb, 0, 'co']);
+      else { const mine = A === i ? pa : pb, other = A === i ? B : A, k = mine + other; if (!seen.has(k)) { seen.add(k); links.push([mine, 'ax' + other, 0, 'x']); } }
+    });
+    const by = Object.fromEntries(nodes.map(n => [n.id, n])); links.forEach(l => { l[2] = Math.hypot(by[l[0]].x - by[l[1]].x, by[l[0]].y - by[l[1]].y); });
+    if (net) net.destroy();
+    net = Net.mount(box, { nodes, links }, { w: W, h: H, charge: 30, anchor: .16, springBack: true, kMax: NARROW ? 1.3 : 1.8, from: { x: CX, y: CY },
+      label: `${a.ko} 축의 문헌 ${m}편 관계망`, hint: '굵은 테두리 = 관련 강연 · 실선 = 같은 축 관계 · 점선 = 다른 축',
+      onPick: n => { if (n.id.startsWith('ax')) { const j = +n.id.slice(2); if (j !== i) { setAxis(j); } } else open(n.id, true); } });
+    crumb.innerHTML = `<button type="button" data-back>← 여섯 축 전체</button><span><b>${esc(a.ko)}</b> · ${esc(a.axis)} · ${m}편</span>`;
+    if (openId && axisOf[openId] === i) net.select(openId);
+  }
+  crumb.addEventListener('click', e => { if (e.target.closest('[data-back]')) setAxis(''); });
+  function setAxis(v) {
+    axis = v === '' ? '' : String(v); openId = null; syncPills(); drawSide();
+    if (axis === '') { const c = view >= 0 ? hexPos(view) : null; overview(c ? { x: c.x, y: c.y } : null); } else focus(+axis);
+  }
 
   const side = $('#lit-side');
   let axis = '', openId = null;
@@ -50,14 +83,15 @@
           </div>` : ''}</li>`;
       }).join('')}</ul>`).join('');
   }
-  function open(id) {
+  function open(id, fromNet) {
     openId = openId === id ? null : id;
-    const p = nodes.find(n => n.id === id);
-    if (p && axis !== '' && +axis !== p.axis) { axis = ''; syncPills(); }
-    drawSide(); net.select(openId);
+    const ai = axisOf[id];
+    if (openId && ai != null && view !== ai) { axis = String(ai); syncPills(); focus(ai); }
+    drawSide(); if (view >= 0) net.select(openId);
+    if (fromNet) return;
     const on = side.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-  function pickAxis(i) { axis = axis === String(i) ? '' : String(i); openId = null; syncPills(); drawSide(); net.select(axis === '' ? null : 'ax' + axis); }
+  function pickAxis(i) { setAxis(axis === String(i) ? '' : i); }
   function syncPills() { $$('[data-ax]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ax === axis)); }
   side.addEventListener('click', e => {
     const t = e.target.closest('[data-talk]'); if (t) { e.preventDefault(); showTalk(+t.dataset.talk); return; }
@@ -66,9 +100,9 @@
   $('#axis-pills').innerHTML = `<button type="button" class="pill" data-ax="" aria-pressed="true">전체 ${total}</button>` + L.map((a, i) => `<button type="button" class="pill" data-ax="${i}" aria-pressed="false">${esc(a.ko)} ${a.papers.length}</button>`).join('');
   $('#axis-pills').addEventListener('click', e => {
     const b = e.target.closest('[data-ax]'); if (!b) return;
-    if (b.dataset.ax === '') { axis = ''; openId = null; syncPills(); drawSide(); net.select(null); } else pickAxis(b.dataset.ax);
+    if (b.dataset.ax === '') setAxis(''); else pickAxis(b.dataset.ax);
   });
-  drawSide();
+  drawSide(); overview(null);
 
   /* ---------- 강연 라이브러리: 36편 모두 요약 + 유튜브 링크 (썸네일 대신 아이콘) ---------- */
   const order = T.map((t, i) => i).sort((a, b) => (T[b].ev !== '방법론 강의') - (T[a].ev !== '방법론 강의') || T[b].yr - T[a].yr);

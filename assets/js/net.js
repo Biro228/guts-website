@@ -15,11 +15,12 @@
      hint      그림 아래 작은 안내 문구
      anchor    자리(ax,ay)로 돌아가는 힘(기본 .02) — 크게 하면 정돈된 배치가 유지됨
      kMax      좁은 화면에서 이름표를 키우는 최대 배율(기본 1.8)
+     from      {x,y} — 노드가 이 점에서 퍼져 나오며 자리를 잡음(다시 그릴 때 확대 효과)
      springBack 끌어 놓은 노드가 원래 자리로 돌아감(기본 false: 놓은 자리에 머묾)
-   노드 la:'start'|'end' 이름표 정렬, lo:[dx,dy] 이면 이름표를 노드 중심에서 그만큼 옮겨 씀, lp:'top' 이면 이름표를 노드 위에 씀 / 선은 [a,b,길이,class] 로 class를 줄 수 있음
+   노드 sm:true 작은 이름표, la:'start'|'end' 이름표 정렬, lo:[dx,dy] 이면 이름표를 노드 중심에서 그만큼 옮겨 씀, lp:'top' 이면 이름표를 노드 위에 씀 / 선은 [a,b,길이,class] 로 class를 줄 수 있음
    반환값(net)
      net.highlight(id|null)  net.select(id|null)  net.showUpTo(step)
-     net.setGroups(fn)       net.reheat()
+     net.setGroups(fn)       net.reheat()   net.destroy() (같은 상자에 다시 그리기 전에)
    마우스·손가락: 노드를 잡고 끌어 옮길 수 있고(놓으면 그 자리에서 다시 자리를 잡음),
    노드끼리는 서로 밀어내 겹치지 않으며, 올리면(또는 누르면) 연결된 관계만 강조됩니다.
    포인터가 가까이 와도 노드가 피하지 않습니다.
@@ -42,7 +43,7 @@
     // 좁은 화면에서 그림이 줄어들면 이름표도 같이 작아져 읽을 수 없게 된다 → 글자만 거꾸로 키운다(최대 1.8배)
     let k = 1;
     const fit = () => { const bw = box.clientWidth; if (!bw) return; const nk = Math.min(opt.kMax || 1.8, Math.max(1, W / bw)); if (Math.abs(nk - k) > .01) { k = nk; svg.style.setProperty('--k', k.toFixed(3)); if (typeof render === 'function') render(); } };
-    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(fit) : null; if (ro) ro.observe(box);
     const gL = el('g', {}, svg), gN = el('g', {}, svg), gT = el('g', {}, svg);
     const tip = document.createElement('div'); tip.className = 'net-tip'; box.appendChild(tip);
     if (opt.hint) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = opt.hint; box.appendChild(h); }
@@ -60,7 +61,7 @@
       n.el = el('circle', { r: n.r, class: 'n ' + (n.cls || '') }, gN);
       n.el.dataset.id = n.id;
       if (n.label && opt.labels) {
-        n.tx = el('text', { 'text-anchor': n.la || 'middle', class: n.big ? 'big' : '' }, gT);
+        n.tx = el('text', { 'text-anchor': n.la || 'middle', class: n.big ? 'big' : n.sm ? 'sm' : '' }, gT);
         n.tx.textContent = n.label;
       }
     });
@@ -104,7 +105,7 @@
     function declutter() {
       const kept = [];
       nodes.filter(n => n.tx && n.on).sort((a, b) => (b.big ? 1 : 0) - (a.big ? 1 : 0)).forEach(n => {
-        const fs = (n.big ? 16 : 14) * k, w = [...n.label].reduce((t, c) => t + (/[가-힣]/.test(c) ? 1 : .54), 0) * fs, y = ly(n);
+        const fs = (n.big ? 16 : n.sm ? 12 : 14) * k, w = [...n.label].reduce((t, c) => t + (/[가-힣]/.test(c) ? 1 : .54), 0) * fs, y = ly(n);
         const cx = lx(n), l0 = n.la === 'start' ? cx : n.la === 'end' ? cx - w : cx - w / 2, r = { l: l0, r: l0 + w, t: y - fs, b: y + fs * .25 };
         const hit = kept.some(o => r.l < o.r && o.l < r.r && r.t < o.b && o.t < r.b);
         n.tx.style.display = hit ? 'none' : '';
@@ -129,8 +130,11 @@
     function loop() { const m = tick(); render(); const idle = !drag && m < .03; raf = visible && !idle ? requestAnimationFrame(loop) : 0; }
     function start() { if (!raf && !REDUCE) raf = requestAnimationFrame(loop); }
     // 처음부터 자리 잡은 그림을 보여 준다(마운트 때 노드가 튀어 흩어지는 움직임 없음)
-    for (let i = 0; i < 260; i++) tick();
+    // opt.from:{x,y} 이면 모든 노드가 그 점에서 퍼져 나오며 자리를 잡는다(확대해 들어가는 느낌)
+    if (opt.from && !REDUCE) { nodes.forEach(n => { if (n.fx == null) { n.x = opt.from.x + (rand() - .5) * 4; n.y = opt.from.y + (rand() - .5) * 4; } }); alpha = .6; visible = true; }
+    else for (let i = 0; i < 260; i++) tick();
     render();
+    if (opt.from && !REDUCE) start();
 
     const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
     io.observe(box);
@@ -192,6 +196,7 @@
     const api = {
       svg, nodes, byId, links,
       highlight(id) { highlight(id); },
+      destroy() { cancelAnimationFrame(raf); raf = 0; visible = false; io.disconnect(); if (ro) ro.disconnect(); svg.remove(); tip.remove(); box.querySelectorAll('.hint').forEach(h => h.remove()); },
       select(id) { locked = id; highlight(id); },
       reheat(a) { alpha = a || .8; start(); },
       showUpTo(step, still) { // still: 자리 잡힌 위치 그대로 켜고 끄기만(물리 계산 없음 — 스크롤 연동용)

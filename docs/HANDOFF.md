@@ -18,11 +18,18 @@
   - 노드 이름표 위치: `lo:[dx,dy]`, `la:'start'|'end'`, `lp:'top'`.
   - mount 옵션: `anchor`(제자리 힘), `springBack`(놓으면 제자리), `kMax`(모바일 글자 확대 상한).
   - 이름표 폭 추정치는 라틴 문자 .54em, 한글 1em.
-- 문헌 지도(kb.js):
-  - 여섯 축을 육각형 꼭짓점에 두고, 문헌은 바깥쪽 부채꼴(9편 이상이면 3줄)로 펼침.
-  - 축 이름은 한국어 짧은 이름(a.ko)으로 가운데 쪽에 씀. 상자 폭이 520px 미만이면 위·아래에 씀(마운트 때 한 번 판정).
-  - 축끼리 잇는 선은 없앰. litLinks는 옅은 점선이고, 노드에 올리면 실선으로 강조됨.
-- People 관계망: 동심원 배치. 가운데 PI, 안쪽 고리 멤버 16, 바깥 고리 협력 연구자 13(성만 표시). `kMax: 1.45`.
+- 문헌 지도(kb.js, 2026-12-27 개편):
+  - 처음 화면: 여섯 축만 보임. 노드 크기 = 문헌 수, 선 = 축 사이 litLinks 수(2개 이상이면 굵게).
+  - 축을 누르면(또는 위 축 버튼) 그 축으로 확대해 들어감: 가운데 축, 둘레에 문헌, 같은 축 안의 관계는 해바라기 실선.
+  - 다른 다섯 축은 위쪽 띠에 작게 있고, 이 축 문헌과 이어진 관계는 점선. 누르면 그 축으로 이동.
+  - 그림 위 `.lit-crumb`의 "← 여섯 축 전체"로 돌아감. 다시 그릴 때는 `net.destroy()` 후 `Net.mount(..., {from:{x,y}})`로 퍼져 나오는 효과를 줌.
+- People 관계망: 멤버 노드는 뺌. Dr. Jingu Kim과 국제 협력 연구자 13명만 둠.
+  - 가운데서의 거리(3겹)는 노션 People의 Dr.Jingu Kim, GUTS Networks, Collaboration 페이지 기준.
+    - 1겹: 공저·추천인 (Cillessen, Sijtsema, Caravita, Salmivalli, Garandeau)
+    - 2겹: Radboud·Turku 연구 그룹 동료 (Lansu, van den Berg, Rambaran, Malamut)
+    - 3겹: 그 밖의 네트워크 (Klimstra, DeLay, Mainhard, Tolmatcheff)
+  - 연구자끼리의 선: 실선 = 공동 연구(공저·NLS), 점선 = 같은 기관. 표는 people.js 안의 `P`와 `E`.
+  - Mainhard 소속은 노션 두 곳이 다름(Leiden / Utrecht). 최신 페이지(GUTS Networks)에 따라 Leiden으로 씀. Tolmatcheff 소속은 노션에 없어 비워 둠.
 - 움직이는 아이콘 21종:
   - 추가한 11종: chat, calendar, school, lock, sun, check, bulb, globe, heart, pencil, gear.
   - 배치는 모두 28곳. 위치는 `grep data-anim *.html`로 확인.
