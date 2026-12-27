@@ -11,6 +11,22 @@
 - 챗봇(Ask GUTS)은 겉모습만 있음.
 - 디자인은 설치한 스킬·플러그인으로 하고, "클로드 티"가 나지 않게.
 
+## 정돈된 관계도·For Members·아이콘 추가 (2026-12-27, 40c1041 · 배포 0f6a5ab)
+- 헤더 버튼과 members 페이지 제목은 "For Members" (`GUTS.site.members.label`).
+- net.js 새 옵션:
+  - 선 `[a,b,길이,class]` (class 예: spoke, x, ring, tie).
+  - 노드 이름표 위치: `lo:[dx,dy]`, `la:'start'|'end'`, `lp:'top'`.
+  - mount 옵션: `anchor`(제자리 힘), `springBack`(놓으면 제자리), `kMax`(모바일 글자 확대 상한).
+  - 이름표 폭 추정치는 라틴 문자 .54em, 한글 1em.
+- 문헌 지도(kb.js):
+  - 여섯 축을 육각형 꼭짓점에 두고, 문헌은 바깥쪽 부채꼴(9편 이상이면 3줄)로 펼침.
+  - 축 이름은 한국어 짧은 이름(a.ko)으로 가운데 쪽에 씀. 상자 폭이 520px 미만이면 위·아래에 씀(마운트 때 한 번 판정).
+  - 축끼리 잇는 선은 없앰. litLinks는 옅은 점선이고, 노드에 올리면 실선으로 강조됨.
+- People 관계망: 동심원 배치. 가운데 PI, 안쪽 고리 멤버 16, 바깥 고리 협력 연구자 13(성만 표시). `kMax: 1.45`.
+- 움직이는 아이콘 21종:
+  - 추가한 11종: chat, calendar, school, lock, sun, check, bulb, globe, heart, pencil, gear.
+  - 배치는 모두 28곳. 위치는 `grep data-anim *.html`로 확인.
+
 ## 관계망·팝업·움직이는 아이콘 (2026-12-27, 84c3152 · 배포 0d218b9)
 - net.js:
   - 포인터를 피하던 힘을 없앰.
@@ -53,7 +69,7 @@
 - 11개 페이지가 모두 있음: index, about, people, guts, internship, research, cases, kb, news, members, en.
 - 7단계 리디자인 계획을 모두 마쳤음. 기록은 `docs/redesign/01~07*.md`와 `DESIGN.md`에 있음.
 - 마지막 작업 커밋: d3d62c4 (아이콘·로고 그림). 그 앞 c2c98c2 (지식 베이스·사례연구 내용), 52d7b0d (library.js 데이터).
-- 배포: guts-homepage `0d218b9`, 실서버 반영을 확인했음.
+- 배포: guts-homepage `0f6a5ab`, 실서버 반영을 확인했음.
 - **모바일 글자 보완 (54a1ff8)**
   - net.js가 좁은 화면에서 관계망 이름표를 최대 1.8배까지 키움 (CSS 변수 `--k`).
   - 겹치는 이름표는 숨김 (`declutter`, 큰 노드 우선).
