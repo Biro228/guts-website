@@ -22,9 +22,11 @@
   - 처음 화면: 여섯 축만 보임. 노드 크기 = 문헌 수, 선 = 축 사이 litLinks 수(2개 이상이면 굵게).
   - 축을 누르면(또는 위 축 버튼) 그 축으로 확대해 들어감: 가운데 축, 둘레에 문헌, 같은 축 안의 관계는 해바라기 실선.
   - 다른 다섯 축은 위쪽 띠에 작게 있고, 이 축 문헌과 이어진 관계는 점선. 누르면 그 축으로 이동.
-  - 그림 위 `.lit-crumb`의 "← 여섯 축 전체"로 돌아감. 다시 그릴 때는 `net.destroy()` 후 `Net.mount(..., {from:{x,y}})`로 퍼져 나오는 효과를 줌.
+  - 되돌아가기는 가운데 축을 다시 누르기(또는 "전체" 버튼). 되돌아가기 버튼은 없앰.
+  - 전환은 `swap()`이 맡음. 이전 그림을 복제해 그 축 자리를 중심으로 확대(들어갈 때)하거나 축소(나올 때)하며 사라지게 하고, 새 그림은 반대 방향으로 들어오게 함(WAAPI 560ms, 동작 줄이기 설정이면 전환 없음).
+  - 배치는 `jit(id, 폭)`으로 이름마다 고정된 작은 흔들림을 줘서 너무 가지런하지 않게 함.
 - People 관계망: 멤버 노드는 뺌. Dr. Jingu Kim과 국제 협력 연구자 13명만 둠.
-  - 가운데서의 거리(3겹)는 노션 People의 Dr.Jingu Kim, GUTS Networks, Collaboration 페이지 기준.
+  - 13명을 둘레에 같은 간격(ORDER 순서)으로 놓아 이웃 노드 사이 거리를 고르게 함. 가운데서의 거리(3겹)는 노션 People의 Dr.Jingu Kim, GUTS Networks, Collaboration 페이지 기준.
     - 1겹: 공저·추천인 (Cillessen, Sijtsema, Caravita, Salmivalli, Garandeau)
     - 2겹: Radboud·Turku 연구 그룹 동료 (Lansu, van den Berg, Rambaran, Malamut)
     - 3겹: 그 밖의 네트워크 (Klimstra, DeLay, Mainhard, Tolmatcheff)

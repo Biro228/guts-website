@@ -8,13 +8,15 @@
        1겹: 공저 논문 또는 추천인   2겹: 머물렀던 연구 그룹(Radboud·Turku)의 동료   3겹: 그 밖의 네트워크
      연구자끼리의 선: 실선 = 공동 연구(공저·NLS), 점선 = 같은 기관 */
   {
-    const W = 600, H = 470, CX = 300, CY = 240, R = [[128, 92], [212, 150], [268, 200]];
-    const P = { // 이름: [겹, 각도(도, 0=오른쪽, 시계 방향), 소속, 관계]
+    const W = 600, H = 470, CX = 300, CY = 240, R = [[140, 100], [192, 138], [244, 176]];
+    // 둘레를 13등분해 같은 간격으로 놓고(무리끼리는 이웃하게), 거리는 겹으로만 차이를 둔다
+    const ORDER = ['Chloé Tolmatcheff', 'Tessa Lansu', 'Toon Cillessen', 'Yvonne van den Berg', 'Ashwin Rambaran', 'Jelle Sijtsema', 'Simona Caravita', 'Christina Salmivalli', 'Claire Garandeau', 'Sarah Malamut', 'Theo Klimstra', 'Dawn DeLay', 'Tim Mainhard'];
+    const P = { // 이름: [겹, (안 씀), 소속, 관계] — 각도는 ORDER 순서로 정함
       'Toon Cillessen': [0, 0, 'Radboud University', '공저 2편 · 추천인'],
       'Jelle Sijtsema': [0, 62, 'Tilburg University · University of Groningen', '공저 · 추천인'],
       'Simona Caravita': [0, 122, 'University of Stavanger', '공저 · 추천인'],
       'Christina Salmivalli': [0, 165, 'University of Turku', '추천인 · Turku INVEST 펠로십'],
-      'Claire Garandeau': [0, 212, 'University of Turku', '추천인', 'top'],
+      'Claire Garandeau': [0, 212, 'University of Turku', '추천인'],
       'Tessa Lansu': [1, -24, 'Radboud University', 'Radboud 또래관계 연구실'],
       'Yvonne van den Berg': [1, 14, 'Radboud University', 'Radboud 또래관계 연구실'],
       'Ashwin Rambaran': [1, 42, 'Radboud University', 'Radboud 또래관계 연구실'],
@@ -34,10 +36,10 @@
     const nodes = [{ id: 'pi', label: 'Dr. Jingu Kim', r: 16, cls: 'sun', big: true, x: CX, y: CY, ax: CX, ay: CY, tip: 'Dr. Jingu Kim · 부산교육대학교', lo: [0, 36] }], links = [];
     C.forEach(n => {
       const d = P[n]; if (!d) return;
-      const [tier, deg, aff, rel, pos] = d, a = deg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), x = CX + c * R[tier][0], y = CY + sn * R[tier][1];
+      const [tier, , aff, rel] = d, pos = '', a = (-76 + ORDER.indexOf(n) * 360 / ORDER.length) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), x = CX + c * R[tier][0], y = CY + sn * R[tier][1];
       nodes.push({ id: n, label: short(n), r: [10, 8, 6.5][tier], cls: tier ? 'alt' : 'alt talk', x, y, ax: x, ay: y,
         tip: `${n}${aff ? ' · ' + aff : ''} — ${rel}`,
-        ...(pos === 'top' ? { lp: 'top' } : Math.abs(c) > .45 ? { la: c > 0 ? 'start' : 'end', lo: [c > 0 ? 15 : -15, 0] } : sn < 0 ? { lp: 'top' } : {}) });
+        ...(pos === 'top' ? { lp: 'top' } : Math.abs(c) > .4 ? { la: c > 0 ? 'start' : 'end', lo: [c > 0 ? 15 : -15, 0] } : sn < 0 ? { lp: 'top' } : {}) });
       links.push(['pi', n, 0, 'k' + (tier + 1)]);
     });
     E.forEach(([a, b, t]) => links.push([a, b, 0, t]));

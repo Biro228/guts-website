@@ -22,14 +22,33 @@
   const short = id => { const m = id.match(/^(.*?)\s*\((\d{4})/); if (!m) return id; const au = m[1].includes(',') || (NARROW && m[1].includes('&')) ? m[1].split(/,| &/)[0] + ' et al.' : m[1]; return au + ' ' + m[2]; };
   const crumb = document.createElement('div'); crumb.className = 'lit-crumb'; box.closest('.lit').before(crumb);
   let net = null, view = -1;
-  const hexPos = i => { const ang = -Math.PI / 2 + i / L.length * Math.PI * 2; return { ang, x: W / 2 + Math.cos(ang) * 190, y: H / 2 - 14 + Math.sin(ang) * 150 }; };
-  function overview(from) {
+  // 너무 가지런하지 않게: 이름마다 정해진 작은 흔들림(새로고침해도 같은 자리)
+  const jit = (id, amp) => { let h = 2166136261; for (const c of String(id)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) / 4294967296 - .5) * 2 * amp; };
+  const hexPos = i => { const ang = -Math.PI / 2 + i / L.length * Math.PI * 2 + jit('a' + i, .13), rr = 1 + jit('r' + i, .09); return { ang, x: W / 2 + Math.cos(ang) * 190 * rr, y: H / 2 - 14 + Math.sin(ang) * 150 * rr }; };
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 확대·축소 전환: 이전 그림은 origin을 향해 커지며(또는 작아지며) 사라지고, 새 그림은 반대로 들어온다
+  function swap(build, origin, dir) {
+    const old = net && !REDUCE ? net.svg.cloneNode(true) : null;
+    build();
+    if (!old) return;
+    const o = `${origin.x / W * 100}% ${origin.y / H * 100}%`, big = 'scale(2.8)', small = 'scale(.36)', t = { duration: 560, easing: 'cubic-bezier(.22,.7,.2,1)' };
+    old.setAttribute('aria-hidden', 'true'); old.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-origin:${o}`;
+    box.appendChild(old); box.style.overflow = 'hidden'; net.svg.style.transformOrigin = o;
+    old.animate([{ transform: 'none', opacity: 1 }, { transform: dir === 'in' ? big : small, opacity: 0 }], t).onfinish = () => { old.remove(); box.style.overflow = ''; };
+    net.svg.animate([{ transform: dir === 'in' ? small : big, opacity: 0 }, { transform: 'none', opacity: 1 }], t);
+  }
+  function goAxis(j) { // 지금 그림에서 그 축이 있는 자리를 중심으로 확대
+    if (view === j) return;
+    const n = net && net.byId['ax' + j], c = n ? { x: n.x, y: n.y } : { x: W / 2, y: H / 2 };
+    swap(() => focus(j), c, 'in');
+  }
+  function overview() {
     view = -1; if (net) net.destroy();
     const nodes = L.map((a, i) => { const { ang, x, y } = hexPos(i), up = Math.sin(ang) < -.3;
       return { id: 'ax' + i, label: `${a.ko} ${a.papers.length}`, tip: `${a.axis} — 눌러서 이 축의 문헌 ${a.papers.length}편 보기`, r: 16 + a.papers.length * 1.1, cls: 'sun', big: true, x, y, ax: x, ay: y, lp: up ? 'top' : undefined, nodrag: false }; });
     const cnt = {}; GUTS.litLinks.forEach(([a, b]) => { const A = axisOf[a], B = axisOf[b]; if (A == null || B == null || A === B) return; const k = Math.min(A, B) + '-' + Math.max(A, B); cnt[k] = (cnt[k] || 0) + 1; });
     const links = Object.entries(cnt).map(([k, c]) => { const [a, b] = k.split('-'); return ['ax' + a, 'ax' + b, Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y), 'ax' + (c > 1 ? ' w2' : '')]; });
-    net = Net.mount(box, { nodes, links }, { w: W, h: H, charge: 60, anchor: .14, springBack: true, lock: false, from, kMax: 1.35, label: `문헌 지도: 여섯 축과 축 사이의 관계`, hint: '축을 누르면 그 축으로 들어갑니다 · 선 = 축 사이 문헌 관계', onPick: n => setAxis(+n.id.slice(2)) });
+    net = Net.mount(box, { nodes, links }, { w: W, h: H, charge: 60, anchor: .14, springBack: true, lock: false, kMax: 1.35, label: `문헌 지도: 여섯 축과 축 사이의 관계`, hint: '축을 누르면 그 축으로 확대 · 선 = 축 사이 문헌 관계', onPick: n => setAxis(+n.id.slice(2)) });
     crumb.innerHTML = `<span>여섯 축 · 핵심 문헌 <b>${total}</b>편</span>`;
   }
   function focus(i) {
@@ -38,7 +57,7 @@
     nodes.push({ id: 'ax' + i, label: a.ko, tip: a.axis, r: 22, cls: 'sun', big: true, x: CX, y: CY, ax: CX, ay: CY, lo: [0, 40] });
     const m = a.papers.length;
     a.papers.forEach((p, k) => {
-      const t = -Math.PI / 2 + k / m * Math.PI * 2, c = Math.cos(t), sn = Math.sin(t), x = CX + c * (NARROW ? 85 : 100), y = CY + sn * 160;
+      const t = -Math.PI / 2 + k / m * Math.PI * 2 + jit(p.id, .09), c = Math.cos(t), sn = Math.sin(t), rr = 1 + jit(p.id + 'r', .13), x = CX + c * (NARROW ? 85 : 100) * rr, y = CY + sn * 160 * rr;
       const side = Math.abs(c) > .25;
       nodes.push({ id: p.id, label: short(p.id), sm: true, tip: p.id + (p.about ? ' — ' + p.about : ''), r: p.talk ? 8 : 6.5, cls: 'alt' + (p.talk ? ' talk' : ''), x, y, ax: x, ay: y,
         ...(side ? { la: c > 0 ? 'start' : 'end', lo: [c > 0 ? 12 : -12, 0] } : sn < 0 ? { lp: 'top' } : {}) });
@@ -46,7 +65,7 @@
     });
     // 다른 다섯 축은 위쪽 띠에 작게 — 이 축 문헌과 이어진 관계가 있으면 점선
     const others = L.map((o, j) => j).filter(j => j !== i);
-    others.forEach((j, q) => { const x = 60 + q * (W - 120) / (others.length - 1), y = 26;
+    others.forEach((j, q) => { const x = 60 + q * (W - 120) / (others.length - 1) + jit('b' + j, 14), y = 26 + jit('c' + j, 6);
       nodes.push({ id: 'ax' + j, label: L[j].ko, sm: true, tip: `${L[j].axis} — 눌러서 이 축으로 이동`, r: 9, cls: 'sun dim', x, y, ax: x, ay: y, fixed: true, nodrag: true }); });
     GUTS.litLinks.forEach(([pa, pb]) => {
       const A = axisOf[pa], B = axisOf[pb]; if (A !== i && B !== i) return;
@@ -55,16 +74,15 @@
     });
     const by = Object.fromEntries(nodes.map(n => [n.id, n])); links.forEach(l => { l[2] = Math.hypot(by[l[0]].x - by[l[1]].x, by[l[0]].y - by[l[1]].y); });
     if (net) net.destroy();
-    net = Net.mount(box, { nodes, links }, { w: W, h: H, charge: 30, anchor: .16, springBack: true, kMax: NARROW ? 1.3 : 1.8, from: { x: CX, y: CY },
-      label: `${a.ko} 축의 문헌 ${m}편 관계망`, hint: '굵은 테두리 = 관련 강연 · 실선 = 같은 축 관계 · 점선 = 다른 축',
-      onPick: n => { if (n.id.startsWith('ax')) { const j = +n.id.slice(2); if (j !== i) { setAxis(j); } } else open(n.id, true); } });
-    crumb.innerHTML = `<button type="button" data-back>← 여섯 축 전체</button><span><b>${esc(a.ko)}</b> · ${esc(a.axis)} · ${m}편</span>`;
+    net = Net.mount(box, { nodes, links }, { w: W, h: H, charge: 30, anchor: .16, springBack: true, kMax: NARROW ? 1.3 : 1.8,
+      label: `${a.ko} 축의 문헌 ${m}편 관계망`, hint: '가운데 축을 다시 누르면 축소 · 실선 = 같은 축 관계 · 점선 = 다른 축',
+      onPick: n => { if (n.id.startsWith('ax')) { const j = +n.id.slice(2); if (j !== i) setAxis(j); else setAxis(''); } else open(n.id, true); } });
+    crumb.innerHTML = `<span><b>${esc(a.ko)}</b> · ${esc(a.axis)} · ${m}편 — 가운데 축을 다시 누르면 여섯 축으로 돌아갑니다</span>`;
     if (openId && axisOf[openId] === i) net.select(openId);
   }
-  crumb.addEventListener('click', e => { if (e.target.closest('[data-back]')) setAxis(''); });
   function setAxis(v) {
     axis = v === '' ? '' : String(v); openId = null; syncPills(); drawSide();
-    if (axis === '') { const c = view >= 0 ? hexPos(view) : null; overview(c ? { x: c.x, y: c.y } : null); } else focus(+axis);
+    if (axis === '') { if (view >= 0) { const c = hexPos(view); swap(overview, c, 'out'); } else overview(); } else goAxis(+axis);
   }
 
   const side = $('#lit-side');
@@ -86,7 +104,7 @@
   function open(id, fromNet) {
     openId = openId === id ? null : id;
     const ai = axisOf[id];
-    if (openId && ai != null && view !== ai) { axis = String(ai); syncPills(); focus(ai); }
+    if (openId && ai != null && view !== ai) { axis = String(ai); syncPills(); goAxis(ai); }
     drawSide(); if (view >= 0) net.select(openId);
     if (fromNet) return;
     const on = side.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -102,7 +120,7 @@
     const b = e.target.closest('[data-ax]'); if (!b) return;
     if (b.dataset.ax === '') setAxis(''); else pickAxis(b.dataset.ax);
   });
-  drawSide(); overview(null);
+  drawSide(); overview();
 
   /* ---------- 강연 라이브러리: 36편 모두 요약 + 유튜브 링크 (썸네일 대신 아이콘) ---------- */
   const order = T.map((t, i) => i).sort((a, b) => (T[b].ev !== '방법론 강의') - (T[a].ev !== '방법론 강의') || T[b].yr - T[a].yr);
