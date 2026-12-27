@@ -13,6 +13,10 @@
      onPick    노드를 눌렀을 때 실행할 함수(node)
      lock      누른 노드의 강조를 유지(다시 누르면 해제, 기본 true)
      hint      그림 아래 작은 안내 문구
+     anchor    자리(ax,ay)로 돌아가는 힘(기본 .02) — 크게 하면 정돈된 배치가 유지됨
+     kMax      좁은 화면에서 이름표를 키우는 최대 배율(기본 1.8)
+     springBack 끌어 놓은 노드가 원래 자리로 돌아감(기본 false: 놓은 자리에 머묾)
+   노드 la:'start'|'end' 이름표 정렬, lo:[dx,dy] 이면 이름표를 노드 중심에서 그만큼 옮겨 씀, lp:'top' 이면 이름표를 노드 위에 씀 / 선은 [a,b,길이,class] 로 class를 줄 수 있음
    반환값(net)
      net.highlight(id|null)  net.select(id|null)  net.showUpTo(step)
      net.setGroups(fn)       net.reheat()
@@ -37,7 +41,7 @@
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'net', role: 'img', 'aria-label': opt.label || '관계망 그림' }, box);
     // 좁은 화면에서 그림이 줄어들면 이름표도 같이 작아져 읽을 수 없게 된다 → 글자만 거꾸로 키운다(최대 1.8배)
     let k = 1;
-    const fit = () => { const bw = box.clientWidth; if (!bw) return; const nk = Math.min(1.8, Math.max(1, W / bw)); if (Math.abs(nk - k) > .01) { k = nk; svg.style.setProperty('--k', k.toFixed(3)); if (typeof render === 'function') render(); } };
+    const fit = () => { const bw = box.clientWidth; if (!bw) return; const nk = Math.min(opt.kMax || 1.8, Math.max(1, W / bw)); if (Math.abs(nk - k) > .01) { k = nk; svg.style.setProperty('--k', k.toFixed(3)); if (typeof render === 'function') render(); } };
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
     const gL = el('g', {}, svg), gN = el('g', {}, svg), gT = el('g', {}, svg);
     const tip = document.createElement('div'); tip.className = 'net-tip'; box.appendChild(tip);
@@ -48,15 +52,15 @@
       y: n.y ?? H / 2 + (rand() - .5) * H * .6, vx: 0, vy: 0, r: 7, on: true
     }, n));
     const byId = {}; nodes.forEach(n => { byId[n.id] = n; n.nb = new Set(); if (n.fixed) { n.fx = n.x; n.fy = n.y; } });
-    const links = graph.links.filter(([a, b]) => byId[a] && byId[b]).map(([a, b, len]) => {
+    const links = graph.links.filter(([a, b]) => byId[a] && byId[b]).map(([a, b, len, cls]) => {
       const s = byId[a], t = byId[b]; s.nb.add(t.id); t.nb.add(s.id);
-      return { s, t, len: len || opt.dist, el: el('line', {}, gL) };
+      return { s, t, len: len || opt.dist, el: el('line', cls ? { class: cls } : {}, gL) };
     });
     nodes.forEach(n => {
       n.el = el('circle', { r: n.r, class: 'n ' + (n.cls || '') }, gN);
       n.el.dataset.id = n.id;
       if (n.label && opt.labels) {
-        n.tx = el('text', { 'text-anchor': 'middle', class: n.big ? 'big' : '' }, gT);
+        n.tx = el('text', { 'text-anchor': n.la || 'middle', class: n.big ? 'big' : '' }, gT);
         n.tx.textContent = n.label;
       }
     });
@@ -85,7 +89,7 @@
         l.s.vx += dx * k; l.s.vy += dy * k; l.t.vx -= dx * k; l.t.vy -= dy * k;
       });
       live.forEach(n => {
-        if (n.ax != null) { n.vx += (n.ax - n.x) * .02; n.vy += (n.ay - n.y) * .02; }
+        if (n.ax != null) { const ka = n === drag ? 0 : (opt.anchor || .02); n.vx += (n.ax - n.x) * ka; n.vy += (n.ay - n.y) * ka; }
         else { n.vx += (W / 2 - n.x) * .004 * alpha; n.vy += (H / 2 - n.y) * .004 * alpha; }
         if (opt.drift && !REDUCE) { n.vx += (rand() - .5) * .18; n.vy += (rand() - .5) * .18; }
         if (n.fx != null && n !== drag) { n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; return; }
@@ -100,13 +104,15 @@
     function declutter() {
       const kept = [];
       nodes.filter(n => n.tx && n.on).sort((a, b) => (b.big ? 1 : 0) - (a.big ? 1 : 0)).forEach(n => {
-        const fs = (n.big ? 16 : 14) * k, w = [...n.label].reduce((t, c) => t + (/[가-힣]/.test(c) ? 1 : .58), 0) * fs, y = n.y + n.r + 16 * k;
-        const r = { l: n.x - w / 2, r: n.x + w / 2, t: y - fs, b: y + fs * .25 };
+        const fs = (n.big ? 16 : 14) * k, w = [...n.label].reduce((t, c) => t + (/[가-힣]/.test(c) ? 1 : .54), 0) * fs, y = ly(n);
+        const cx = lx(n), l0 = n.la === 'start' ? cx : n.la === 'end' ? cx - w : cx - w / 2, r = { l: l0, r: l0 + w, t: y - fs, b: y + fs * .25 };
         const hit = kept.some(o => r.l < o.r && o.l < r.r && r.t < o.b && o.t < r.b);
         n.tx.style.display = hit ? 'none' : '';
         if (!hit) kept.push(r);
       });
     }
+    const ly = n => n.lo ? n.y + n.lo[1] * k + 5 * k : n.lp === 'top' ? n.y - n.r - 7 * k : n.y + n.r + 16 * k;
+    const lx = n => n.lo ? n.x + n.lo[0] * k : n.x;
     function render() {
       links.forEach(l => {
         const show = l.s.on && l.t.on; l.el.style.display = show ? '' : 'none';
@@ -115,7 +121,7 @@
       nodes.forEach(n => {
         n.el.style.display = n.on ? '' : 'none';
         n.el.setAttribute('cx', n.x.toFixed(1)); n.el.setAttribute('cy', n.y.toFixed(1));
-        if (n.tx) { n.tx.style.display = n.on ? '' : 'none'; n.tx.setAttribute('x', n.x.toFixed(1)); n.tx.setAttribute('y', (n.y + n.r + 16 * k).toFixed(1)); }
+        if (n.tx) { n.tx.style.display = n.on ? '' : 'none'; n.tx.setAttribute('x', lx(n).toFixed(1)); n.tx.setAttribute('y', ly(n).toFixed(1)); }
       });
       declutter();
     }
@@ -154,7 +160,7 @@
       if (!drag) return;
       const p = drag.r + 4; drag.x = Math.max(p, Math.min(W - p, ptr.x)); drag.y = Math.max(p, Math.min(H - p, ptr.y));
       if (drag.fx != null) { drag.fx = drag.x; drag.fy = drag.y; }
-      if (drag.ax != null) { drag.ax = drag.x; drag.ay = drag.y; }
+      if (drag.ax != null && !opt.springBack) { drag.ax = drag.x; drag.ay = drag.y; }
       alpha = Math.max(alpha, .5); hideTip();
       if (REDUCE) { for (let i = 0; i < 3; i++) tick(); render(); } else start();
     });

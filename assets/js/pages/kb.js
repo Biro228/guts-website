@@ -14,15 +14,25 @@
   /* ---------- 문헌 지도 ---------- */
   const total = L.reduce((n, a) => n + a.papers.length, 0);
   $('#lit-n').textContent = total; $('#ax-n').textContent = L.length;
-  const W = 600, H = 480, nodes = [], links = [];
+  // 정돈된 배치: 여섯 축을 육각형 꼭짓점에, 각 축의 문헌은 바깥쪽으로 부채꼴(두 줄)로 펼친다.
+  // 축끼리 직접 잇는 선은 없애고, 서로 다른 축 문헌 사이의 관계(litLinks)만 점선으로 그린다.
+  const NARROW = $('#net-lit').clientWidth < 520; // 좁은 화면: 이름표가 커지므로 모두 위·아래에 씀
+  const W = 600, H = 500, CX = W / 2, CY = H / 2 - 6, nodes = [], links = [];
   L.forEach((a, i) => {
-    const ang = -Math.PI / 2 + i / L.length * Math.PI * 2, x = W / 2 + Math.cos(ang) * 175, y = H / 2 + Math.sin(ang) * 165;
-    nodes.push({ id: 'ax' + i, label: a.axis, tip: a.axis + ' · ' + a.ko + ` (${a.papers.length}편)`, r: 16, cls: 'sun', big: true, x, y, ax: x, ay: y });
-    a.papers.forEach(p => { nodes.push({ id: p.id, tip: p.id + (p.about ? ' — ' + p.about : ''), r: p.talk ? 7.5 : 6, cls: 'alt', axis: i, ax: x, ay: y }); links.push(['ax' + i, p.id, 55]); });
-    links.push(['ax' + i, 'ax' + ((i + 1) % L.length), 200]);
+    const ang = -Math.PI / 2 + i / L.length * Math.PI * 2, x = CX + Math.cos(ang) * 172, y = CY + Math.sin(ang) * 148;
+    // 축 이름은 언제나 가운데 쪽(문헌 부채꼴의 반대편)에 쓴다
+    nodes.push({ id: 'ax' + i, label: a.ko, tip: a.ko + ' · ' + a.axis + ` (${a.papers.length}편)`, r: 15, cls: 'sun hub', big: true, x, y, ax: x, ay: y, ...(Math.abs(Math.cos(ang)) < .2 || NARROW ? { lo: [0, (Math.sin(ang) < 0 ? 1 : -1) * 30] } : { la: Math.cos(ang) > 0 ? 'end' : 'start', lo: [-Math.sign(Math.cos(ang)) * 22, 0] }) });
+    const m = a.papers.length, rows = m > 8 ? 3 : 2, per = Math.ceil(m / rows), step = Math.min(24, 120 / Math.max(1, per - 1)) * Math.PI / 180;
+    a.papers.forEach((p, k) => {
+      const row = k % rows, col = Math.floor(k / rows), cols = Math.ceil((m - row) / rows);
+      const t = ang + (col - (cols - 1) / 2) * step + (row === 1 ? step / 2 : 0) * (cols < per ? 0 : 1) * 0, rr = 42 + row * 17;
+      const px = Math.max(10, Math.min(W - 10, x + Math.cos(t) * rr)), py = Math.max(10, Math.min(H - 34, y + Math.sin(t) * rr));
+      nodes.push({ id: p.id, tip: p.id + (p.about ? ' — ' + p.about : ''), r: p.talk ? 7 : 5.5, cls: 'alt' + (p.talk ? ' talk' : ''), axis: i, x: px, y: py, ax: px, ay: py });
+      links.push(['ax' + i, p.id, Math.hypot(px - x, py - y), 'spoke']);
+    });
   });
-  GUTS.litLinks.forEach(([a, b]) => links.push([a, b, 120]));
-  const net = Net.mount($('#net-lit'), { nodes, links }, { w: W, h: H, charge: 330, label: `여섯 축과 핵심 문헌 ${total}편의 관계망`, hint: '해바라기색 = 축 · 흰 노드 = 문헌(조금 큰 노드는 관련 강연 있음)', onPick: n => n.id.startsWith('ax') ? pickAxis(n.id.slice(2)) : open(n.id) });
+  GUTS.litLinks.forEach(([a, b]) => { const A = nodes.find(n => n.id === a), B = nodes.find(n => n.id === b); if (A && B) links.push([a, b, Math.hypot(A.x - B.x, A.y - B.y), 'x']); });
+  const net = Net.mount($('#net-lit'), { nodes, links }, { w: W, h: H, charge: 40, anchor: .14, springBack: true, label: `여섯 축과 핵심 문헌 ${total}편의 관계망`, hint: '굵은 테두리 = 관련 강연 · 점선 = 다른 축과의 관계' });
 
   const side = $('#lit-side');
   let axis = '', openId = null;

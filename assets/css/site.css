@@ -510,3 +510,67 @@ h2 .title-en{font-size:.55em}
   .ai-megaphone .w{opacity:1}
   .ai-mail .letter{transform:translateY(2px)}
 }
+
+/* 정돈된 관계도: 바퀴살(spoke)은 옅게, 다른 축을 잇는 관계(x)는 점선 */
+.net line.spoke{opacity:.28}
+.net line.x{stroke-dasharray:4 4;opacity:.3}
+.navy .net line.x{stroke:var(--s-accent);opacity:.32}
+.net line.x.hot{opacity:1;stroke-dasharray:none}
+.net circle.n.talk{stroke-width:3}
+.net line.ring{opacity:.22}
+.net line.tie{stroke-dasharray:2 5;opacity:.45}
+/* --- 추가 아이콘 --- */
+.ai-svg .dots circle,.ai-svg .sheet,.ai-svg .flag,.ai-svg .shackle,.ai-svg .rays,.ai-svg .glow,.ai-svg .ray,.ai-svg .mer,.ai-svg .beat,.ai-svg .pen,.ai-svg .g1,.ai-svg .g2{transform-box:fill-box}
+/* chat: 입력 중 점 */
+.ai-chat .dots circle{animation:ai-dot 1.3s ease-in-out infinite}
+.ai-chat .dots circle:nth-child(2){animation-delay:.18s}.ai-chat .dots circle:nth-child(3){animation-delay:.36s}
+@keyframes ai-dot{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+/* calendar: 날짜 칸이 넘어가고 체크 */
+.ai-calendar .sheet{transform-origin:50% 0;animation:ai-sheet 3.4s ease-in-out infinite}
+@keyframes ai-sheet{0%,40%{transform:scaleY(1)}50%{transform:scaleY(.05)}60%,100%{transform:scaleY(1)}}
+.ai-calendar .tick{stroke:var(--p-navy-900);stroke-width:2.5;stroke-dasharray:16;stroke-dashoffset:16;animation:ai-tick 3.4s ease-out infinite}
+@keyframes ai-tick{0%,62%{stroke-dashoffset:16}80%,100%{stroke-dashoffset:0}}
+/* school: 깃발 펄럭임 */
+.ai-school .flag{transform-origin:0 50%;animation:ai-flag 1.6s ease-in-out infinite}
+@keyframes ai-flag{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.82) skewY(6deg)}}
+/* lock: 고리가 열렸다 닫힘 */
+.ai-lock .shackle{animation:ai-unlock 3s ease-in-out infinite}
+@keyframes ai-unlock{0%,30%,85%,100%{transform:translateY(0)}45%,70%{transform:translateY(-5px)}}
+/* sun: 햇살이 천천히 돎 */
+.ai-sun .rays{transform-origin:50% 50%;animation:ai-spin 12s linear infinite}
+.ai-sun .core{transform-box:fill-box;transform-origin:50% 50%;animation:ai-pulse 3s ease-in-out infinite}
+@keyframes ai-spin{to{transform:rotate(360deg)}}
+@keyframes ai-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* check: 체크가 차례로 그려짐 */
+.ai-check .ln{opacity:.5}
+.ai-check .ck{stroke:var(--p-sun-800);stroke-width:2.5;stroke-dasharray:12;stroke-dashoffset:12;animation:ai-ck 3.6s ease-out infinite}
+.ai-check .c2{animation-delay:.5s}.ai-check .c3{animation-delay:1s}
+@keyframes ai-ck{0%{stroke-dashoffset:12}18%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:12}}
+/* bulb: 불이 켜짐 */
+.ai-bulb .glow{opacity:0;animation:ai-glow 2.8s ease-in-out infinite}
+.ai-bulb .ray{stroke:var(--s-accent);opacity:0;animation:ai-glow 2.8s ease-in-out infinite}
+@keyframes ai-glow{0%,20%{opacity:0}45%,80%{opacity:1}100%{opacity:0}}
+/* globe: 경선이 돌아감(지구가 도는 느낌) */
+.ai-globe .mer{transform-origin:50% 50%;animation:ai-mer 4s linear infinite}
+.ai-globe .m2{animation-delay:-2s}
+@keyframes ai-mer{0%{transform:scaleX(0);opacity:.2}25%{transform:scaleX(1);opacity:1}50%{transform:scaleX(2.4);opacity:.2}50.01%,100%{transform:scaleX(0);opacity:0}}
+/* heart: 두근 + 심전도 */
+.ai-heart .beat{transform-origin:50% 60%;animation:ai-beat 1.6s ease-in-out infinite}
+@keyframes ai-beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.12)}28%{transform:scale(1.04)}}
+.ai-heart .ring{stroke:var(--s-accent);opacity:0;transform-box:fill-box;transform-origin:50% 60%;animation:ai-ring 1.6s ease-out infinite}
+@keyframes ai-ring{0%,10%{opacity:0;transform:scale(.8)}20%{opacity:.9}60%,100%{opacity:0;transform:scale(1.05)}}
+/* pencil: 줄을 쓰며 지나감 */
+.ai-pencil .squig{fill:none;stroke:var(--s-accent);stroke-width:2.5;stroke-dasharray:46;stroke-dashoffset:46;animation:ai-write 3.2s ease-in-out infinite}
+.ai-pencil .pen{animation:ai-pen 3.2s ease-in-out infinite}
+@keyframes ai-write{0%{stroke-dashoffset:46}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:46}}
+@keyframes ai-pen{0%{transform:translate(-24px,6px)}60%,85%{transform:translate(4px,6px)}100%{transform:translate(-24px,6px)}}
+/* gear: 톱니가 맞물려 돎 */
+.ai-gear .g1{transform-origin:50% 50%;animation:ai-spin 6s linear infinite}
+.ai-gear .g2{transform-origin:50% 50%;animation:ai-spin 3s linear infinite reverse}
+@media (prefers-reduced-motion:reduce){
+  .ai-bulb .glow,.ai-bulb .ray{opacity:1}
+  .ai-check .ck,.ai-calendar .tick,.ai-pencil .squig{stroke-dashoffset:0}
+  .ai-heart .ring{display:none}
+  .ai-globe .mer{transform:none;opacity:1}.ai-globe .m2{display:none}
+  .ai-pencil .pen{transform:translate(4px,6px)}
+}

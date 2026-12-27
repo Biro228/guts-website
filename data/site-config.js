@@ -16,7 +16,7 @@ GUTS.site = {
     { page: 'kb',         label: '지식베이스',  labelEn: 'Knowledge Base', href: 'kb.html' },
     { page: 'news',       label: 'News',       href: 'news.html' }
   ],
-  members: { label: 'Members', href: 'members.html' },
+  members: { label: 'For Members', href: 'members.html' },
 
   // 언어 선택 (헤더 오른쪽). 기본은 한국어. 영어는 en.html 한 페이지(영문 개요)로 연결됩니다.
   lang: { ko: { label: 'KO', name: '한국어', href: 'index.html' }, en: { label: 'EN', name: 'English', href: 'en.html' } },

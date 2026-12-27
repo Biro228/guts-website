@@ -5,6 +5,8 @@
      JS:    Anim.icon('mail')  → SVG 문자열
    아이콘: talk(강연) book(문헌) scan(사례 읽기) megaphone(소식) chart(발표·출판)
            plane(국제 협력) sprout(연혁·성장) link(함께 자람) mail(문의) cap(입학)
+           chat(질문) calendar(행사) school(학교) lock(멤버 전용) sun(시작) check(순서)
+           bulb(개념) globe(영문) heart(가치) pencil(글쓰기·산출물) gear(도구)
    - 화면에 보일 때만 움직이고, 화면 밖으로 나가면 멈춥니다.
    - prefers-reduced-motion 이면 움직이지 않는 그림으로 보입니다.
    - 색: 선은 글자색(currentColor), 강조는 해바라기(--s-accent).
@@ -34,6 +36,26 @@
       <circle class="n a" cx="12" cy="30" r="4.5"/><circle class="n b" cx="36" cy="30" r="4.5"/><circle class="n c ac" cx="24" cy="11" r="5"/>`,
     mail: `<g class="letter"><rect x="12" y="9" width="24" height="20" rx="2" class="paper"/><path class="ln" d="M17 15h14M17 20h10"/></g>
       <path class="env" d="M6 19h36v21a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 20l18 12 18-12"/>`,
+    chat: `<path d="M9 9h30a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H21l-9 7v-7H9a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/>
+      <g class="dots"><circle class="ac" cx="16" cy="20.5" r="2.6"/><circle class="ac" cx="24" cy="20.5" r="2.6"/><circle class="ac" cx="32" cy="20.5" r="2.6"/></g>`,
+    calendar: `<rect x="6" y="9" width="36" height="33" rx="4"/><path d="M6 18h36M16 5v8M32 5v8"/>
+      <rect class="ac sheet" x="14" y="23" width="20" height="14" rx="2"/><path class="tick" d="M19 30l3 3 7-7"/>`,
+    school: `<path d="M8 42V23l16-10 16 10v19M4 42h40"/><path d="M20 42v-9h8v9M13 28h4M31 28h4"/><path d="M24 13V3"/>
+      <path class="ac flag" d="M24 3h10l-3 3 3 3H24z"/>`,
+    lock: `<path class="shackle" d="M16 22v-6a8 8 0 0 1 16 0v6"/><rect x="11" y="22" width="26" height="20" rx="4"/><rect class="ac" x="22" y="28" width="4" height="8" rx="2"/>`,
+    sun: `<g class="rays"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M13 35l-4 4"/></g><circle class="ac core" cx="24" cy="24" r="9"/>`,
+    check: `<rect x="9" y="8" width="30" height="35" rx="3"/><rect x="18" y="4" width="12" height="7" rx="2"/>
+      <path class="ck c1" d="M14 19l2.5 2.5L21 17"/><path class="ck c2" d="M14 27l2.5 2.5L21 25"/><path class="ck c3" d="M14 35l2.5 2.5L21 33"/><path class="ln" d="M25 19h9M25 27h9M25 35h9"/>`,
+    bulb: `<path class="ac glow" d="M24 7a12 12 0 0 0-7 21.7c1.4 1.1 2 2.4 2 3.8V34h10v-1.5c0-1.4.6-2.7 2-3.8A12 12 0 0 0 24 7z"/>
+      <path d="M24 7a12 12 0 0 0-7 21.7c1.4 1.1 2 2.4 2 3.8V34h10v-1.5c0-1.4.6-2.7 2-3.8A12 12 0 0 0 24 7z"/><path d="M19 38h10M21 42h6"/>
+      <path class="ray" d="M24 1v2M8 8l1.5 1.5M40 8l-1.5 1.5M3 21h2M43 21h2"/>`,
+    globe: `<circle cx="24" cy="24" r="17"/><path d="M7 24h34M10 15h28M10 33h28"/><ellipse class="mer" cx="24" cy="24" rx="7" ry="17"/><ellipse class="mer m2" cx="24" cy="24" rx="7" ry="17"/>`,
+    heart: `<g class="beat"><path class="ac" d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z"/><path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z"/></g>
+      <path class="ring" d="M24 44S4 32 4 17a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27z"/>`,
+    pencil: `<path class="ac squig" d="M5 40c4-6 8-6 10 0s6 6 10 0 6-6 10 0"/>
+      <g class="pen"><path d="M30 6l6 6-17 17-8 2 2-8z"/><path d="M26 10l6 6"/></g>`,
+    gear: `<g class="g1"><circle cx="20" cy="22" r="7"/><path d="M20 8v5M20 31v5M6 22h5M29 22h5M10 12l3.5 3.5M26.5 28.5 30 32M30 12l-3.5 3.5M13.5 28.5 10 32"/></g>
+      <g class="g2"><circle class="ac" cx="36" cy="36" r="5"/><path d="M36 27v3M36 42v3M27 36h3M42 36h3"/></g>`,
     cap: `<g class="cap"><path ${A} d="M4 18 24 9l20 9-20 9z"/><path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v9c0 4 24 4 24 0v-9"/></g>
       <g class="tas"><path d="M24 18l14 4v9"/><rect ${A} x="36" y="30" width="4" height="6" rx="1"/></g>`
   };

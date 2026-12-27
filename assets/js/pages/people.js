@@ -3,12 +3,29 @@
   const { $, esc } = G;
   const C = GUTS.collaborators;
 
-  /* 머리 그림: PI를 가운데 둔 사람들의 관계망 (이름은 국제 협력 연구자만 표시) */
+  /* 머리 그림: 정돈된 동심원 — 가운데 PI, 안쪽 고리 GUTS 멤버(이름 없음), 바깥 고리 국제 협력 연구자(성만 표시)
+     노드를 끌어 볼 수 있고, 놓으면 제자리로 돌아갑니다. */
   {
-    const nodes = [{ id: 'pi', label: 'Dr. Jingu Kim', r: 14, cls: 'sun', big: true, x: 300, y: 200, fixed: true, tip: 'PI · Dr. Jingu Kim' }], links = [];
-    C.forEach((n, i) => { nodes.push({ id: 'c' + i, r: 7, cls: 'alt', tip: n + ' · 국제 협력 연구자' }); links.push(['pi', 'c' + i, 140]); if (i) links.push(['c' + i, 'c' + (i - 1), 90]); });
-    for (let i = 0; i < 16; i++) { nodes.push({ id: 'm' + i, r: 6, tip: 'GUTS 멤버' }); links.push(['pi', 'm' + i, 70]); if (i % 2) links.push(['m' + i, 'm' + (i - 1), 40]); }
-    Net.mount($('#net-people'), { nodes, links }, { label: 'Dr. Jingu Kim을 가운데 둔 멤버와 협력 연구자 관계망', hint: '흰 노드 국제 협력 연구자 · 네이비 노드 멤버' });
+    const W = 600, H = 460, CX = 300, CY = 226;
+    const short = n => n.replace(/^(.*?)\s((?:van den |de |van )?\S+)$/i, '$2');
+    const nodes = [{ id: 'pi', label: 'Dr. Jingu Kim', r: 15, cls: 'sun', big: true, x: CX, y: CY, ax: CX, ay: CY, tip: 'PI · Dr. Jingu Kim', lo: [0, 36] }], links = [];
+    const M = 16;
+    for (let i = 0; i < M; i++) {
+      const a = -Math.PI / 2 + (i + .5) / M * Math.PI * 2, x = CX + Math.cos(a) * 112, y = CY + Math.sin(a) * 96;
+      nodes.push({ id: 'm' + i, r: 6, x, y, ax: x, ay: y, tip: 'GUTS 멤버' });
+      links.push(['pi', 'm' + i, 0, 'spoke']);
+      links.push(['m' + i, 'm' + ((i + 1) % M), 0, 'ring']);
+    }
+    C.forEach((n, i) => {
+      const a = -Math.PI / 2 + i / C.length * Math.PI * 2, x = CX + Math.cos(a) * 250, y = CY + Math.sin(a) * 168;
+      const top = Math.sin(a) < -.35, side = Math.abs(Math.cos(a)) > .8;
+      nodes.push({ id: 'c' + i, r: 7.5, cls: 'alt', x, y, ax: x, ay: y, label: short(n), tip: n + ' · 국제 협력 연구자',
+        ...(side ? { la: Math.cos(a) > 0 ? 'end' : 'start', lo: [Math.cos(a) > 0 ? -14 : 14, 0] } : top ? { lp: 'top' } : {}) });
+      links.push(['pi', 'c' + i, 0, 'tie']);
+    });
+    // 선 길이는 배치된 거리 그대로(당김 없음)
+    links.forEach(l => { const A = nodes.find(n => n.id === l[0]), B = nodes.find(n => n.id === l[1]); l[2] = Math.hypot(A.x - B.x, A.y - B.y); });
+    Net.mount($('#net-people'), { nodes, links }, { w: W, h: H, charge: 30, anchor: .14, springBack: true, kMax: 1.45, label: 'Dr. Jingu Kim을 가운데 둔 멤버와 국제 협력 연구자 관계망', hint: '안쪽 고리 = 멤버 · 바깥 고리 = 국제 협력 연구자' });
   }
 
   /* 협력 연구자 이름표 */
