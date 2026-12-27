@@ -13,6 +13,14 @@
 
 ## 정돈된 관계도·For Members·아이콘 추가 (2026-12-27, 40c1041 · 배포 0f6a5ab)
 - 푸터의 기관 문구(부산교육대학교 교육학과)는 삭제함: `GUTS.site.footer.org`가 비어 있으면 쓰지 않음.
+- 푸터의 "노션 원본 기준 날짜"도 삭제함(`footer.sourceDate`는 남아 있지만 화면에 쓰지 않음). 그 자리에 GUTS 마스코트 버튼(.guts-buddy)을 둠.
+- People 관계망 아래 선 범례(hint)는 사용자 요청으로 삭제함.
+- assets/js/play.js(모든 페이지, site.js 다음에 불러옴): 사용자와 상호작용하는 애니메이션.
+  - 헤더 로고: 세션 첫 방문에 한 번 펼쳐지고(sessionStorage), 올리면 인사하듯 흔들림.
+  - 하단 마스코트: 보이면 선으로 그려진 뒤 채워지고, 포인터 쪽으로 고개를 돌림. 누르면 깡총 뛰며 작은 관계망(노드·선)이 퍼짐.
+  - 카드: 포인터를 따라 은은한 빛. 누를 수 있는 카드(a/button.card)는 살짝 기울기도 함.
+  - [data-count] 숫자는 보일 때 세어 올라감. .ai 아이콘은 올리거나 누르면 통통 튐. .btn.primary는 포인터를 살짝 따라옴.
+  - 동작 줄이기 설정이면 모두 끔.
 - 헤더 버튼과 members 페이지 제목은 "For Members" (`GUTS.site.members.label`).
 - net.js 새 옵션:
   - 선 `[a,b,길이,class]` (class 예: spoke, x, ring, tie).

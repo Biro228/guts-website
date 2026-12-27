@@ -46,8 +46,7 @@
     const by = Object.fromEntries(nodes.map(n => [n.id, n]));
     links.forEach(l => { if (by[l[0]] && by[l[1]]) l[2] = Math.hypot(by[l[0]].x - by[l[1]].x, by[l[0]].y - by[l[1]].y); });
     Net.mount($('#net-people'), { nodes, links }, { w: W, h: H, charge: 30, anchor: .14, springBack: true, kMax: 1.45,
-      label: 'Dr. Jingu Kim과 국제 협력 연구자 13명의 관계망. 가운데에 가까울수록 함께한 연구가 많음',
-      hint: '실선 = 공동 연구 · 점선 = 같은 기관 · 가까울수록 함께한 연구 많음' });
+      label: 'Dr. Jingu Kim과 국제 협력 연구자 13명의 관계망. 가운데에 가까울수록 함께한 연구가 많음' });
   }
 
   /* 협력 연구자 이름표 */

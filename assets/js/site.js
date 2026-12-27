@@ -88,7 +88,7 @@
     <div class="wrap bar">
       <img src="assets/logos/logo-horizontal-ivory.svg" alt="GUTS">
       <nav aria-label="바닥 메뉴">${S.nav.map(n => `<a href="${n.href}">${esc(n.label)}</a>`).join('')}<a href="en.html">English</a></nav>
-      <div>${[f.org && esc(f.org), f.email && `<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>`].filter(Boolean).map(x => x + '<br>').join(' · ')}<span class="src">노션 원본 기준 ${esc(f.sourceDate)}</span></div>
+      <div class="foot-end">${[f.org && esc(f.org), f.email && `<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>`].filter(Boolean).join(' · ')}<button type="button" class="guts-buddy" aria-label="${EN ? 'GUTS mascot — press to say hi' : 'GUTS 마스코트 — 눌러서 인사하기'}"></button></div>
     </div>`;
   document.body.append(footer);
 
