@@ -11,6 +11,23 @@
 - 챗봇(Ask GUTS)은 겉모습만 있음.
 - 디자인은 설치한 스킬·플러그인으로 하고, "클로드 티"가 나지 않게.
 
+## 관계망·팝업·움직이는 아이콘 (2026-12-27, 84c3152 · 배포 0d218b9)
+- net.js:
+  - 포인터를 피하던 힘을 없앰.
+  - 노드끼리 밀어내는 힘에 겹침 방지(반지름 합 + 8)를 더함.
+  - 노드를 끌어 옮길 수 있음 (터치 포함, `fixed` 노드는 놓은 자리에 고정, `ax` 앵커도 옮김).
+- 모집 안내 팝업:
+  - `[data-recruit]` 요소를 누르면 site.js가 만든 `dialog.rec-dlg`가 열림.
+  - 문구는 `GUTS.recruit`(site-config.js)에 있고, 모집을 다시 열면 `open: true`로 바꾸고 문구를 고침.
+  - 둔 곳: internship 히어로, #join 버튼, 홈 Internship 카드.
+- 움직이는 아이콘 `assets/js/anim.js`:
+  - `<span class="ai" data-anim="이름">`, 또는 JS에서 `Anim.icon(이름)`.
+  - 10종: talk, book, scan, megaphone, chart, plane, sprout, link, mail, cap.
+  - 보일 때만 움직이고, 동작 줄이기 설정이면 멈춘 그림으로 보임.
+  - 둔 곳: kb 강연(talk)·문헌(book), cases 하는 법(scan), news 히어로(megaphone), research 발표·출판(chart), people 국제 협력(plane), about 연혁(sprout), index 두 갈래(link), internship 참여 방법(mail), guts 입학(cap), 모집 팝업(mail).
+  - 함정: SVG 조각에 class를 두 번 쓰면 뒤의 class가 무시됨 → `class="ac 이름"`처럼 한 속성에 합칠 것.
+- About 구조도와 People 관계망의 PI 표기는 "Dr. Jingu Kim". 본문 문장의 "김진구 교수"는 그대로 둠.
+
 ## 언어 선택 (2026-12-26, 4fb5413 · 배포 5cd1108)
 - 헤더 오른쪽 KO | EN 토글. 기본 KO. EN을 누르면 en.html(영문 개요 1페이지)로, KO를 누르면 index.html로 감. 설정은 `GUTS.site.lang`.
 - en.html에서는 헤더 메뉴(`labelEn`)와 접근성 라벨이 영어로 바뀜.
@@ -36,7 +53,7 @@
 - 11개 페이지가 모두 있음: index, about, people, guts, internship, research, cases, kb, news, members, en.
 - 7단계 리디자인 계획을 모두 마쳤음. 기록은 `docs/redesign/01~07*.md`와 `DESIGN.md`에 있음.
 - 마지막 작업 커밋: d3d62c4 (아이콘·로고 그림). 그 앞 c2c98c2 (지식 베이스·사례연구 내용), 52d7b0d (library.js 데이터).
-- 배포: guts-homepage `5cd1108`, 실서버 반영을 확인했음.
+- 배포: guts-homepage `0d218b9`, 실서버 반영을 확인했음.
 - **모바일 글자 보완 (54a1ff8)**
   - net.js가 좁은 화면에서 관계망 이름표를 최대 1.8배까지 키움 (CSS 변수 `--k`).
   - 겹치는 이름표는 숨김 (`declutter`, 큰 노드 우선).
