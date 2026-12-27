@@ -33,14 +33,13 @@
   net.svg.append(ht);
   // 가운데 노드를 GUTS 마스코트로 바꾸고, 방문자 노드를 고르거나 올리면 그쪽을 바라봄
   let look = null, hubm = null, KS = 1;
-  fetch('assets/logos/GUTS-icon-mascot.svg').then(r => r.text()).then(t => {
-    const d = (t.match(/ d="([^"]+)"/) || [])[1]; if (!d) return;
-    const W0 = 293.7, H0 = 276.3, k = 46 / W0; KS = k;
+  (window.GutsMascot ? GutsMascot.load() : Promise.reject()).then(m => {
+    const [, , W0, H0] = m.vb.split(/\s+/).map(Number), k = 46 / W0; KS = k;
     hubm = document.createElementNS(NS, 'g'); hubm.setAttribute('class', 'hubm'); hubm.setAttribute('aria-hidden', 'true');
-    hubm.innerHTML = `<g transform="translate(${260 - W0 * k / 2 + 1} ${205 - H0 * k / 2 - 1}) scale(${k})"><g class="look"><path fill-rule="evenodd" d="${d}"/></g></g>`;
+    hubm.innerHTML = `<g transform="translate(${260 - W0 * k / 2 + 1} ${205 - H0 * k / 2 - 1}) scale(${k})"><g class="look">${GutsMascot.paths(m)}</g></g>`;
     look = hubm.querySelector('.look');
     ht.setAttribute('class', 'hubl'); ht.setAttribute('y', 205 + 34 + 17); ht.textContent = 'GUTS';
-    net.svg.append(hubm);
+    net.svg.append(hubm); GutsMascot.blink(hubm);
     gaze(picked);
   }).catch(() => {});
   function gaze(id) {

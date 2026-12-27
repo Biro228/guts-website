@@ -19,6 +19,7 @@
   - 파비콘 `assets/logos/favicon.svg`(네이비 둥근 사각형 + 아이보리 마스코트), PNG 대체 `favicon-32.png`, 홈 화면 아이콘 `apple-touch-icon.png`(180), `icon-512.png`.
   - 링크 공유 미리보기 `assets/og.png`(1200×630). 모든 쪽 head에 og:*·twitter:card를 넣음. og:url과 og:image는 배포 주소(https://biro228.github.io/guts-homepage/) 기준의 절대 주소. 설명이 없던 쪽은 첫 lead 문단으로 description을 만듦.
   - 홈 관계망 가운데 노드는 마스코트로 바꾸고 아래에 "GUTS" 이름표를 둠. 방문자 버튼을 고르거나 올리면 그쪽을 바라봄(왼쪽이면 좌우 반전).
+  - 마스코트 눈 깜빡임: play.js의 `GutsMascot`이 원본 SVG의 하위 경로 중 작은 점 두 개(눈)를 따로 떼어 그림. `GutsMascot.blink(el)`이 2.5~7초마다(가끔 두 번) 깜빡임. 하단·404 마스코트, 홈 관계망 가운데, Ask GUTS 버튼과 창 머리에 적용.
   - `404.html`: GitHub Pages가 없는 주소마다 보여 주는 쪽. 어느 경로에서 열려도 파일이 맞게 불리도록 head 첫 스크립트가 `<base>`를 /guts-homepage/(로컬은 /)로 맞춤. 큰 마스코트(.guts-buddy.lg)가 두리번거리고, 누르면 깡총.
 - assets/js/play.js(모든 페이지, site.js 다음에 불러옴): 사용자와 상호작용하는 애니메이션.
   - 헤더 로고: 세션 첫 방문에 한 번 펼쳐지고(sessionStorage), 올리면 인사하듯 흔들림.

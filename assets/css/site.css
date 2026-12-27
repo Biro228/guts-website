@@ -684,3 +684,12 @@ a.card.tilt,button.card.tilt{transition:transform .12s linear,border-color var(-
 .net text.hubl{fill:var(--s-text-inverse);stroke:none;font:var(--p-weight-700) 13px var(--s-font-latin);letter-spacing:.14em}
 .net .hubm.hop .look{animation:hub-hop .55s cubic-bezier(.3,.7,.3,1)}
 @keyframes hub-hop{40%{transform:translateY(-6px) scale(1.06)}}
+/* 마스코트 눈 깜빡임 */
+.m-eye{transform-box:fill-box;transform-origin:50% 55%}
+.blink .m-eye{animation:m-blink .18s ease-in-out}
+@keyframes m-blink{0%,100%{transform:none}45%,55%{transform:scaleY(.08)}}
+.m-ico{display:grid;place-items:center;color:var(--p-navy-900)}
+.ask-fab .m-ico svg{width:30px;height:auto;display:block}
+.ask-head .m-ico svg{width:24px;height:auto;display:block}
+.net .hubm .m-body,.net .hubm .m-eye{fill:var(--p-navy-900)}
+@media (prefers-reduced-motion:reduce){.blink .m-eye{animation:none}}

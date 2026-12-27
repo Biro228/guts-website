@@ -28,20 +28,53 @@
     logo.addEventListener('pointerenter', hi); logo.addEventListener('focus', hi);
   }
 
+
+  /* ---------- GUTS 마스코트 공용: 눈을 따로 떼어 내 가끔 깜빡이게 ----------
+     원본 SVG는 경로 하나라서, 하위 경로 중 작은 점 두 개(눈)를 찾아 따로 그림 */
+  const Mascot = window.GutsMascot = {
+    p: null,
+    load() {
+      return this.p || (this.p = fetch('assets/logos/GUTS-icon-mascot.svg').then(r => r.text()).then(t => {
+        const vb = (t.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 293.7 276.3', d = (t.match(/ d="([^"]+)"/) || [])[1];
+        if (!d) throw new Error('no path');
+        const parts = d.split(/(?=M)/), tmp = document.createElementNS(NS, 'svg');
+        tmp.setAttribute('viewBox', vb); tmp.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(tmp);
+        const box = parts.map(q => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', q); tmp.appendChild(e); const r = e.getBBox(); return r; });
+        tmp.remove();
+        const eye = box.map(r => r.width > 6 && r.width < 24 && r.height > 6 && r.height < 26 && Math.abs(r.width - r.height) < 6);
+        return { vb, body: parts.filter((q, i) => !eye[i]).join(''), eyes: parts.filter((q, i) => eye[i]) };
+      }));
+    },
+    paths(m) { return `<path class="m-body" fill-rule="evenodd" d="${m.body}"/>` + m.eyes.map(e => `<path class="m-eye" d="${e}"/>`).join(''); },
+    svg(m, cls) { return `<svg viewBox="${m.vb}" class="${cls || ''}" fill="currentColor" aria-hidden="true" focusable="false">${this.paths(m)}</svg>`; },
+    // el 안의 .m-eye 를 2.5~7초마다 깜빡임(가끔 두 번)
+    blink(el) {
+      if (REDUCE || !el || el.dataset.blink) return; el.dataset.blink = '1';
+      const once = () => { el.classList.remove('blink'); void el.getBoundingClientRect(); el.classList.add('blink'); setTimeout(() => el.classList.remove('blink'), 200); };
+      const next = () => setTimeout(() => { if (!document.hidden && el.isConnected) { once(); if (Math.random() < .25) setTimeout(once, 280); } if (el.isConnected) next(); }, 2500 + Math.random() * 4500);
+      next();
+    }
+  };
+  // Ask GUTS 버튼·창의 마스코트 그림도 깜빡이는 그림으로 바꿈
+  Mascot.load().then(m => {
+    document.querySelectorAll('.ask .ico img').forEach(img => { const w = img.getAttribute('width') || ''; const sp = document.createElement('span'); sp.className = 'm-ico'; sp.innerHTML = Mascot.svg(m); img.replaceWith(sp); Mascot.blink(sp); });
+  }).catch(() => {});
+
   /* ---------- GUTS 마스코트 ---------- */
   document.querySelectorAll('.guts-buddy').forEach(async btn => {
-    let svgText = '';
-    try { svgText = await (await fetch('assets/logos/GUTS-icon-mascot.svg')).text(); } catch (e) { return; }
-    btn.innerHTML = `<span class="gb-body">${svgText}</span>`;
-    const svg = btn.querySelector('svg'), path = svg && svg.querySelector('path'), body = btn.querySelector('.gb-body');
+    let m; try { m = await Mascot.load(); } catch (e) { return; }
+    btn.innerHTML = `<span class="gb-body">${Mascot.svg(m)}</span>`;
+    const svg = btn.querySelector('svg'), path = svg && svg.querySelector('.m-body'), body = btn.querySelector('.gb-body');
     if (!svg || !path) return;
+    Mascot.blink(btn);
     svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
     // 1) 보이면 선으로 그려진 뒤 채워짐
     if (!REDUCE) {
-      const len = Math.ceil(path.getTotalLength());
-      path.style.setProperty('--len', len);
+      svg.querySelectorAll('path').forEach(q => q.style.setProperty('--len', Math.ceil(q.getTotalLength())));
       btn.classList.add('ready');
       seen(btn, () => btn.classList.add('drawn'), { threshold: .6 });
+      // 다 그려지면 그리기용 스타일을 걷어 냄(그래야 깜빡임 애니메이션이 채움을 덮지 않음)
+      path.addEventListener('animationend', e => { if (e.animationName === 'gb-draw') btn.classList.remove('ready', 'drawn'); });
     }
     // 2) 포인터 쪽으로 고개 돌리기
     if (!REDUCE && FINE) {
