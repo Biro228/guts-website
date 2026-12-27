@@ -693,3 +693,7 @@ a.card.tilt,button.card.tilt{transition:transform .12s linear,border-color var(-
 .ask-head .m-ico svg{width:24px;height:auto;display:block}
 .net .hubm .m-body,.net .hubm .m-eye{fill:var(--p-navy-900)}
 @media (prefers-reduced-motion:reduce){.blink .m-eye{animation:none}}
+/* 영어 전환: 사전을 적용하기 전 한국어가 비치지 않게 잠깐 숨김 */
+html.i18n-wait body{visibility:hidden}
+/* 영어 화면에서는 제목 옆 영문 부제가 본 제목과 겹치므로 숨김 */
+html[lang=en] body:not([data-page=en]) .title-en{display:none}

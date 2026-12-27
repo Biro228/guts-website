@@ -87,14 +87,14 @@ GUTS.chat = {
   unknown: '아직 공개된 자료가 없어요.',
   // 준비 중일 때 질문 낱말로 안내할 페이지
   routes: [
-    [/입학|요건|IELTS|영어|지원|트랙|대학원|수업|admission/i, '대학원 과정 안내', 'guts.html#admission'],
-    [/인턴|Internship|학부|참여|PATHS|Academy/i, 'GUTS Internship (현재 모집 없음 · 문의 gutsclass@gmail.com)', 'internship.html#join'],
+    [/입학|요건|IELTS|영어|지원|트랙|대학원|수업|admission|requirement|apply|track|graduate/i, '대학원 과정 안내', 'guts.html#admission'],
+    [/인턴|Internship|학부|참여|PATHS|Academy|intern|undergrad|join/i, 'GUTS Internship (현재 모집 없음 · 문의 gutsclass@gmail.com)', 'internship.html#join'],
     [/사례|case/i, '사례연구 아카이브', 'cases.html'],
-    [/측정|설문|지명|시각화|클릭|SIENA|방법|measure/i, '방법 가이드', 'kb.html#methods'],
-    [/인기|선호|개념|자리배치|보이지 않는 손/i, '개념 Q&A', 'kb.html#qa'],
-    [/강연|talk|lecture|추천/i, '강연 라이브러리', 'kb.html#talks'],
+    [/측정|설문|지명|시각화|클릭|SIENA|방법|measure|survey|nominat|visuali|method|clique/i, '방법 가이드', 'kb.html#methods'],
+    [/인기|선호|개념|자리배치|보이지 않는 손|popular|preference|concept|seat|invisible hand/i, '개념 Q&A', 'kb.html#qa'],
+    [/강연|talk|lecture|추천|recommend|bully/i, '강연 라이브러리', 'kb.html#talks'],
     [/문헌|논문|literature|paper/i, '문헌 지도', 'kb.html#literature'],
-    [/학교|절차|개인정보|윤리|결과물|school/i, '협력 학교 안내', 'research.html#schools'],
+    [/학교|절차|개인정보|윤리|결과물|school|privacy|ethic|procedure|output/i, '협력 학교 안내', 'research.html#schools'],
     [/collaborat|research|who|what|English/i, 'English overview', 'en.html']
   ]
 };

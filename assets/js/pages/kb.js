@@ -131,7 +131,7 @@
   const f = { ev: '', top: '', q: '', all: false }, opened = new Set();
   function drawTalks() {
     const q = f.q.toLowerCase();
-    const list = order.filter(i => { const t = T[i]; return (!f.ev || t.ev === f.ev) && (!f.top || t.topics.includes(f.top)) && (!q || [t.t, t.sp, t.about, t.ev, ...t.topics, ...t.methods].join(' ').toLowerCase().includes(q)); });
+    const list = order.filter(i => { const t = T[i]; return (!f.ev || t.ev === f.ev) && (!f.top || t.topics.includes(f.top)) && (!q || [t.t, t.sp, t.about, t.ev, ...t.topics, ...t.methods].map(x => x + ' ' + I18N.t(x || '')).join(' ').toLowerCase().includes(q)); });
     const filtered = f.ev || f.top || q, shown = filtered || f.all ? list : list.slice(0, 8);
     $('#talk-count').textContent = filtered ? `${list.length}편` : `전체 ${list.length}편 중 ${shown.length}편`;
     $('#talk-list').innerHTML = shown.length ? shown.map(i => {

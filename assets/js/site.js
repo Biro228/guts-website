@@ -20,11 +20,14 @@
   const visitor = () => GUTS.visitors.find(v => v.id === store.get()) || null;
 
   /* ---------- 헤더 ---------- */
-  const EN = page === 'en';
+  const EN = document.documentElement.lang === 'en';
   const navLinks = S.nav.map(n => `<a href="${n.href}"${n.page === page ? ' aria-current="page"' : ''}>${esc(EN && n.labelEn ? n.labelEn : n.label)}</a>`).join('');
   const LG = S.lang || { ko: { label: 'KO', name: '한국어', href: 'index.html' }, en: { label: 'EN', name: 'English', href: 'en.html' } };
+  // 같은 쪽을 다른 언어로 다시 엶. en.html(영문 개요)에서 KO는 홈으로.
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const langHref = k => (here === 'en.html' && k === 'ko' ? 'index.html' : here) + '?lang=' + k + location.hash;
   const langSw = `<div class="lang-sw" role="group" aria-label="${EN ? 'Language' : '언어 선택'}">${['ko', 'en'].map(k =>
-    `<a href="${LG[k].href}" lang="${k}" hreflang="${k}"${(k === 'en') === EN ? ' aria-current="true"' : ''} title="${LG[k].name}"><span aria-hidden="true">${LG[k].label}</span><span class="sr">${LG[k].name}</span></a>`).join('')}</div>`;
+    `<a href="${langHref(k)}" lang="${k}" hreflang="${k}"${(k === 'en') === EN ? ' aria-current="true"' : ''} title="${LG[k].name}" data-no-i18n><span aria-hidden="true">${LG[k].label}</span><span class="sr">${LG[k].name}</span></a>`).join('')}</div>`;
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `

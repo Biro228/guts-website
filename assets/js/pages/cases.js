@@ -54,7 +54,7 @@
   function draw() {
     const q = $('#q').value.trim().toLowerCase();
     const list = C.filter(c => F.every(([k, , get]) => !sel[k] || get(c).includes(sel[k])) &&
-      (!q || [c.q, c.ctx, c.level, ...(c.notes || []), ...(c.student || []), ...c.topics, ...c.methods, c.sem].join(' ').toLowerCase().includes(q)));
+      (!q || [c.q, c.ctx, c.level, ...(c.notes || []), ...(c.student || []), ...c.topics, ...c.methods, c.sem].map(x => x + ' ' + I18N.t(x || '')).join(' ').toLowerCase().includes(q)));
     $('#count').textContent = `${list.length}건 표시`;
     $('#case-grid').innerHTML = list.length ? list.map(c => `
       <article class="card case${c.ready === false ? ' pending' : ''}" id="${c.id}">
