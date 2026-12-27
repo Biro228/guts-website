@@ -31,6 +31,26 @@
   const NS = 'http://www.w3.org/2000/svg', hub = net.byId.hub.el;
   const ht = document.createElementNS(NS, 'text'); ht.setAttribute('class', 'hubt'); ht.setAttribute('x', 260); ht.setAttribute('y', 211); ht.setAttribute('text-anchor', 'middle'); ht.textContent = 'GUTS';
   net.svg.append(ht);
+  // 가운데 노드를 GUTS 마스코트로 바꾸고, 방문자 노드를 고르거나 올리면 그쪽을 바라봄
+  let look = null, hubm = null, KS = 1;
+  fetch('assets/logos/GUTS-icon-mascot.svg').then(r => r.text()).then(t => {
+    const d = (t.match(/ d="([^"]+)"/) || [])[1]; if (!d) return;
+    const W0 = 293.7, H0 = 276.3, k = 46 / W0; KS = k;
+    hubm = document.createElementNS(NS, 'g'); hubm.setAttribute('class', 'hubm'); hubm.setAttribute('aria-hidden', 'true');
+    hubm.innerHTML = `<g transform="translate(${260 - W0 * k / 2 + 1} ${205 - H0 * k / 2 - 1}) scale(${k})"><g class="look"><path fill-rule="evenodd" d="${d}"/></g></g>`;
+    look = hubm.querySelector('.look');
+    ht.setAttribute('class', 'hubl'); ht.setAttribute('y', 205 + 34 + 17); ht.textContent = 'GUTS';
+    net.svg.append(hubm);
+    gaze(picked);
+  }).catch(() => {});
+  function gaze(id) {
+    if (!look) return;
+    if (!id || !P[id]) { look.style.transform = ''; return; }
+    const dx = P[id][0] - 260, dy = P[id][1] - 205, d = Math.hypot(dx, dy) || 1, flip = dx < -20 ? -1 : 1;
+    // 마스코트는 오른쪽을 보고 있음: 왼쪽 방문자면 좌우를 뒤집고, 위·아래로는 살짝 고개를 듦
+    look.style.transform = `translate(${dx / d * 7 / KS}px, ${dy / d * 5 / KS}px) scaleX(${flip}) rotate(${Math.max(-16, Math.min(16, dy / d * 16 * flip))}deg)`;
+    if (!REDUCE) { hubm.classList.remove('hop'); void hubm.getBBox(); hubm.classList.add('hop'); setTimeout(() => hubm && hubm.classList.remove('hop'), 600); }
+  }
 
   // 방문자 버튼(글자 크기가 모바일에서도 유지되도록 HTML로 겹침)
   GUTS.visitors.forEach(v => {
@@ -39,8 +59,8 @@
     b.style.left = (P[v.id][0] / 520 * 100) + '%'; b.style.top = (P[v.id][1] / 420 * 100) + '%';
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => pick(v.id));
-    b.addEventListener('mouseenter', () => { if (!picked) net.highlight(v.id); });
-    b.addEventListener('mouseleave', () => { if (!picked) net.highlight(null); });
+    b.addEventListener('mouseenter', () => { if (!picked) { net.highlight(v.id); gaze(v.id); } });
+    b.addEventListener('mouseleave', () => { if (!picked) { net.highlight(null); gaze(null); } });
     soc.append(b);
   });
 
@@ -48,7 +68,7 @@
   function pick(id, fromUser = true) {
     picked = picked === id ? null : id;
     G.setVisitor(picked);
-    net.select(picked);
+    net.select(picked); gaze(picked);
     if (fromUser) signal(picked);
     soc.querySelectorAll('.vbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === picked));
     const v = GUTS.visitors.find(x => x.id === picked), box = $('#guide'), L = $('#g-links');

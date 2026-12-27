@@ -664,3 +664,23 @@ a.card.tilt,button.card.tilt{transition:transform .12s linear,border-color var(-
 .ask-fab.wave{animation:fab-wave 1.5s ease-in-out}
 @keyframes fab-wave{0%,100%{transform:none}15%{transform:translateY(-6px) rotate(-4deg)}30%{transform:rotate(4deg)}45%{transform:translateY(-3px) rotate(-2deg)}60%{transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.site-header.tuck{transform:none}.welcome{transition:none}}
+/* 404: 길 잃은 마스코트 */
+.page-hero.lost{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:var(--p-space-16) var(--p-space-24)}
+.page-hero.lost .lead{max-width:34em}
+.page-hero.lost .btn-row{justify-content:center}
+.lost-code{margin:var(--p-space-4) 0 0;font-weight:var(--p-weight-700);letter-spacing:.2em;color:var(--p-sun-800)}
+.guts-buddy.lg{width:180px;height:180px;color:var(--p-navy-900)}
+.guts-buddy.lg .gb-body svg{animation:lost-look 4.8s ease-in-out infinite}
+.guts-buddy.lg.hop .gb-body svg{animation:gb-hop .62s cubic-bezier(.3,.7,.3,1)}
+@keyframes lost-look{0%,100%{transform:none}25%{transform:rotate(-8deg)}35%{transform:rotate(-8deg) translateX(-3px)}60%{transform:rotate(7deg)}70%{transform:rotate(7deg) translateX(3px)}}
+.lost .gb-burst line{stroke:var(--p-navy-900)}
+.lost .gb-burst circle{fill:var(--p-navy-900)}
+.lost .gb-burst circle.sun{fill:var(--p-sun-500)}
+@media (prefers-reduced-motion:reduce){.guts-buddy.lg .gb-body svg{animation:none}}
+/* 홈 관계망 가운데 마스코트 */
+.net .hubm{pointer-events:none}
+.net .hubm .look{transform-box:fill-box;transform-origin:50% 60%;transition:transform .6s cubic-bezier(.34,1.4,.5,1)}
+.net .hubm path{fill:var(--p-navy-900)}
+.net text.hubl{fill:var(--s-text-inverse);stroke:none;font:var(--p-weight-700) 13px var(--s-font-latin);letter-spacing:.14em}
+.net .hubm.hop .look{animation:hub-hop .55s cubic-bezier(.3,.7,.3,1)}
+@keyframes hub-hop{40%{transform:translateY(-6px) scale(1.06)}}

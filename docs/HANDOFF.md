@@ -15,6 +15,11 @@
 - 푸터의 기관 문구(부산교육대학교 교육학과)는 삭제함: `GUTS.site.footer.org`가 비어 있으면 쓰지 않음.
 - 푸터의 "노션 원본 기준 날짜"도 삭제함(`footer.sourceDate`는 남아 있지만 화면에 쓰지 않음). 그 자리에 GUTS 마스코트 버튼(.guts-buddy)을 둠.
 - People 관계망 아래 선 범례(hint)는 사용자 요청으로 삭제함.
+- 로고 활용(2026-12-27):
+  - 파비콘 `assets/logos/favicon.svg`(네이비 둥근 사각형 + 아이보리 마스코트), PNG 대체 `favicon-32.png`, 홈 화면 아이콘 `apple-touch-icon.png`(180), `icon-512.png`.
+  - 링크 공유 미리보기 `assets/og.png`(1200×630). 모든 쪽 head에 og:*·twitter:card를 넣음. og:url과 og:image는 배포 주소(https://biro228.github.io/guts-homepage/) 기준의 절대 주소. 설명이 없던 쪽은 첫 lead 문단으로 description을 만듦.
+  - 홈 관계망 가운데 노드는 마스코트로 바꾸고 아래에 "GUTS" 이름표를 둠. 방문자 버튼을 고르거나 올리면 그쪽을 바라봄(왼쪽이면 좌우 반전).
+  - `404.html`: GitHub Pages가 없는 주소마다 보여 주는 쪽. 어느 경로에서 열려도 파일이 맞게 불리도록 head 첫 스크립트가 `<base>`를 /guts-homepage/(로컬은 /)로 맞춤. 큰 마스코트(.guts-buddy.lg)가 두리번거리고, 누르면 깡총.
 - assets/js/play.js(모든 페이지, site.js 다음에 불러옴): 사용자와 상호작용하는 애니메이션.
   - 헤더 로고: 세션 첫 방문에 한 번 펼쳐지고(sessionStorage), 올리면 인사하듯 흔들림.
   - 하단 마스코트: 보이면 선으로 그려진 뒤 채워지고, 포인터 쪽으로 고개를 돌림. 누르면 깡총 뛰며 작은 관계망(노드·선)이 퍼짐.
