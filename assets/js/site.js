@@ -88,7 +88,7 @@
     <div class="wrap bar">
       <img src="assets/logos/logo-horizontal-ivory.svg" alt="GUTS">
       <nav aria-label="바닥 메뉴">${S.nav.map(n => `<a href="${n.href}">${esc(n.label)}</a>`).join('')}<a href="en.html">English</a></nav>
-      <div>${esc(f.org)}${f.email ? ` · <a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}<br><span class="src">노션 원본 기준 ${esc(f.sourceDate)}</span></div>
+      <div>${[f.org && esc(f.org), f.email && `<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>`].filter(Boolean).map(x => x + '<br>').join(' · ')}<span class="src">노션 원본 기준 ${esc(f.sourceDate)}</span></div>
     </div>`;
   document.body.append(footer);
 

@@ -590,3 +590,9 @@ h2 .title-en{font-size:.55em}
 .lit-crumb button:hover{border-color:var(--s-accent)}
 .lit-crumb b{color:var(--s-text-inverse)}
 #net-lit > svg.net{animation:none}
+/* People 관계망: PI에서 나가는 선은 옅게, 연구자끼리의 관계는 또렷하게 */
+#net-people .net line.k1,#net-people .net line.k2{opacity:.18;stroke-dasharray:none}
+#net-people .net line.k3{opacity:.12}
+#net-people .net line.co{stroke-width:2.8;opacity:1}
+#net-people .net line.inst{stroke:var(--p-navy-900);stroke-width:1.8;stroke-dasharray:6 4;opacity:.75}
+#net-people .net line.hot{opacity:1}

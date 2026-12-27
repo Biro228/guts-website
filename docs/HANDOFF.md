@@ -12,6 +12,7 @@
 - 디자인은 설치한 스킬·플러그인으로 하고, "클로드 티"가 나지 않게.
 
 ## 정돈된 관계도·For Members·아이콘 추가 (2026-12-27, 40c1041 · 배포 0f6a5ab)
+- 푸터의 기관 문구(부산교육대학교 교육학과)는 삭제함: `GUTS.site.footer.org`가 비어 있으면 쓰지 않음.
 - 헤더 버튼과 members 페이지 제목은 "For Members" (`GUTS.site.members.label`).
 - net.js 새 옵션:
   - 선 `[a,b,길이,class]` (class 예: spoke, x, ring, tie).
@@ -26,7 +27,7 @@
   - 전환은 `swap()`이 맡음. 이전 그림을 복제해 그 축 자리를 중심으로 확대(들어갈 때)하거나 축소(나올 때)하며 사라지게 하고, 새 그림은 반대 방향으로 들어오게 함(WAAPI 560ms, 동작 줄이기 설정이면 전환 없음).
   - 배치는 `jit(id, 폭)`으로 이름마다 고정된 작은 흔들림을 줘서 너무 가지런하지 않게 함.
 - People 관계망: 멤버 노드는 뺌. Dr. Jingu Kim과 국제 협력 연구자 13명만 둠.
-  - 13명을 둘레에 같은 간격(ORDER 순서)으로 놓아 이웃 노드 사이 거리를 고르게 함. 가운데서의 거리(3겹)는 노션 People의 Dr.Jingu Kim, GUTS Networks, Collaboration 페이지 기준.
+  - 함께 연구한 무리끼리 모아 손으로 배치함(people.js `P`의 x,y와 이름표 위치). 오른쪽 Radboud, 아래 Caravita·Sijtsema·Rambaran, 왼쪽 Turku, 위 그 밖의 네트워크. PI에서 나가는 선은 옅게, 연구자끼리의 선(공동 연구 실선, 같은 기관 점선)은 진하게(#net-people 전용 CSS). 가운데서의 거리(3겹)는 노션 People의 Dr.Jingu Kim, GUTS Networks, Collaboration 페이지 기준.
     - 1겹: 공저·추천인 (Cillessen, Sijtsema, Caravita, Salmivalli, Garandeau)
     - 2겹: Radboud·Turku 연구 그룹 동료 (Lansu, van den Berg, Rambaran, Malamut)
     - 3겹: 그 밖의 네트워크 (Klimstra, DeLay, Mainhard, Tolmatcheff)

@@ -33,7 +33,7 @@ GUTS.site = {
   },
 
   footer: {
-    org: '부산교육대학교 교육학과 · GUTS',
+    org: '',                   // 비워 두면 푸터에 기관 문구를 쓰지 않음
     email: '',                 // ⬜ 연락처 이메일 — 확정되면 'guts@example.com' 처럼 넣으면 푸터에 표시됩니다.
     sourceDate: '2026-12-21'   // 노션 원본 기준일
   }
