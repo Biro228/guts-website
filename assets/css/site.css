@@ -417,3 +417,96 @@ h2 .title-en{font-size:.55em}
 .lang-sw a+a{border-left:1px solid var(--s-line-inverse)}
 .lang-sw a[aria-current]{opacity:1;background:var(--c-header-current);color:var(--p-navy-900)}
 @media (hover:hover) and (pointer:fine){.lang-sw a:not([aria-current]):hover{opacity:1}}
+
+/* 관계망: 노드 끌기 중 */
+.net.dragging,.net.dragging circle.n{cursor:grabbing}
+.net.dragging .net-tip{display:none}
+
+/* 모집 안내 — 누르면 팝업 */
+.notice.is-btn{font:inherit;font-size:var(--s-text-sm);text-align:left;align-items:center;border-top:0;border-right:0;border-bottom:0;cursor:pointer;width:100%;transition:background-color var(--s-motion-hover) var(--s-ease-out),transform var(--s-motion-hover) var(--s-ease-out)}
+.notice.is-btn .go{margin-left:auto;font-size:1.3em;line-height:1;transition:transform var(--s-motion-hover) var(--s-ease-out)}
+.notice.is-btn:active{transform:scale(var(--c-btn-press-scale))}
+@media (hover:hover) and (pointer:fine){.notice.is-btn:hover{background:var(--s-accent-soft)}.notice.is-btn:hover .go{transform:translateX(3px)}}
+.notice .dot,.rec-st .dot{width:8px;height:8px;border-radius:2px;background:var(--p-sun-800);flex:none;align-self:center}
+.notice .dot{animation:rec-blink 2.4s ease-in-out infinite}
+@keyframes rec-blink{0%,100%{opacity:1}50%{opacity:.25}}
+.linkish{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--s-accent);text-underline-offset:3px;min-height:32px;text-align:left}
+.rec-dlg{width:min(460px,calc(100vw - var(--p-space-8)))}
+.rec-st{display:inline-flex;align-items:center;gap:6px;font-weight:var(--p-weight-600);color:var(--p-sun-800)}
+.rec-dlg .body{text-align:left}
+.rec-ic{width:72px;height:72px;margin-bottom:var(--p-space-4);color:var(--s-text)}
+.rec-ic svg{width:100%;height:100%}
+.rec-mail{font-size:var(--s-text-md);font-weight:var(--p-weight-700);margin:var(--p-space-3) 0 var(--p-space-4)}
+.rec-mail a{color:inherit;overflow-wrap:anywhere;text-decoration-color:var(--s-accent);text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.notice .dot{animation:none}}
+
+/* =========================================================
+   움직이는 아이콘 (assets/js/anim.js) — 보일 때(.play)만 움직임
+   ========================================================= */
+.ai{display:inline-block;width:44px;height:44px;vertical-align:-11px;margin-right:var(--p-space-3);color:currentColor;flex:none}
+.ai.lg{width:64px;height:64px;vertical-align:middle;margin:0 0 var(--p-space-3);display:block}
+.ai-svg{width:100%;height:100%;overflow:visible}
+.ai-svg .ac{fill:var(--s-accent);stroke:none}
+.ai-svg *{animation-play-state:paused}
+.play .ai-svg *,.ai-svg.play *{animation-play-state:running}
+.ai-svg .fb,.ai-svg .eq rect,.ai-svg .flip,.ai-svg .bar,.ai-svg .lf,.ai-svg .lens,.ai-svg .w,.ai-svg .n,.ai-svg .letter,.ai-svg .cap,.ai-svg .tas{transform-box:fill-box}
+/* talk: 소리 막대 */
+.ai-talk .eq rect{fill:currentColor;stroke:none;transform-origin:50% 100%;animation:ai-eq 1.1s ease-in-out infinite}
+.ai-talk .eq rect:nth-child(2){animation-delay:-.35s}.ai-talk .eq rect:nth-child(3){animation-delay:-.7s}.ai-talk .eq rect:nth-child(4){animation-delay:-.15s}
+@keyframes ai-eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+/* book: 책장 넘기기 */
+.ai-book .ln{opacity:.55}
+.ai-book .flip{opacity:.9;transform-box:view-box;transform-origin:24px 26px;animation:ai-flip 3.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes ai-flip{0%,15%{transform:scaleX(1)}55%,100%{transform:scaleX(-1)}}
+/* scan: 돋보기가 관계망을 훑음 */
+.ai-scan .ln{opacity:.5}
+.ai-scan .n{fill:var(--s-bg);stroke:currentColor;animation:ai-node 4s ease-in-out infinite}
+.ai-scan .n2{animation-delay:.8s}.ai-scan .n3{animation-delay:1.6s}.ai-scan .n4{animation-delay:2.4s}.ai-scan .n5{animation-delay:3.2s}
+@keyframes ai-node{0%,8%,30%,100%{fill:var(--s-bg)}14%,24%{fill:var(--s-accent)}}
+.ai-scan .lens{transform-box:view-box;animation:ai-lens 4s ease-in-out infinite}
+.ai-scan .glass{fill:color-mix(in srgb,var(--s-accent) 22%,transparent)}
+@keyframes ai-lens{0%{transform:translate(11px,14px)}20%{transform:translate(30px,10px)}40%{transform:translate(37px,27px)}60%{transform:translate(19px,31px)}80%{transform:translate(9px,38px)}100%{transform:translate(11px,14px)}}
+/* megaphone: 소리 퍼짐 */
+.ai-megaphone .w{animation:ai-wave 1.8s ease-out infinite;opacity:0}
+.ai-megaphone .w2{animation-delay:.25s}.ai-megaphone .w3{animation-delay:.5s}
+@keyframes ai-wave{0%{opacity:0}25%{opacity:1}70%,100%{opacity:0}}
+/* chart: 막대가 자라고 추세선이 그려짐 */
+.ai-chart .bar{fill:currentColor;stroke:none;opacity:.85;transform-origin:50% 100%;animation:ai-grow 4s cubic-bezier(.2,.7,.2,1) infinite}
+.ai-chart .b2{animation-delay:.15s}.ai-chart .b3{animation-delay:.3s}
+@keyframes ai-grow{0%{transform:scaleY(.1)}30%,85%{transform:scaleY(1)}100%{transform:scaleY(.1)}}
+.ai-chart .trend{stroke:var(--s-accent);stroke-width:3;stroke-dasharray:40;stroke-dashoffset:40;animation:ai-draw 4s ease-in-out infinite}
+@keyframes ai-draw{0%,25%{stroke-dashoffset:40}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:40}}
+/* plane: 부산과 협력 도시 사이를 날기 (SVG animateMotion) */
+.ai-plane .arc{stroke-dasharray:2 4;opacity:.6}
+/* sprout: 새싹이 자람 */
+.ai-sprout .stem{stroke-dasharray:22;stroke-dashoffset:22;animation:ai-stem 5s ease-out infinite}
+@keyframes ai-stem{0%{stroke-dashoffset:22}25%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:22}}
+.ai-sprout .lf{transform:scale(0);animation:ai-leaf 5s cubic-bezier(.3,1.5,.5,1) infinite}
+.ai-sprout .l1{transform-origin:100% 100%;animation-delay:.1s}.ai-sprout .l2{transform-origin:0 100%;animation-delay:.35s}
+@keyframes ai-leaf{0%,22%{transform:scale(0)}38%,88%{transform:scale(1)}100%{transform:scale(0)}}
+/* link: 두 노드가 이어지고 세 번째가 합류 */
+.ai-link .n{fill:var(--s-bg);stroke:currentColor}
+.ai-link .n.ac{fill:var(--s-accent);stroke:currentColor;transform-origin:50% 50%;animation:ai-pop 4s cubic-bezier(.3,1.6,.5,1) infinite}
+.ai-link .e{stroke-dasharray:30;stroke-dashoffset:30;animation:ai-edge 4s ease-in-out infinite}
+.ai-link .e2{animation-delay:.6s}.ai-link .e3{animation-delay:.8s}
+@keyframes ai-edge{0%,5%{stroke-dashoffset:30}30%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
+@keyframes ai-pop{0%,12%{transform:scale(0)}28%,85%{transform:scale(1)}100%{transform:scale(0)}}
+/* mail: 편지가 봉투에서 올라옴 */
+.ai-mail .paper{fill:var(--s-bg)}.ai-mail .ln{stroke:var(--s-accent);stroke-width:2.5}
+.ai-mail .env{fill:var(--s-bg)}
+.ai-mail .letter{animation:ai-letter 2.8s ease-in-out infinite}
+@keyframes ai-letter{0%,100%{transform:translateY(10px)}45%,65%{transform:translateY(-3px)}}
+/* cap: 학사모가 살짝 뜨고 술이 흔들림 */
+.ai-cap .cap{animation:ai-bob 2.6s ease-in-out infinite}
+@keyframes ai-bob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+.ai-cap .tas{transform-box:view-box;transform-origin:24px 18px;animation:ai-swing 2.6s ease-in-out infinite}
+@keyframes ai-swing{0%,100%{transform:translateY(1px) rotate(-6deg)}50%{transform:translateY(-3px) rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){
+  .ai-svg *{animation:none!important}
+  .ai-sprout .lf,.ai-link .n.ac{transform:none}
+  .ai-sprout .stem,.ai-link .e,.ai-chart .trend{stroke-dashoffset:0}
+  .ai-book .flip{display:none}
+  .ai-scan .lens{transform:translate(30px,10px)}
+  .ai-megaphone .w{opacity:1}
+  .ai-mail .letter{transform:translateY(2px)}
+}

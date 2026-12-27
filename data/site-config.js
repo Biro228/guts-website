@@ -39,6 +39,17 @@ GUTS.site = {
   }
 };
 
+/* GUTS Internship 모집 상태 — "모집하지 않습니다" 안내를 누르면 뜨는 팝업 내용.
+   모집을 다시 열면 open: true 로 바꾸고 문구를 고치세요. */
+GUTS.recruit = {
+  open: false,
+  title: 'GUTS Internship 모집 안내',
+  status: '현재 모집하지 않습니다',
+  body: 'GUTS Internship은 지금 새 인턴을 모집하고 있지 않습니다.\n참여 방법이나 다음 모집 일정이 궁금하면 아래 메일로 문의해 주세요. 확인하는 대로 답장드립니다.',
+  email: 'gutsclass@gmail.com',
+  subject: 'GUTS Internship 문의'
+};
+
 /* 방문자 유형 — Home 소시오그램 선택기 + Ask GUTS 추천 질문 */
 GUTS.visitors = [
   { id: 'grad', title: '대학원 지원자',

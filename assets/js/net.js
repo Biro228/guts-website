@@ -16,8 +16,9 @@
    반환값(net)
      net.highlight(id|null)  net.select(id|null)  net.showUpTo(step)
      net.setGroups(fn)       net.reheat()
-   마우스·손가락: 가까이 가면 노드가 비켜나고, 끌어서 옮길 수 있고,
-   올리면(또는 누르면) 연결된 관계만 강조됩니다.
+   마우스·손가락: 노드를 잡고 끌어 옮길 수 있고(놓으면 그 자리에서 다시 자리를 잡음),
+   노드끼리는 서로 밀어내 겹치지 않으며, 올리면(또는 누르면) 연결된 관계만 강조됩니다.
+   포인터가 가까이 와도 노드가 피하지 않습니다.
    prefers-reduced-motion 이면 움직임 없이 정지된 그림으로 그립니다.
    ========================================================= */
 (function () {
@@ -70,8 +71,12 @@
         for (let j = i + 1; j < live.length; j++) {
           const b = live[j]; let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1;
           if (d2 > 40000) continue;
-          const f = opt.charge * Math.max(alpha, .3) / d2, d = Math.sqrt(d2); dx /= d; dy /= d;
-          a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+          const d = Math.sqrt(d2); dx /= d; dy /= d;
+          let f = opt.charge * Math.max(alpha, .3) / d2;
+          // 겹침 방지: 두 노드가 (반지름 합 + 여유)보다 가까우면 세게 떼어 놓는다 — 끌고 가는 노드가 다른 노드를 밀고 지나감
+          const gap = a.r + b.r + 8; if (d < gap) f += (gap - d) * .5;
+          const ka = a === drag || a.fx != null ? 0 : 1, kb = b === drag || b.fx != null ? 0 : 1;
+          a.vx -= dx * f * ka; a.vy -= dy * f * ka; b.vx += dx * f * kb; b.vy += dy * f * kb;
         }
       }
       links.forEach(l => {
@@ -83,10 +88,6 @@
         if (n.ax != null) { n.vx += (n.ax - n.x) * .02; n.vy += (n.ay - n.y) * .02; }
         else { n.vx += (W / 2 - n.x) * .004 * alpha; n.vy += (H / 2 - n.y) * .004 * alpha; }
         if (opt.drift && !REDUCE) { n.vx += (rand() - .5) * .18; n.vy += (rand() - .5) * .18; }
-        if (ptr && n !== drag) {
-          const dx = n.x - ptr.x, dy = n.y - ptr.y, d = Math.hypot(dx, dy);
-          if (d < 80 && d > 0) { const f = (80 - d) / 80 * 1.6; n.vx += dx / d * f; n.vy += dy / d * f; }
-        }
         if (n.fx != null && n !== drag) { n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; return; }
         if (n === drag) { n.vx = n.vy = 0; return; }
         n.vx *= .8; n.vy *= .8; n.x += n.vx; n.y += n.vy; moved = Math.max(moved, Math.abs(n.vx) + Math.abs(n.vy));
@@ -119,7 +120,7 @@
       declutter();
     }
     // 멈춘 그림은 다시 그리지 않는다(포인터·끌기가 없고 움직임이 거의 없으면 루프 종료)
-    function loop() { const m = tick(); render(); const idle = !ptr && !drag && m < .03; raf = visible && !idle ? requestAnimationFrame(loop) : 0; }
+    function loop() { const m = tick(); render(); const idle = !drag && m < .03; raf = visible && !idle ? requestAnimationFrame(loop) : 0; }
     function start() { if (!raf && !REDUCE) raf = requestAnimationFrame(loop); }
     // 처음부터 자리 잡은 그림을 보여 준다(마운트 때 노드가 튀어 흩어지는 움직임 없음)
     for (let i = 0; i < 260; i++) tick();
@@ -150,8 +151,12 @@
     function toLocal(e) { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
     svg.addEventListener('pointermove', e => {
       ptr = toLocal(e);
-      if (drag) { drag.x = ptr.x; drag.y = ptr.y; if (drag.fx != null) { drag.fx = ptr.x; drag.fy = ptr.y; } alpha = Math.max(alpha, .3); if (REDUCE) render(); }
-      start();
+      if (!drag) return;
+      const p = drag.r + 4; drag.x = Math.max(p, Math.min(W - p, ptr.x)); drag.y = Math.max(p, Math.min(H - p, ptr.y));
+      if (drag.fx != null) { drag.fx = drag.x; drag.fy = drag.y; }
+      if (drag.ax != null) { drag.ax = drag.x; drag.ay = drag.y; }
+      alpha = Math.max(alpha, .5); hideTip();
+      if (REDUCE) { for (let i = 0; i < 3; i++) tick(); render(); } else start();
     });
     svg.addEventListener('pointerleave', () => { ptr = null; if (!locked) highlight(null); hideTip(); });
     svg.addEventListener('pointerover', e => { const n = byId[e.target.dataset && e.target.dataset.id]; if (n) { if (!locked) highlight(n.id); showTip(n); } });
@@ -161,11 +166,17 @@
       const n = byId[e.target.dataset && e.target.dataset.id]; if (!n) return;
       if (n.nodrag) { downAt = { n, x: e.clientX, y: e.clientY }; return; }
       drag = n; downAt = { n, x: e.clientX, y: e.clientY }; svg.setPointerCapture(e.pointerId); e.preventDefault();
+      svg.classList.add('dragging');
     });
-    svg.addEventListener('pointerup', e => {
-      const d = downAt; drag = null; downAt = null;
-      if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) pick(d.n);
-    });
+    const drop = e => {
+      const d = downAt; drag = null; downAt = null; svg.classList.remove('dragging');
+      if (d && e.type === 'pointerup' && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) pick(d.n);
+      else start();
+    };
+    svg.addEventListener('pointerup', drop);
+    svg.addEventListener('pointercancel', drop);
+    // 손가락으로 노드를 잡았을 때는 화면이 스크롤되지 않게(노드 밖에서는 평소처럼 스크롤)
+    svg.addEventListener('touchstart', e => { if (e.target.dataset && byId[e.target.dataset.id] && !byId[e.target.dataset.id].nodrag) e.preventDefault(); }, { passive: false });
     function pick(n) {
       if (opt.lock) { locked = locked === n.id ? null : n.id; highlight(locked); }
       showTip(n);

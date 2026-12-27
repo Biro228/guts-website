@@ -5,10 +5,10 @@
 
   /* 머리 그림: PI를 가운데 둔 사람들의 관계망 (이름은 국제 협력 연구자만 표시) */
   {
-    const nodes = [{ id: 'pi', label: '김진구', r: 14, cls: 'sun', big: true, x: 300, y: 200, fixed: true, tip: 'PI · 김진구 Jingu Kim' }], links = [];
+    const nodes = [{ id: 'pi', label: 'Dr. Jingu Kim', r: 14, cls: 'sun', big: true, x: 300, y: 200, fixed: true, tip: 'PI · Dr. Jingu Kim' }], links = [];
     C.forEach((n, i) => { nodes.push({ id: 'c' + i, r: 7, cls: 'alt', tip: n + ' · 국제 협력 연구자' }); links.push(['pi', 'c' + i, 140]); if (i) links.push(['c' + i, 'c' + (i - 1), 90]); });
     for (let i = 0; i < 16; i++) { nodes.push({ id: 'm' + i, r: 6, tip: 'GUTS 멤버' }); links.push(['pi', 'm' + i, 70]); if (i % 2) links.push(['m' + i, 'm' + (i - 1), 40]); }
-    Net.mount($('#net-people'), { nodes, links }, { label: '김진구 교수를 가운데 둔 멤버와 협력 연구자 관계망', hint: '흰 노드 국제 협력 연구자 · 네이비 노드 멤버' });
+    Net.mount($('#net-people'), { nodes, links }, { label: 'Dr. Jingu Kim을 가운데 둔 멤버와 협력 연구자 관계망', hint: '흰 노드 국제 협력 연구자 · 네이비 노드 멤버' });
   }
 
   /* 협력 연구자 이름표 */

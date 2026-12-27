@@ -47,6 +47,39 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('open')) { setMenu(false); mb.focus(); } });
   matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
+  /* ---------- 인턴십 모집 안내 팝업: [data-recruit] 를 누르면 열림 ---------- */
+  let recDlg = null;
+  const openRecruit = from => {
+    const R = GUTS.recruit; if (!R) return;
+    if (!recDlg) {
+      recDlg = document.createElement('dialog');
+      recDlg.className = 'sheet rec-dlg'; recDlg.setAttribute('aria-labelledby', 'rec-t');
+      const mail = `mailto:${R.email}?subject=${encodeURIComponent(R.subject || '')}`;
+      recDlg.innerHTML = `
+        <div class="head"><div><div class="small rec-st"><span class="dot" aria-hidden="true"></span>${esc(R.status)}</div><h3 id="rec-t">${esc(R.title)}</h3></div><button type="button" aria-label="닫기" data-close>×</button></div>
+        <div class="body">
+          <div class="rec-ic play" aria-hidden="true">${window.Anim ? Anim.icon('mail') : '<img src="assets/logos/GUTS-icon-mascot.svg" alt="" width="56" height="56">'}</div>
+          <p>${esc(R.body)}</p>
+          <p class="rec-mail"><a href="${mail}">${esc(R.email)}</a></p>
+          <div class="btn-row"><a class="btn primary" href="${mail}">메일 보내기</a><button type="button" class="btn" data-copy>주소 복사</button></div>
+          <p class="small muted" aria-live="polite" data-msg></p>
+        </div>`;
+      document.body.appendChild(recDlg);
+      recDlg.addEventListener('click', e => {
+        if (e.target === recDlg || e.target.closest('[data-close]')) recDlg.close();
+        const c = e.target.closest('[data-copy]');
+        if (c) {
+          const done = ok => { $('[data-msg]', recDlg).textContent = ok ? '메일 주소를 복사했어요.' : '복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.'; };
+          navigator.clipboard ? navigator.clipboard.writeText(R.email).then(() => done(true), () => done(false)) : done(false);
+        }
+      });
+      recDlg.addEventListener('close', () => { $('[data-msg]', recDlg).textContent = ''; recDlg._from && recDlg._from.focus(); });
+    }
+    recDlg._from = from || null;
+    recDlg.showModal();
+  };
+  document.addEventListener('click', e => { const t = e.target.closest('[data-recruit]'); if (t) { e.preventDefault(); openRecruit(t); } });
+
   /* ---------- 푸터 ---------- */
   const f = S.footer;
   const footer = document.createElement('footer');

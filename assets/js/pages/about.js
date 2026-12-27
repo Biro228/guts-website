@@ -12,12 +12,12 @@
     Glyph.board($('#net-structure'), { w: 600, h: 400, items, links: R.map(r => ['g', r[0]]).concat([['p', 't']]), label: '예비교사와 현직교사가 GUTS 안에서 함께 하는 일들', hint: '아이콘을 누르면 설명이 나옵니다.' });
   }
 
-  /* 구조 그림: 김진구 교수 → GUTS / Internship → 공동 모임 */
+  /* 구조 그림: Dr. Jingu Kim → GUTS / Internship → 공동 모임 */
   {
     const net = Glyph.board($('#net-structure2'), {
-      w: 600, h: 380, label: '김진구 교수 아래 GUTS와 GUTS Internship, 공동 모임으로 이어지는 구조도',
+      w: 600, h: 380, label: 'Dr. Jingu Kim 아래 GUTS와 GUTS Internship, 공동 모임으로 이어지는 구조도',
       items: [
-        { id: 'pi', icon: 'compass', tone: 'sun', label: '김진구 교수', sub: '지도', tip: '김진구 교수(부산교육대학교)가 두 갈래를 함께 지도합니다.', x: 300, y: 50 },
+        { id: 'pi', icon: 'compass', tone: 'sun', label: 'Dr. Jingu Kim', sub: '지도', tip: 'Dr. Jingu Kim(부산교육대학교)이 두 갈래를 함께 지도합니다.', x: 300, y: 50 },
         { id: 'guts', logo: 'monogram-ivory', tone: 'navy', size: 'lg', label: 'GUTS · 대학원', tip: 'GUTS — 현직 교사 중심의 대학원 과정.', x: 160, y: 185 },
         { id: 'intern', logo: 'mascot', size: 'lg', label: 'GUTS Internship · 학부', tip: 'GUTS Internship — 학부생 인턴.', x: 440, y: 185 },
         { id: 'meet', icon: 'calendar', tone: 'sun', label: 'GUTS Begins / Finale', tip: '학기 초·말, 두 갈래가 모두 모이는 공동 모임.', x: 300, y: 320 },
