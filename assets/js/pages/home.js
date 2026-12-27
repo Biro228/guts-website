@@ -62,6 +62,19 @@
     b.addEventListener('mouseleave', () => { if (!picked) { net.highlight(null); gaze(null); } });
     soc.append(b);
   });
+  // 이름표가 그림 밖으로 삐져나오면 안쪽으로 당김(영어처럼 긴 이름, 좁은 화면)
+  const fitBtns = () => {
+    const box = soc.getBoundingClientRect(), pad = 4;
+    soc.querySelectorAll('.vbtn').forEach(b => {
+      b.style.marginLeft = '0px';
+      const r = b.getBoundingClientRect();
+      const dx = Math.max(box.left + pad - r.left, 0) - Math.max(r.right - (box.right - pad), 0);
+      if (dx) b.style.marginLeft = dx + 'px';
+    });
+  };
+  requestAnimationFrame(fitBtns); addEventListener('load', fitBtns);
+  if (window.ResizeObserver) new ResizeObserver(fitBtns).observe(soc);
+  document.fonts && document.fonts.ready.then(fitBtns);
 
   let picked = null;
   function pick(id, fromUser = true) {

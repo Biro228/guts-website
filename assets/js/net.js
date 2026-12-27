@@ -105,7 +105,7 @@
     function declutter() {
       const kept = [];
       nodes.filter(n => n.tx && n.on).sort((a, b) => (b.big ? 1 : 0) - (a.big ? 1 : 0)).forEach(n => {
-        const fs = (n.big ? 16 : n.sm ? 12 : 14) * k, w = [...n.label].reduce((t, c) => t + (/[가-힣]/.test(c) ? 1 : .54), 0) * fs, y = ly(n);
+        const fs = (n.big ? 16 : n.sm ? 12 : 14) * k, w = lw(n), y = ly(n);
         const cx = lx(n), l0 = n.la === 'start' ? cx : n.la === 'end' ? cx - w : cx - w / 2, r = { l: l0, r: l0 + w, t: y - fs, b: y + fs * .25 };
         const hit = kept.some(o => r.l < o.r && o.l < r.r && r.t < o.b && o.t < r.b);
         n.tx.style.display = hit ? 'none' : '';
@@ -113,7 +113,13 @@
       });
     }
     const ly = n => n.lo ? n.y + n.lo[1] * k + 5 * k : n.lp === 'top' ? n.y - n.r - 7 * k : n.y + n.r + 16 * k;
-    const lx = n => n.lo ? n.x + n.lo[0] * k : n.x;
+    // 이름표가 그림 가장자리 밖으로 나가지 않게 가로 위치를 안쪽으로 당김
+    const lw = n => [...(n.tx ? n.tx.textContent : n.label)].reduce((t, c) => t + (/[가-힣]/.test(c) ? 1 : .54), 0) * (n.big ? 16 : n.sm ? 12 : 14) * k;
+    const lx = n => {
+      const x = n.lo ? n.x + n.lo[0] * k : n.x, w = lw(n), pad = 4;
+      const l = n.la === 'start' ? x : n.la === 'end' ? x - w : x - w / 2;
+      return x + Math.max(pad - l, 0) - Math.max(l + w - (W - pad), 0);
+    };
     function render() {
       links.forEach(l => {
         const show = l.s.on && l.t.on; l.el.style.display = show ? '' : 'none';

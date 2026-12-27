@@ -45,6 +45,8 @@
   @media (hover:hover) and (pointer:fine){.soc .vbtn:hover{border-color:var(--s-accent)}}
   .soc .vbtn[aria-pressed=true]{background:var(--s-accent);border-color:var(--s-accent);color:var(--s-on-accent)}
   .soc .vbtn:active{transform:translate(-50%,-50%) scale(.96)}
+  /* 영어 이름표는 길어서 좁은 화면에서 글자를 조금 줄이고, 낱말 중간에서 끊기지 않게 */
+  @media (max-width:420px){html[lang=en] .soc .vbtn{font-size:var(--p-size-13,13px);padding:var(--p-space-1) var(--p-space-2);max-width:40%;word-break:keep-all;overflow-wrap:normal}}
   .stage .net line{stroke:var(--s-text-inverse);opacity:.28}
   .stage .net circle.n.pale{fill:var(--p-navy-300);stroke:var(--s-bg-inverse);opacity:.85}
   .stage .net.dim line{opacity:.06}
