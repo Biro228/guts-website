@@ -697,3 +697,11 @@ a.card.tilt,button.card.tilt{transition:transform .12s linear,border-color var(-
 html.i18n-wait body{visibility:hidden}
 /* 영어 화면에서는 제목 옆 영문 부제가 본 제목과 겹치므로 숨김 */
 html[lang=en] body:not([data-page=en]) .title-en{display:none}
+/* Ask GUTS 답: 근거 자료 목록 */
+.ask-src{margin:var(--p-space-2) 0 0;padding-left:1.3em;display:grid;gap:var(--p-space-2)}
+.ask-src li{line-height:1.45}
+.ask-src a{font-weight:var(--p-weight-600)}
+.ask-src span{display:block;font-size:var(--s-text-sm);color:var(--s-text-muted);margin-top:2px}
+.ask-sub{margin:var(--p-space-3) 0 0;font-weight:var(--p-weight-600);font-size:var(--s-text-sm)}
+.ask-sub small{font-weight:400;color:var(--s-text-muted);margin-left:.4em}
+.msg a.cite{font-size:.8em;vertical-align:super;text-decoration:none;font-weight:var(--p-weight-700)}

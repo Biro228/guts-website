@@ -8,8 +8,17 @@
 - **내용은 `docs/CONTENT.md` 그대로 유지.** 디자인은 자유이고, 시안(`docs/reference/home-mockup.dc.html`) 디자인은 버렸음.
 - 사이트 전체가 인터랙티브해야 하고, 이미지는 관계망을 주제로 하며 이미지도 인터랙티브.
 - 피드백으로 계속 고칠 예정이라 수정하기 쉬워야 함.
-- 챗봇(Ask GUTS)은 겉모습만 있음.
+- 챗봇(Ask GUTS): 브라우저 검색 답은 동작 중. AI 요약은 Cloudflare Worker를 켜면 동작(아래 "Ask GUTS 무료 챗봇" 절).
 - 디자인은 설치한 스킬·플러그인으로 하고, "클로드 티"가 나지 않게.
+
+## Ask GUTS 무료 챗봇 (2026-12-28)
+- 사용자 결정: 유료 Claude API 대신 무료로. "방법 1(브라우저 검색) 만들고 방법 2(Cloudflare 무료 AI)까지 한 번에."
+- 방법 1 `assets/js/ask.js`(모든 쪽에서 site.js 다음에 불림): 공개 자료(data의 강연·문헌·사례·소식·연혁·모집·협력 연구자·과목·멤버 이야기 + 9개 쪽 본문의 h2/h3 단락, `.todo` 제외)를 처음 질문할 때 색인. 한국어 bigram + BM25, 영어 화면이면 번역문도 색인. `AskGUTS.search(q, k)`.
+- 방법 2 `worker/ask-guts/`(사이트 배포 대상 아님): Cloudflare Worker + Workers AI. 브라우저가 찾은 단락 최대 5개와 질문을 보내면 그 단락만 근거로 [1] 번호를 단 답을 돌려줌. API 키 없음(binding). Origin 허용 목록, 길이 제한, 사이트 안 링크만, IP별(20)·전체(300) 하루 한도(KV 선택). 모델은 `MODEL` 변수(기본 `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, 실제 계정에서 한국어 품질 확인 필요).
+- `site.js` send(): 검색 → endpoint가 있으면 Worker에 물음(20초 제한) → 실패·한도 초과 시 검색 결과 3개 → 그래도 없으면 기존 routes 안내. 답 아래 "근거 자료" 링크, AI 답에는 "AI 요약 · 틀릴 수 있어요" 표시.
+- **켜려면 사용자가 할 일**: Cloudflare 무료 계정에서 Worker 만들고 코드 붙여 넣기, Workers AI binding `AI`, 변수 4개 → workers.dev 주소를 `GUTS.chat.endpoint`에 넣기. 단계는 `docs/ASK-GUTS-WORKER.md`. 아직 주소를 받지 않아 endpoint는 비어 있음(=방법 1만 동작).
+- 점검: Worker를 가짜 AI로 로컬에서 돌려 정상·사전요청(OPTIONS)·다른 사이트 거절·잘못된 링크·빈 질문·IP 한도·전체 한도 확인. 사이트↔가짜 Worker 연결, 서버 꺼짐 시 검색 답으로 넘어감, 영어 화면 확인. 실제 Cloudflare에서는 아직 시험하지 못함.
+- 원래 계획(`docs/CLAUDE.md` §2)은 Claude API였음. 요청·응답 형식을 같게 두었으니 나중에 Worker 속 모델만 바꾸면 됨(그때 키는 Worker Secret).
 
 ## 사이트 전체 영어 전환 (2026-12-27 완료)
 - 요청: "EN을 눌렀을 때는 정말 KO로 보였던 모든 사이트들이 영어로 바뀌는 거야."
@@ -163,7 +172,7 @@
   - 채팅으로 키를 받지 말 것.
 
 ## 남은 일
-0. 사용자 피드백 기다리는 중(영어 번역 감수 포함) (내용 채우기와 아이콘 작업은 배포까지 끝났음). 알려진 작은 문제:
+0. Ask GUTS Worker 주소 받기 → `GUTS.chat.endpoint`에 넣고 실제 답 품질 확인(모델 조정). 그 밖에는 사용자 피드백 기다리는 중(영어 번역 감수 포함) (내용 채우기와 아이콘 작업은 배포까지 끝났음). 알려진 작은 문제:
    - cases.html 데스크톱의 CLS가 약 0.11.
      - 원인: 웹폰트가 늦게 적용되면서 히어로 h1 줄바꿈이 바뀜. 이번 작업 전부터 있던 문제.
      - 고치는 방법 후보: title-en 줄바꿈 고정, 또는 대체 글꼴 size-adjust.

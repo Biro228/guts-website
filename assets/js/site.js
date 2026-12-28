@@ -146,25 +146,41 @@
     chips.addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent); });
     log.append(chips);
   }
+  // 화면 언어에 맞는 문구
+  const L = (ko, en) => (document.documentElement.lang === 'en' ? en : ko);
+  const srcList = (hits, snip) => `<ol class="ask-src">${hits.map(h => `<li><a href="${esc(h.u)}">${esc(h.t)}</a>${snip && h.snip ? `<span>${esc(h.snip)}</span>` : ''}</li>`).join('')}</ol>`;
+  // 중계 서버(Cloudflare Worker): POST { q, lang, visitor, page, passages:[{t,x,u}] } → { answer }
+  async function askServer(q, hits) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+        body: JSON.stringify({ q, lang: document.documentElement.lang, visitor: store.get(), page, passages: hits.map(h => ({ t: h.t, x: h.x, u: h.u })) }) });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.answer ? String(j.answer) : null;
+    } catch (e) { return null; } finally { clearTimeout(timer); }
+  }
   async function send(q) {
-    q = q.trim(); if (!q) return;
-    say(esc(q), true);
+    q = q.trim().slice(0, 300); if (!q) return;
+    say(esc(q), true).setAttribute('data-no-i18n', '');
     const wait = say('<span></span><span></span><span></span>'); wait.classList.add('typing');
-    let answer;
-    if (C.endpoint) {
-      // 중계 서버 형식(예정): POST { question, visitor, page } → { answer, sources:[{title,url}] }
-      try {
-        const r = await fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, visitor: store.get(), page }) });
-        const j = await r.json();
-        answer = esc(j.answer || C.unknown) + (j.sources || []).map(s => `<br>→ <a href="${esc(s.url)}">${esc(s.title)}</a>`).join('');
-      } catch (e) { answer = '지금은 연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.'; }
+    let hits = [];
+    try { hits = window.AskGUTS ? await AskGUTS.search(q, 5) : []; } catch (e) {}
+    let html;
+    const ai = C.endpoint && hits.length ? await askServer(q, hits) : null;
+    if (ai) {
+      // [1]처럼 붙은 근거 번호를 그 자료로 가는 링크로
+      const body = esc(ai).replace(/\n/g, '<br>').replace(/\[(\d)\]/g, (m, n) => hits[n - 1] ? `<a href="${esc(hits[n - 1].u)}" class="cite">[${n}]</a>` : m);
+      html = `${body}<p class="ask-sub">${L('근거 자료', 'Sources')} <small>${L('AI 요약 · 틀릴 수 있어요', 'AI summary · may contain mistakes')}</small></p>${srcList(hits.slice(0, 5), false)}`;
+    } else if (hits.length) {
+      await new Promise(r => setTimeout(r, 350));
+      html = `${L('공개 자료에서 가까운 내용을 찾았어요.', 'Here is what we found in the public GUTS materials.')}${srcList(hits.slice(0, 3), true)}`;
     } else {
-      await new Promise(r => setTimeout(r, 700));
       const hit = C.routes.find(([re]) => re.test(q));
       const [, t, u] = hit || [0, 'GUTS 소개', 'about.html'];
-      answer = esc(C.notReady) + `<br>→ <a href="${u}">${esc(t)}</a>`;
+      html = `${L('딱 맞는 자료를 찾지 못했어요. 이 쪽에서 찾아보세요.', "We couldn't find a close match. Try this page.")}<br>→ <a href="${u}">${esc(L(t, window.I18N ? I18N.t(t) : t))}</a>`;
     }
-    wait.remove(); say(answer);
+    wait.remove(); say(html).setAttribute('data-no-i18n', '');
   }
   function open(q) {
     if (panel.hidden) reset();

@@ -79,6 +79,7 @@ GUTS.visitors = [
    비워 두면 "준비 중" 안내 + 관련 페이지 링크만 보여 줍니다.
    ※ API 키는 절대 여기에 넣지 않습니다(서버 환경변수에만). */
 GUTS.chat = {
+  // Ask GUTS AI 요약 서버(Cloudflare Worker) 주소. 비우면 브라우저 검색만으로 답함. 켜는 방법: docs/ASK-GUTS-WORKER.md
   endpoint: '',
   greeting: '안녕하세요! GUTS 지식베이스에 대해 물어보세요.',
   greetingFor: '{유형}으로 오셨군요. 이런 질문부터 시작해 보세요.',
