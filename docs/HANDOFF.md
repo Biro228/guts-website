@@ -20,6 +20,12 @@
 - 점검: Worker를 가짜 AI로 로컬에서 돌려 정상·사전요청(OPTIONS)·다른 사이트 거절·잘못된 링크·빈 질문·IP 한도·전체 한도 확인. 사이트↔가짜 Worker 연결, 서버 꺼짐 시 검색 답으로 넘어감, 영어 화면 확인. 실제 Cloudflare에서는 아직 시험하지 못함.
 - 원래 계획(`docs/CLAUDE.md` §2)은 Claude API였음. 요청·응답 형식을 같게 두었으니 나중에 Worker 속 모델만 바꾸면 됨(그때 키는 Worker Secret).
 
+## 환경: Cloudflare 플러그인 (2026-12-28)
+- 사용자 요청으로 Cloudflare 공식 agent-setup을 따라 `cloudflare@cloudflare` 플러그인(스킬 + MCP 설정)을 설치함. guts-website 환경 허용 목록에 `developers.cloudflare.com` 추가.
+- 환경 설정 스크립트(사용자 승인)가 새 컨테이너마다 `claude plugin marketplace add cloudflare/skills` + `claude plugin install cloudflare@cloudflare`를 실행(실패해도 세션은 시작됨).
+- Cloudflare MCP 서버(`mcp.cloudflare.com`)는 허용 목록에 없어 연결 실패(ERR_PROXY_TUNNEL). 쓰려면 그 호스트 허용 + 브라우저 OAuth 필요. 스킬(`cloudflare:wrangler`, `cloudflare:workers-best-practices` 등)은 사용 가능.
+- `cf` CLI는 설치하지 않음(안내서상 선택, 브라우저 로그인 필요).
+
 ## 사이트 전체 영어 전환 (2026-12-27 완료)
 - 요청: "EN을 눌렀을 때는 정말 KO로 보였던 모든 사이트들이 영어로 바뀌는 거야."
 - 동작: 헤더 KO | EN은 **같은 쪽**을 그 언어로 다시 엶(`?lang=en|ko`). 고른 언어는 localStorage `guts.lang`에 기억되어 다른 쪽으로 가도 유지. en.html(영문 개요)은 늘 영어이고, 거기서 KO를 누르면 홈으로 감.
